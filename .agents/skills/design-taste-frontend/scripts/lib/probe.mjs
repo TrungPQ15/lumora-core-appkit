@@ -1172,13 +1172,11 @@ export function probe() {
       smallText,
     },
     eyebrows,
-    numbered: numbered
-      .slice(0, 12)
-      .map((t) => ({
-        text: t.text.slice(0, 30),
-        size: t.size,
-        top: Math.round(t.top),
-      })),
+    numbered: numbered.slice(0, 12).map((t) => ({
+      text: t.text.slice(0, 30),
+      size: t.size,
+      top: Math.round(t.top),
+    })),
     color: {
       bodyBg: hex(bodyBg),
       bodyBgHsl: hsl(bodyBg),
