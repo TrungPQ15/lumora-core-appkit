@@ -7,18 +7,29 @@
     "packages/*"
   ],
   "resolutions": {
-    "@trungpq15/lumora-ui": "file:../lumora-ui",
-    "@trungpq15/lumora-ai-hooks": "file:../lumora-ai-appkit/packages/hooks",
-    "@trungpq15/lumora-ai-sdk": "file:../lumora-ai-appkit/packages/sdk",
-    "@trungpq15/lumora-ai-ui": "file:../lumora-ai-appkit/packages/ui",
-    "@trungpq15/lumora-identity-hooks": "file:../lumora-identity-appkit/packages/hooks",
-    "@trungpq15/lumora-identity-sdk": "file:../lumora-identity-appkit/packages/sdk",
-    "@trungpq15/lumora-identity-ui": "file:../lumora-identity-appkit/packages/ui"
+    "@trungpq15/lumora-ui": "1.1.1",
+    "@trungpq15/lumora-ai-hooks": "1.1.0",
+    "@trungpq15/lumora-ai-sdk": "1.1.0",
+    "@trungpq15/lumora-ai-ui": "1.1.0",
+    "@trungpq15/lumora-identity-hooks": "1.0.5",
+    "@trungpq15/lumora-identity-sdk": "1.0.5",
+    "@trungpq15/lumora-identity-ui": "1.0.5"
   },
   "scripts": {
     "build": "yarn workspaces foreach --all --topological run build",
     "typecheck": "yarn workspaces foreach --all --topological run typecheck",
     "lint": "yarn workspaces foreach --all run lint",
-    "test": "yarn workspaces foreach --all run test"
+    "test": "node --test scripts/*.test.mjs && yarn workspaces foreach --all run test",
+    "release": "semantic-release"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^11.0.1",
+    "@semantic-release/github": "^12.0.10",
+    "@semantic-release/release-notes-generator": "^14.1.1",
+    "prettier": "^3.10.1",
+    "semantic-release": "^24.2.9"
   }
 }
