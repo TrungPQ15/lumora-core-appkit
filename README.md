@@ -16,7 +16,9 @@ scripts/pack-local.sh     # builds and packs dist only into ../../packages/npm (
 A product installs the packed file, for example in `lumora-language-web/package.json`:
 `"@trungpq15/lumora-core-web": "file:../../packages/npm/lumora-core-web-0.1.0.tgz"`. After repacking
 the same version, run `YARN_CHECKSUM_BEHAVIOR=update yarn install` in the product. Publishing to a
-private registry is a separate, explicitly approved step; never publish publicly.
+private registry is a separate, explicitly approved step; never publish publicly. The
+`main-release` semantic-release workflow for the restricted GitHub package is documented in
+[package-publishing-plan.md](./docs/package-publishing-plan.md).
 
 ## How a product uses Core
 
