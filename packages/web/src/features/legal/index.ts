@@ -1,0 +1,5 @@
+export { LegalDocumentPage } from "./components/legalDocumentPage"
+export { LegalAdminPage } from "./components/legalAdminPage"
+export { LegalAcceptanceGate } from "./components/legalAcceptanceGate"
+export { LegalConsent } from "./components/legalConsent"
+export { LegalDocumentKind, legalKindFromSlug } from "./model/legalContracts"
