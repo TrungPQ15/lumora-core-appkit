@@ -2137,37 +2137,37 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@trungpq15/lumora-ai-hooks@npm:1.1.0":
-  version: 1.1.0
-  resolution: "@trungpq15/lumora-ai-hooks@npm:1.1.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ai-hooks%2F1.1.0%2Fe8aac1d55f372960289afc7629155609c3e5fc20"
+"@trungpq15/lumora-ai-hooks@npm:1.2.0":
+  version: 1.2.0
+  resolution: "@trungpq15/lumora-ai-hooks@npm:1.2.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ai-hooks%2F1.2.0%2Fd607300f78c4b4761abe47f1d9a5a1708ebc7d8d"
   dependencies:
-    "@trungpq15/lumora-ai-sdk": "npm:^1.1.0"
+    "@trungpq15/lumora-ai-sdk": "npm:^1.2.0"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
-  checksum: 10c0/295d09959f05b2794e5cb856ef66547bda4046cbf04204c74eae8f6469d0bc62a8519dc2306d8268eb66b8e7faf2cd70e1515f2f71adba1bce18d039cf1b0fe3
+  checksum: 10c0/625531097ea5b23807cede99b748bc371825dfcf1d98766802f1d572ed796a3c45cfb07e26be494a790de082c5c5aa66b663681a013b8209f6d0fa4448053aa5
   languageName: node
   linkType: hard
 
-"@trungpq15/lumora-ai-sdk@npm:1.1.0":
-  version: 1.1.0
-  resolution: "@trungpq15/lumora-ai-sdk@npm:1.1.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ai-sdk%2F1.1.0%2F8fe407b517695ffd3df15ae48610d1a9b9c16437"
+"@trungpq15/lumora-ai-sdk@npm:1.2.0":
+  version: 1.2.0
+  resolution: "@trungpq15/lumora-ai-sdk@npm:1.2.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ai-sdk%2F1.2.0%2F305f5c345b4ae28582403e69bc8dc414aa2df27c"
   dependencies:
     zod: "npm:^4.6.5"
-  checksum: 10c0/fc3f5a59bd995ce1b23fb5ea8d94433e3c7003ebee34ac257dda9b2b33c769b95486ac77145bc0c516b8ed110a704ce2cd45e9a0267ae761782d7d7ec7c7db21
+  checksum: 10c0/a073bd242ce3faa9d93598df6e9a891fe8cc0ddddfb8ef230762a19c9e80bbc1a51fa518c6e5153bde3051481028b139d96757edddd1b4bfaeb53644fab4ac74
   languageName: node
   linkType: hard
 
-"@trungpq15/lumora-ai-ui@npm:1.1.0":
-  version: 1.1.0
-  resolution: "@trungpq15/lumora-ai-ui@npm:1.1.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ai-ui%2F1.1.0%2F47704fb0bf53eb70182dc08b7430b45eb1432d27"
+"@trungpq15/lumora-ai-ui@npm:1.2.0":
+  version: 1.2.0
+  resolution: "@trungpq15/lumora-ai-ui@npm:1.2.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ai-ui%2F1.2.0%2F8f766149ed93d5345c37c4f3bfd76d3f15a3f12c"
   dependencies:
-    "@trungpq15/lumora-ai-hooks": "npm:^1.1.0"
-    "@trungpq15/lumora-ai-sdk": "npm:^1.1.0"
+    "@trungpq15/lumora-ai-hooks": "npm:^1.2.0"
+    "@trungpq15/lumora-ai-sdk": "npm:^1.2.0"
     "@trungpq15/lumora-ui": "npm:1.1.1"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
-  checksum: 10c0/ea7364ec144950ecb281dc6beb24805ea9b8c09e68e220ecbe508f65e0c9be10ed1bf741a725312251f23d969cb5e468124bd233b2351170ad64cb3892411ebd
+  checksum: 10c0/b78362e5e92a3f7a360c796d5097487471bbc080c16e858848049eee420134c5a72786d3a15f1d5a570a7914fd6c78f8baed5e6315a287719d2c51c579939b26
   languageName: node
   linkType: hard
 
@@ -2176,13 +2176,13 @@ __metadata:
   resolution: "@trungpq15/lumora-core-web@workspace:packages/web"
   dependencies:
     "@reduxjs/toolkit": "npm:^2.13.0"
-    "@trungpq15/lumora-ai-hooks": "npm:1.1.0"
-    "@trungpq15/lumora-ai-sdk": "npm:1.1.0"
-    "@trungpq15/lumora-ai-ui": "npm:1.1.0"
+    "@trungpq15/lumora-ai-hooks": "npm:1.2.0"
+    "@trungpq15/lumora-ai-sdk": "npm:1.2.0"
+    "@trungpq15/lumora-ai-ui": "npm:1.2.0"
     "@trungpq15/lumora-identity-hooks": "npm:1.0.5"
     "@trungpq15/lumora-identity-sdk": "npm:1.0.5"
     "@trungpq15/lumora-identity-ui": "npm:1.0.5"
-    "@trungpq15/lumora-ui": "npm:1.1.1"
+    "@trungpq15/lumora-ui": "npm:1.2.1"
     "@types/node": "npm:^26.6.4"
     "@types/react": "npm:^19"
     "@types/react-dom": "npm:^19"
@@ -2255,9 +2255,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@trungpq15/lumora-ui@npm:1.1.1":
-  version: 1.1.1
-  resolution: "@trungpq15/lumora-ui@npm:1.1.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ui%2F1.1.1%2Fa5d6584c891720dc6eae57dab351ba6737548895"
+"@trungpq15/lumora-ui@npm:1.2.1":
+  version: 1.2.1
+  resolution: "@trungpq15/lumora-ui@npm:1.2.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40trungpq15%2Flumora-ui%2F1.2.1%2F626d016f3c67cc9657e3f06a80890ded9d251123"
   dependencies:
     "@base-ui/react": "npm:^1.8.0"
     "@shadcn/react": "npm:^0.3.1"
@@ -2274,7 +2274,7 @@ __metadata:
   peerDependencies:
     react: ^19.0.0
     react-dom: ^19.0.0
-  checksum: 10c0/a5dfefb818d3dde5f0ea17265e55d8f0611d5b43fcfdc274e903d1d5680fadea6d31b6a3715ad030e943b489d9f263fc3a7cf25dcfad49020d202fcd51daf6a8
+  checksum: 10c0/9c256c5503f0dd8ec2e79717109da085380b4a1340a6cab26dc96194f9b990dcc8c642697d94c19cb13068329f102ef751d77180f897fe3c53e3f350664bfc9b
   languageName: node
   linkType: hard
 

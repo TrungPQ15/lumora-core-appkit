@@ -7,10 +7,10 @@
     "packages/*"
   ],
   "resolutions": {
-    "@trungpq15/lumora-ui": "1.1.1",
-    "@trungpq15/lumora-ai-hooks": "1.1.0",
-    "@trungpq15/lumora-ai-sdk": "1.1.0",
-    "@trungpq15/lumora-ai-ui": "1.1.0",
+    "@trungpq15/lumora-ui": "1.2.1",
+    "@trungpq15/lumora-ai-hooks": "1.2.0",
+    "@trungpq15/lumora-ai-sdk": "1.2.0",
+    "@trungpq15/lumora-ai-ui": "1.2.0",
     "@trungpq15/lumora-identity-hooks": "1.0.5",
     "@trungpq15/lumora-identity-sdk": "1.0.5",
     "@trungpq15/lumora-identity-ui": "1.0.5"
