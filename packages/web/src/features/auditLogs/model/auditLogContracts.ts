@@ -22,6 +22,8 @@ const recordSchema: z.ZodType<AuditRecord> = z.discriminatedUnion("source", [
     ipAddress: z.string().nullable(),
     userAgent: z.string().nullable(),
     metadata: z.record(z.string(), z.unknown()).nullable(),
+    // The audited object's name (2026-12-07); older APIs omit it.
+    entityName: z.string().max(120).nullish(),
   }),
   z.object({
     ...base,

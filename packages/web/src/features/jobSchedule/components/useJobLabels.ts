@@ -46,6 +46,10 @@ const jobNames: Readonly<Record<string, readonly [MessageKey, MessageKey]>> = {
     "jobs.name.queueConnectorSyncs",
     "jobs.description.queueConnectorSyncs",
   ],
+  "billing.send-reminders": [
+    "jobs.name.billingReminders",
+    "jobs.description.billingReminders",
+  ],
 }
 
 const featureNames: Readonly<Record<string, MessageKey>> = {
@@ -53,6 +57,7 @@ const featureNames: Readonly<Record<string, MessageKey>> = {
   agents: "jobs.feature.agents",
   jobs: "jobs.feature.jobs",
   background: "jobs.feature.background",
+  billing: "jobs.feature.billing",
 }
 
 const outputKeys: Readonly<Record<string, MessageKey>> = {
@@ -62,6 +67,7 @@ const outputKeys: Readonly<Record<string, MessageKey>> = {
   "Queues announced:": "jobs.output.queues",
   Started: "jobs.output.started",
   Queued: "jobs.output.queued",
+  Sent: "jobs.output.sent",
 }
 
 export const runStatusLabels: Readonly<Record<JobRunStatus, MessageKey>> = {

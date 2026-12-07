@@ -1,6 +1,6 @@
 {
   "name": "@trungpq15/lumora-core-web",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "repository": {
     "type": "git",
     "url": "https://github.com/TrungPQ15/lumora-core-appkit.git",
@@ -30,9 +30,11 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "cn": "^0.4.0",
     "cytoscape": "3.34.4",
     "cytoscape-fcose": "2.2.0",
     "mermaid": "12.2.0",
+    "react-is": "^19.0.0",
     "react-markdown": "^10.1.0",
     "recharts": "3.8.0",
     "rehype-sanitize": "^6.0.0",

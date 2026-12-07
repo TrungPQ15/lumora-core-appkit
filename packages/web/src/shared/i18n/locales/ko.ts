@@ -621,6 +621,8 @@ export const ko: Record<MessageKey, string> = {
   "auth.passwordMismatch": "비밀번호가 일치하지 않습니다.",
   "auth.passwordLength": "비밀번호는 8자 이상이어야 합니다.",
   "auth.signingIn": "로그인 중…",
+  "auth.signInTooManyAttempts":
+    "로그인 시도가 너무 많습니다. 15분 후에 다시 시도하거나 비밀번호를 재설정하세요.",
   "auth.signInFailed":
     "로그인할 수 없습니다. 입력한 정보를 확인하고 다시 시도해주세요.",
   "auth.signOutFailed":
@@ -1245,7 +1247,8 @@ export const ko: Record<MessageKey, string> = {
   "chat.plugins.mine": "내 플러그인",
   "chat.loadingAgents": "에이전트 불러오는 중…",
   "chat.loadFailed": "사용 가능한 에이전트를 불러올 수 없습니다.",
-  "chat.noReadyAgents": "준비된 프롬프트 에이전트가 없습니다.",
+  "chat.noReadyAgents":
+    "아직 대화할 수 있는 에이전트가 없습니다. 관리자가 AI 및 에이전트에서 에이전트를 만들고 활성화합니다.",
   "chat.sendFailed": "메시지를 보낼 수 없습니다. 다시 시도하세요.",
   "chat.codeRunFailed":
     "코드 실행이 실패했거나 중간에 중단되었습니다. 다시 시도하거나 더 작은 단계로 나누어 요청하세요.",
@@ -1612,7 +1615,7 @@ export const ko: Record<MessageKey, string> = {
   "departments.deleted": "부서를 삭제했습니다.",
   "departments.deleteFailed": "부서를 삭제하지 못했습니다.",
   "departments.deleteHint":
-    "소속 {count}건이 해제되며, 구성원은 워크스페이스에 남습니다.",
+    "소속 {count}건이 해제되며, 구성원은 워크스페이스에 남습니다. 이 부서에 공유된 에이전트, 온톨로지, 지원 규칙은 더 이상 공유되지 않습니다.",
   "departments.deleteHasChildren": "먼저 하위 부서를 이동하거나 삭제하세요",
   "departments.edit": "편집",
   "departments.addChild": "하위 부서 추가",
@@ -3555,6 +3558,8 @@ export const ko: Record<MessageKey, string> = {
   "audit.subject.agentFunctionMapping": "에이전트 배정",
   "audit.subject.agentMember": "에이전트 구성원",
   "audit.subject.agentDepartment": "에이전트 부서",
+  "audit.subject.department": "부서",
+  "audit.subject.departmentMember": "부서 구성원",
   "audit.subject.ingestionJob": "처리 작업",
   "audit.subject.chatSession": "대화",
   "audit.subject.learningUnit": "학습 단원",
@@ -3628,6 +3633,7 @@ export const ko: Record<MessageKey, string> = {
   "audit.verb.accessDenied": "접근 거부",
   "audit.verb.queued": "대기열에 추가됨",
   "audit.verb.upserted": "저장됨",
+  "audit.verb.moved": "이동됨",
   "audit.whole.platformSystemEvent": "시스템 이벤트",
   "audit.whole.manualGrant": "요금제 수동 부여",
   "agents.inUse": "사용 중",
@@ -4491,5 +4497,31 @@ export const ko: Record<MessageKey, string> = {
   "aiTranslation.formReplaceHint": "끄면: 비어 있는 언어만 채웁니다.",
   "aiTranslation.formDone":
     "{languages}(으)로 번역했습니다. 검토한 뒤 저장하세요.",
+  "emailTemplates.event.billingPlanActivated": "요금제 활성화",
+  "emailTemplates.event.billingPlanRenewed": "요금제 갱신",
+  "emailTemplates.event.billingPlanUpgraded": "요금제 업그레이드",
+  "emailTemplates.event.billingPlanChangeScheduled": "요금제 변경 예약",
+  "emailTemplates.event.billingPlanCanceled": "자동 갱신 해지",
+  "emailTemplates.event.billingPaymentFailed": "갱신 결제 실패",
+  "emailTemplates.event.billingPlanGranted": "관리자가 설정한 요금제",
+  "emailTemplates.event.billingExpiringSoon": "요금제 곧 만료",
+  "emailTemplates.event.billingPlanExpired": "요금제 종료",
+  "jobs.feature.billing": "결제",
+  "jobs.name.billingReminders": "요금제 알림 보내기",
+  "jobs.description.billingReminders":
+    "3일 이내에 끝나고 자동 갱신되지 않는 요금제의 사용자와, 요금제가 막 끝난 사용자에게 이메일을 보냅니다.",
+  "jobs.output.sent": "{count}건 보냄",
+  "billingAdmin.cardTitle": "카드 (Stripe)",
+  "billingAdmin.cardHint":
+    "Stripe 결제 페이지에서 카드로 결제하며, 요금제는 매 기간 자동 갱신됩니다.",
+  "billingAdmin.cardEnabled": "카드 결제 허용",
+  "billingAdmin.cardNotConfigured":
+    "서버에 Stripe 키가 아직 없어 이 결제 방법이 표시되지 않습니다.",
+  "billingAdmin.cardOffNote":
+    "카드를 끄면 새 카드 구매만 막힙니다. 이미 카드로 결제 중인 요금제는 계속 갱신되고 관리할 수 있습니다.",
+  "billingAdmin.noPaymentMethod":
+    "카드와 계좌이체가 모두 꺼져 있어 요금제를 구매할 수 없습니다. 관리자는 직접 요금제를 설정할 수 있습니다.",
+  "billing.noPaymentMethod":
+    "이 워크스페이스는 아직 온라인 결제를 받지 않습니다. 관리자에게 문의하세요.",
 }
 export default ko

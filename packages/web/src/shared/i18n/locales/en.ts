@@ -619,6 +619,8 @@ export const en = {
   "auth.passwordMismatch": "The passwords do not match.",
   "auth.passwordLength": "Use at least 8 characters.",
   "auth.signingIn": "Signing in…",
+  "auth.signInTooManyAttempts":
+    "Too many sign-in attempts. Please wait 15 minutes and try again, or reset your password.",
   "auth.signInFailed":
     "We could not sign you in. Check your credentials and try again.",
   "auth.signOutFailed":
@@ -1248,7 +1250,8 @@ export const en = {
   "chat.plugins.mine": "Your plugins",
   "chat.loadingAgents": "Loading agents…",
   "chat.loadFailed": "Available agents could not be loaded.",
-  "chat.noReadyAgents": "No ready prompt agents are available.",
+  "chat.noReadyAgents":
+    "No agent is ready to chat yet. An administrator creates and turns on an agent in AI and agents.",
   "chat.sendFailed": "Your message could not be sent. Try again.",
   "chat.codeRunFailed":
     "The code run failed or was cut off. Try again, or ask for a smaller step.",
@@ -1617,7 +1620,7 @@ export const en = {
   "departments.deleted": "Department deleted.",
   "departments.deleteFailed": "Could not delete the department.",
   "departments.deleteHint":
-    "Its {count} memberships are removed; the people stay in the workspace.",
+    "Its {count} memberships are removed; the people stay in the workspace. Agents, ontologies and support rules shared with this department stop being shared with them.",
   "departments.deleteHasChildren": "Move or delete its sub-departments first",
   "departments.edit": "Edit",
   "departments.addChild": "Add sub-department",
@@ -3582,6 +3585,8 @@ export const en = {
   "audit.subject.agentFunctionMapping": "Agent assignment",
   "audit.subject.agentMember": "Agent member",
   "audit.subject.agentDepartment": "Agent department",
+  "audit.subject.department": "Department",
+  "audit.subject.departmentMember": "Department member",
   "audit.subject.ingestionJob": "Processing job",
   "audit.subject.chatSession": "Chat",
   "audit.subject.learningUnit": "Learning unit",
@@ -3655,6 +3660,7 @@ export const en = {
   "audit.verb.accessDenied": "access denied",
   "audit.verb.queued": "queued",
   "audit.verb.upserted": "saved",
+  "audit.verb.moved": "moved",
   "audit.whole.platformSystemEvent": "Platform event",
   "audit.whole.manualGrant": "Plan granted manually",
   "agents.inUse": "In use",
@@ -4519,6 +4525,32 @@ export const en = {
   "aiTranslation.formReplaceHint": "Off: only empty languages are filled.",
   "aiTranslation.formDone":
     "Translated into {languages}. Review the text, then save.",
+  "emailTemplates.event.billingPlanActivated": "Plan activated",
+  "emailTemplates.event.billingPlanRenewed": "Plan renewed",
+  "emailTemplates.event.billingPlanUpgraded": "Plan upgraded",
+  "emailTemplates.event.billingPlanChangeScheduled": "Plan change scheduled",
+  "emailTemplates.event.billingPlanCanceled": "Plan renewal turned off",
+  "emailTemplates.event.billingPaymentFailed": "Renewal payment failed",
+  "emailTemplates.event.billingPlanGranted": "Plan set by an admin",
+  "emailTemplates.event.billingExpiringSoon": "Plan ending soon",
+  "emailTemplates.event.billingPlanExpired": "Plan ended",
+  "jobs.feature.billing": "Billing",
+  "jobs.name.billingReminders": "Send plan reminders",
+  "jobs.description.billingReminders":
+    "Emails subscribers whose plan ends within 3 days and does not renew by itself, and those whose plan has just ended.",
+  "jobs.output.sent": "Sent {count}",
+  "billingAdmin.cardTitle": "Card (Stripe)",
+  "billingAdmin.cardHint":
+    "People pay by card on Stripe's checkout page; the plan renews by itself every period.",
+  "billingAdmin.cardEnabled": "Offer card payments",
+  "billingAdmin.cardNotConfigured":
+    "The server has no Stripe keys yet, so people do not see this method.",
+  "billingAdmin.cardOffNote":
+    "Turning cards off stops new card purchases only: plans already paid by card keep renewing and can still be managed.",
+  "billingAdmin.noPaymentMethod":
+    "Card and bank transfer are both off: people cannot buy a plan. Admins can still set plans by hand.",
+  "billing.noPaymentMethod":
+    "This workspace does not take online payments yet. Contact your administrator.",
 } as const
 export type MessageKey = keyof typeof en
 export default en

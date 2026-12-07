@@ -100,7 +100,10 @@ export function PlanCheckout({
     quote?.plan === selected
       ? quote.firstPeriodAmount
       : (selectedPlan?.discountedAmount ?? selectedPlan?.amount)
-  const byTransfer = transferAvailable && method === "transfer"
+  // The workspace chooses how people pay (2026-12-06): card, transfer, both or neither.
+  const cardOff = isConfigured === false
+  const noMethod = cardOff && !transferAvailable
+  const byTransfer = transferAvailable && (method === "transfer" || cardOff)
   const locked = disabled || (byTransfer ? transferBlocked : isSubscribed)
 
   return (
@@ -109,7 +112,7 @@ export function PlanCheckout({
         <p className="text-sm font-medium" id="billing-choose-plan">
           {t("billing.billingPeriod")}
         </p>
-        {byTransfer ? null : (
+        {byTransfer || noMethod ? null : (
           <Badge variant="warning">{t("billing.testMode")}</Badge>
         )}
       </div>
@@ -266,7 +269,7 @@ export function PlanCheckout({
         ) : null}
       </div>
 
-      {transferAvailable ? (
+      {transferAvailable && !cardOff ? (
         <fieldset className="space-y-1.5">
           <legend className="mb-1.5 text-sm font-medium">
             {t("billing.transfer.methodLabel")}
@@ -319,7 +322,11 @@ export function PlanCheckout({
         </fieldset>
       ) : null}
 
-      {!byTransfer && trialDays && selectedPlan && firstAmount !== undefined ? (
+      {!byTransfer &&
+      !noMethod &&
+      trialDays &&
+      selectedPlan &&
+      firstAmount !== undefined ? (
         <p
           className="rounded-md border border-border bg-muted/40 p-3 text-sm"
           role="note"
@@ -330,7 +337,9 @@ export function PlanCheckout({
         </p>
       ) : null}
 
-      <p className="text-xs leading-5 text-muted-foreground">
+      <p
+        className={`text-xs leading-5 text-muted-foreground ${noMethod ? "hidden" : ""}`}
+      >
         {byTransfer
           ? t("billing.transfer.oneTimeNotice").replace(
               "{plan}",
@@ -346,12 +355,12 @@ export function PlanCheckout({
             : t("billing.autoRenewNotice")}
       </p>
 
-      {!byTransfer && isConfigured === false ? (
+      {noMethod ? (
         <p
           className="rounded-md border border-border bg-muted/40 p-3 text-sm"
           role="status"
         >
-          {t("billing.notConfigured")}
+          {t("billing.noPaymentMethod")}
         </p>
       ) : null}
       {(byTransfer ? transferBlocked : isSubscribed) ? (
@@ -360,7 +369,7 @@ export function PlanCheckout({
         </p>
       ) : null}
 
-      {byTransfer ? (
+      {noMethod ? null : byTransfer ? (
         <Button
           className="w-full sm:w-auto"
           disabled={locked || isCreatingTransfer}
@@ -392,7 +401,7 @@ export function PlanCheckout({
       ) : null}
 
       <div className="space-y-1 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
-        {byTransfer ? (
+        {noMethod ? null : byTransfer ? (
           <p>{t("billing.transfer.banksNotice")}</p>
         ) : (
           <>

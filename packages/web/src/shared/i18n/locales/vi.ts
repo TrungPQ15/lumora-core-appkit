@@ -623,6 +623,8 @@ export const vi: Record<MessageKey, string> = {
   "auth.passwordMismatch": "Hai mật khẩu không khớp.",
   "auth.passwordLength": "Mật khẩu cần ít nhất 8 ký tự.",
   "auth.signingIn": "Đang đăng nhập…",
+  "auth.signInTooManyAttempts":
+    "Bạn đã thử đăng nhập quá nhiều lần. Vui lòng đợi 15 phút rồi thử lại, hoặc đặt lại mật khẩu.",
   "auth.signInFailed":
     "Không thể đăng nhập. Hãy kiểm tra thông tin và thử lại.",
   "auth.signOutFailed":
@@ -1251,7 +1253,8 @@ export const vi: Record<MessageKey, string> = {
   "chat.plugins.mine": "Plugin của bạn",
   "chat.loadingAgents": "Đang tải agent…",
   "chat.loadFailed": "Không thể tải danh sách agent.",
-  "chat.noReadyAgents": "Chưa có agent prompt nào sẵn sàng.",
+  "chat.noReadyAgents":
+    "Chưa có agent nào sẵn sàng để trò chuyện. Quản trị viên tạo và bật agent trong mục AI và agent.",
   "chat.sendFailed": "Không thể gửi tin nhắn. Vui lòng thử lại.",
   "chat.codeRunFailed":
     "Lần chạy code bị lỗi hoặc bị ngắt giữa chừng. Hãy thử lại hoặc chia yêu cầu thành bước nhỏ hơn.",
@@ -1618,7 +1621,7 @@ export const vi: Record<MessageKey, string> = {
   "departments.deleted": "Đã xoá phòng ban.",
   "departments.deleteFailed": "Không xoá được phòng ban.",
   "departments.deleteHint":
-    "{count} thành viên sẽ được gỡ khỏi phòng ban; họ vẫn ở trong workspace.",
+    "{count} thành viên sẽ được gỡ khỏi phòng ban; họ vẫn ở trong workspace. Agent, ontology và luật hỗ trợ đang chia sẻ cho phòng ban này sẽ không còn chia sẻ cho họ nữa.",
   "departments.deleteHasChildren":
     "Hãy chuyển hoặc xoá các phòng ban con trước",
   "departments.edit": "Chỉnh sửa",
@@ -3578,6 +3581,8 @@ export const vi: Record<MessageKey, string> = {
   "audit.subject.agentFunctionMapping": "gán agent cho chức năng",
   "audit.subject.agentMember": "thành viên agent",
   "audit.subject.agentDepartment": "phòng ban của agent",
+  "audit.subject.department": "phòng ban",
+  "audit.subject.departmentMember": "thành viên phòng ban",
   "audit.subject.ingestionJob": "tác vụ xử lý",
   "audit.subject.chatSession": "cuộc trò chuyện",
   "audit.subject.learningUnit": "bài học",
@@ -3651,6 +3656,7 @@ export const vi: Record<MessageKey, string> = {
   "audit.verb.accessDenied": "Bị từ chối truy cập:",
   "audit.verb.queued": "Đã xếp hàng",
   "audit.verb.upserted": "Đã lưu",
+  "audit.verb.moved": "Đã chuyển",
   "audit.whole.platformSystemEvent": "Sự kiện hệ thống",
   "audit.whole.manualGrant": "Cấp gói thủ công",
   "agents.inUse": "Đang dùng",
@@ -4513,5 +4519,32 @@ export const vi: Record<MessageKey, string> = {
   "aiTranslation.formReplaceHint": "Tắt: chỉ điền các ngôn ngữ còn trống.",
   "aiTranslation.formDone":
     "Đã dịch sang {languages}. Xem lại nội dung rồi lưu.",
+  "emailTemplates.event.billingPlanActivated": "Gói đã được kích hoạt",
+  "emailTemplates.event.billingPlanRenewed": "Đã gia hạn gói",
+  "emailTemplates.event.billingPlanUpgraded": "Đã nâng cấp gói",
+  "emailTemplates.event.billingPlanChangeScheduled": "Đổi gói theo lịch",
+  "emailTemplates.event.billingPlanCanceled": "Đã tắt gia hạn gói",
+  "emailTemplates.event.billingPaymentFailed":
+    "Thanh toán gia hạn không thành công",
+  "emailTemplates.event.billingPlanGranted": "Quản trị viên đặt gói",
+  "emailTemplates.event.billingExpiringSoon": "Gói sắp hết hạn",
+  "emailTemplates.event.billingPlanExpired": "Gói đã kết thúc",
+  "jobs.feature.billing": "Thanh toán",
+  "jobs.name.billingReminders": "Gửi nhắc về gói",
+  "jobs.description.billingReminders":
+    "Gửi email cho người có gói sắp hết hạn trong 3 ngày (không tự gia hạn) và người có gói vừa kết thúc.",
+  "jobs.output.sent": "Đã gửi {count}",
+  "billingAdmin.cardTitle": "Thẻ (Stripe)",
+  "billingAdmin.cardHint":
+    "Người dùng trả bằng thẻ trên trang thanh toán của Stripe; gói tự gia hạn mỗi kỳ.",
+  "billingAdmin.cardEnabled": "Cho phép thanh toán bằng thẻ",
+  "billingAdmin.cardNotConfigured":
+    "Máy chủ chưa có khóa Stripe, nên người dùng chưa thấy phương thức này.",
+  "billingAdmin.cardOffNote":
+    "Tắt thẻ chỉ dừng các lần mua mới bằng thẻ: gói đang trả bằng thẻ vẫn tự gia hạn và vẫn quản lý được.",
+  "billingAdmin.noPaymentMethod":
+    "Đang tắt cả thẻ lẫn chuyển khoản: người dùng chưa mua được gói. Quản trị viên vẫn cấp gói bằng tay được.",
+  "billing.noPaymentMethod":
+    "Workspace này hiện chưa nhận thanh toán trực tuyến. Vui lòng liên hệ quản trị viên.",
 }
 export default vi

@@ -139,6 +139,42 @@ export function BillingPlansPanel() {
               />
             </div>
           </SettingsSection>
+          {/* How people pay (2026-12-06): card, transfer, both or neither, chosen here. */}
+          <SettingsSection
+            hint={t("billingAdmin.cardHint")}
+            id="billing-admin-card"
+            title={t("billingAdmin.cardTitle")}
+            action={
+              <ToggleField
+                checked={form.cardPaymentsEnabled}
+                id="card-enabled"
+                label={t("billingAdmin.cardEnabled")}
+                onChange={(checked) => update({ cardPaymentsEnabled: checked })}
+              />
+            }
+          >
+            <div className="space-y-3 px-4 py-4 sm:px-5">
+              {!loaded.cardPaymentsConfigured ? (
+                <p
+                  className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs leading-5 text-warning-foreground"
+                  role="status"
+                >
+                  {t("billingAdmin.cardNotConfigured")}
+                </p>
+              ) : null}
+              {!form.cardPaymentsEnabled && !form.bankTransferEnabled ? (
+                <p
+                  className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs leading-5 text-warning-foreground"
+                  role="status"
+                >
+                  {t("billingAdmin.noPaymentMethod")}
+                </p>
+              ) : null}
+              <p className="text-xs leading-5 text-muted-foreground">
+                {t("billingAdmin.cardOffNote")}
+              </p>
+            </div>
+          </SettingsSection>
           <SettingsSection
             hint={t("billingAdmin.transferHint")}
             id="billing-admin-transfer"

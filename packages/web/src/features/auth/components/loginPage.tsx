@@ -35,6 +35,12 @@ import {
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 
+const isTooManyRequests = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  "status" in error &&
+  (error as { status: unknown }).status === 429
+
 type LoginPageProps = Readonly<{
   invitationToken?: string
   invitedEmail?: string
@@ -182,7 +188,12 @@ export function LoginPage({
       setPassword("")
       offerDeviceTrust(session)
     } catch (error: unknown) {
-      setNotice(getApiErrorMessage(error, t("auth.signInFailed")))
+      // 429: too many tries from this address, or this account is locked for a while after wrong passwords.
+      setNotice(
+        isTooManyRequests(error)
+          ? t("auth.signInTooManyAttempts")
+          : getApiErrorMessage(error, t("auth.signInFailed"))
+      )
     }
   }
 

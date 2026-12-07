@@ -632,6 +632,8 @@ export const ja: Record<MessageKey, string> = {
   "auth.passwordMismatch": "パスワードが一致しません。",
   "auth.passwordLength": "8文字以上で入力してください。",
   "auth.signingIn": "サインイン中…",
+  "auth.signInTooManyAttempts":
+    "サインインの試行回数が多すぎます。15 分待ってからもう一度お試しいただくか、パスワードを再設定してください。",
   "auth.signInFailed":
     "サインインできませんでした。情報を確認してもう一度お試しください。",
   "auth.signOutFailed":
@@ -1261,7 +1263,8 @@ export const ja: Record<MessageKey, string> = {
   "chat.plugins.mine": "自分のプラグイン",
   "chat.loadingAgents": "エージェントを読み込み中…",
   "chat.loadFailed": "エージェントを読み込めませんでした。",
-  "chat.noReadyAgents": "利用可能な Prompt エージェントがありません。",
+  "chat.noReadyAgents":
+    "チャットできるエージェントはまだありません。管理者が「AI とエージェント」でエージェントを作成して有効にします。",
   "chat.sendFailed":
     "メッセージを送信できませんでした。もう一度お試しください。",
   "chat.codeRunFailed":
@@ -1630,7 +1633,7 @@ export const ja: Record<MessageKey, string> = {
   "departments.deleted": "部署を削除しました。",
   "departments.deleteFailed": "部署を削除できませんでした。",
   "departments.deleteHint":
-    "{count} 件の所属が解除されます。メンバーはワークスペースに残ります。",
+    "{count} 件の所属が解除されます。メンバーはワークスペースに残ります。この部署に共有されているエージェント、オントロジー、サポートのルールは共有されなくなります。",
   "departments.deleteHasChildren": "先に下位部署を移動または削除してください",
   "departments.edit": "編集",
   "departments.addChild": "下位部署を追加",
@@ -3596,6 +3599,8 @@ export const ja: Record<MessageKey, string> = {
   "audit.subject.agentFunctionMapping": "エージェントの割り当て",
   "audit.subject.agentMember": "エージェントのメンバー",
   "audit.subject.agentDepartment": "エージェントの部署",
+  "audit.subject.department": "部署",
+  "audit.subject.departmentMember": "部署のメンバー",
   "audit.subject.ingestionJob": "処理ジョブ",
   "audit.subject.chatSession": "チャット",
   "audit.subject.learningUnit": "学習ユニット",
@@ -3669,6 +3674,7 @@ export const ja: Record<MessageKey, string> = {
   "audit.verb.accessDenied": "アクセス拒否",
   "audit.verb.queued": "キューに追加",
   "audit.verb.upserted": "保存",
+  "audit.verb.moved": "移動",
   "audit.whole.platformSystemEvent": "システムイベント",
   "audit.whole.manualGrant": "プランを手動で付与",
   "agents.inUse": "使用中",
@@ -4537,5 +4543,31 @@ export const ja: Record<MessageKey, string> = {
   "aiTranslation.formReplaceHint": "オフ: 空の言語だけを入力します。",
   "aiTranslation.formDone":
     "{languages} に翻訳しました。確認してから保存してください。",
+  "emailTemplates.event.billingPlanActivated": "プランの開始",
+  "emailTemplates.event.billingPlanRenewed": "プランの更新",
+  "emailTemplates.event.billingPlanUpgraded": "プランのアップグレード",
+  "emailTemplates.event.billingPlanChangeScheduled": "プラン変更の予約",
+  "emailTemplates.event.billingPlanCanceled": "自動更新の停止",
+  "emailTemplates.event.billingPaymentFailed": "更新料金の支払い失敗",
+  "emailTemplates.event.billingPlanGranted": "管理者によるプラン設定",
+  "emailTemplates.event.billingExpiringSoon": "プランの期限が近い",
+  "emailTemplates.event.billingPlanExpired": "プランの終了",
+  "jobs.feature.billing": "お支払い",
+  "jobs.name.billingReminders": "プランのお知らせを送信",
+  "jobs.description.billingReminders":
+    "3 日以内に終了し自動更新されないプランの利用者と、プランが終了したばかりの利用者にメールを送ります。",
+  "jobs.output.sent": "{count} 件送信",
+  "billingAdmin.cardTitle": "カード (Stripe)",
+  "billingAdmin.cardHint":
+    "Stripe の決済ページでカード払いし、プランは期間ごとに自動更新されます。",
+  "billingAdmin.cardEnabled": "カード払いを受け付ける",
+  "billingAdmin.cardNotConfigured":
+    "サーバーに Stripe のキーがまだないため、この方法は表示されません。",
+  "billingAdmin.cardOffNote":
+    "カードをオフにすると新しいカード購入だけが止まります。カード払い中のプランは自動更新され、管理もできます。",
+  "billingAdmin.noPaymentMethod":
+    "カードと銀行振込が両方オフです。プランを購入できません。管理者は手動でプランを設定できます。",
+  "billing.noPaymentMethod":
+    "このワークスペースはまだオンライン決済を受け付けていません。管理者に連絡してください。",
 }
 export default ja

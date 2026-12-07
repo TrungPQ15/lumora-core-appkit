@@ -18,7 +18,6 @@ import {
   PanelLeft,
   Plug,
   ShieldCheck,
-  UserRound,
   type LucideIcon,
 } from "lucide-react"
 import {
@@ -63,7 +62,6 @@ import {
   useSetupTwoFactorMutation,
 } from "@trungpq15/lumora-core-web/features/auth/api/authApi"
 import { PageHeading } from "@trungpq15/lumora-core-web/shared/components/pageHeading"
-import { AccountSettings } from "@trungpq15/lumora-core-web/features/userProfile/components/accountSettings"
 import { NavigationSettingsCard } from "@trungpq15/lumora-core-web/features/navigation/components/navigationSettingsCard"
 import { useGetNavigationLayoutQuery } from "@trungpq15/lumora-core-web/features/navigation/api/navigationApi"
 import {
@@ -267,14 +265,8 @@ export function SettingsPage() {
     (canManageRetention ||
       (retentionKinds.data?.kinds.length ?? 0) > 0 ||
       (retentionKinds.isLoading && requestedSection === "retention"))
+  // 2026-12-06: no Account area. The profile and the password open from the account menu; usage is on Billing.
   const areas: SettingsAreaEntry[] = [
-    {
-      id: "account",
-      label: t("settings.tab.account"),
-      description: t("settings.area.accountDescription"),
-      icon: UserRound,
-      group: "personal",
-    },
     ...(canViewSettings
       ? [
           {
@@ -395,9 +387,10 @@ export function SettingsPage() {
   const emailUpdate: AreaUpdate = emailSettings.data?.updatedAt
     ? { at: emailSettings.data.updatedAt }
     : null
+  // Old links (?section=account, /profile) arrive at the first area.
   const active = areas.some((area) => area.id === requestedSection)
     ? requestedSection!
-    : "account"
+    : (areas[0]?.id ?? "")
   const areaOf = (id: string) => areas.find((area) => area.id === id)
 
   return (
@@ -441,13 +434,6 @@ export function SettingsPage() {
             </div>
           </nav>
           <div className="min-w-0">
-            <SettingsArea
-              active={active === "account"}
-              area={areaOf("account")}
-            >
-              {active === "account" ? <AccountSettings /> : null}
-            </SettingsArea>
-
             {/* Phase 19/20: the person's own accounts for agents, and connector tools they always allow. */}
             <SettingsArea
               active={active === "plugins"}

@@ -589,6 +589,8 @@ export const zh: Record<MessageKey, string> = {
   "auth.passwordMismatch": "两次输入的密码不一致。",
   "auth.passwordLength": "密码至少需要 8 个字符。",
   "auth.signingIn": "正在登录…",
+  "auth.signInTooManyAttempts":
+    "登录尝试次数过多。请等待 15 分钟后重试，或重置密码。",
   "auth.signInFailed": "无法登录，请检查信息后重试。",
   "auth.signOutFailed": "本地会话已结束，但后端无法撤销刷新令牌。",
   "auth.signingUp": "正在创建账号…",
@@ -1178,7 +1180,8 @@ export const zh: Record<MessageKey, string> = {
   "chat.plugins.mine": "我的插件",
   "chat.loadingAgents": "正在加载智能体…",
   "chat.loadFailed": "无法加载可用智能体。",
-  "chat.noReadyAgents": "当前没有可用的 Prompt 智能体。",
+  "chat.noReadyAgents":
+    "还没有可以聊天的智能体。管理员可在“AI 与智能体”中创建并启用智能体。",
   "chat.sendFailed": "消息发送失败，请重试。",
   "chat.codeRunFailed":
     "代码运行失败或被中断。请重试，或将请求拆分为更小的步骤。",
@@ -1519,7 +1522,8 @@ export const zh: Record<MessageKey, string> = {
   "departments.saved": "已保存部门。",
   "departments.deleted": "已删除部门。",
   "departments.deleteFailed": "无法删除部门。",
-  "departments.deleteHint": "将移除 {count} 个成员关系，成员仍保留在工作区中。",
+  "departments.deleteHint":
+    "将解除 {count} 个成员的部门归属；他们仍留在工作区中。共享给此部门的智能体、本体和支持规则将不再与他们共享。",
   "departments.deleteHasChildren": "请先移动或删除其下级部门",
   "departments.edit": "编辑",
   "departments.addChild": "添加下级部门",
@@ -3348,6 +3352,8 @@ export const zh: Record<MessageKey, string> = {
   "audit.subject.agentFunctionMapping": "智能体分配",
   "audit.subject.agentMember": "智能体成员",
   "audit.subject.agentDepartment": "智能体部门",
+  "audit.subject.department": "部门",
+  "audit.subject.departmentMember": "部门成员",
   "audit.subject.ingestionJob": "处理任务",
   "audit.subject.chatSession": "对话",
   "audit.subject.learningUnit": "学习单元",
@@ -3421,6 +3427,7 @@ export const zh: Record<MessageKey, string> = {
   "audit.verb.accessDenied": "访问被拒绝",
   "audit.verb.queued": "已排队",
   "audit.verb.upserted": "已保存",
+  "audit.verb.moved": "已移动",
   "audit.whole.platformSystemEvent": "系统事件",
   "audit.whole.manualGrant": "手动授予套餐",
   "agents.inUse": "使用中",
@@ -4237,5 +4244,30 @@ export const zh: Record<MessageKey, string> = {
     "AI 会根据你正在编辑的语言填写此表单的其他语言。请检查后保存。",
   "aiTranslation.formReplaceHint": "关闭：只填写空的语言。",
   "aiTranslation.formDone": "已翻译为 {languages}。请检查后保存。",
+  "emailTemplates.event.billingPlanActivated": "套餐已开通",
+  "emailTemplates.event.billingPlanRenewed": "套餐已续期",
+  "emailTemplates.event.billingPlanUpgraded": "套餐已升级",
+  "emailTemplates.event.billingPlanChangeScheduled": "套餐变更已预约",
+  "emailTemplates.event.billingPlanCanceled": "已关闭自动续期",
+  "emailTemplates.event.billingPaymentFailed": "续期付款失败",
+  "emailTemplates.event.billingPlanGranted": "管理员设置的套餐",
+  "emailTemplates.event.billingExpiringSoon": "套餐即将到期",
+  "emailTemplates.event.billingPlanExpired": "套餐已结束",
+  "jobs.feature.billing": "付款",
+  "jobs.name.billingReminders": "发送套餐提醒",
+  "jobs.description.billingReminders":
+    "向 3 天内到期且不会自动续期的用户，以及套餐刚结束的用户发送邮件。",
+  "jobs.output.sent": "已发送 {count}",
+  "billingAdmin.cardTitle": "银行卡 (Stripe)",
+  "billingAdmin.cardHint":
+    "用户在 Stripe 付款页面用银行卡付款；套餐每期自动续期。",
+  "billingAdmin.cardEnabled": "允许银行卡付款",
+  "billingAdmin.cardNotConfigured":
+    "服务器尚未配置 Stripe 密钥，因此用户看不到此付款方式。",
+  "billingAdmin.cardOffNote":
+    "关闭银行卡只会停止新的银行卡购买：已用银行卡付款的套餐仍会自动续期，也仍可管理。",
+  "billingAdmin.noPaymentMethod":
+    "银行卡和银行转账都已关闭：用户无法购买套餐。管理员仍可手动设置套餐。",
+  "billing.noPaymentMethod": "此工作区暂不接受在线付款。请联系管理员。",
 }
 export default zh

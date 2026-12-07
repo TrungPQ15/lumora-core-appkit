@@ -58,6 +58,8 @@ import {
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { FilterTabs } from "@trungpq15/lumora-core-web/shared/components/filterTabs"
 import { PageHeading } from "@trungpq15/lumora-core-web/shared/components/pageHeading"
+import { TablePagination } from "@trungpq15/lumora-core-web/shared/components/tablePagination"
+import { useClientPagination } from "@trungpq15/lumora-core-web/shared/hooks/useClientPagination"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import { notify } from "@trungpq15/lumora-core-web/shared/lib/notify"
 
@@ -93,7 +95,7 @@ export function EmailTemplatesPage() {
       ? all.filter((item) => item.custom).length
       : 0
   const term = query.trim().toLowerCase()
-  const rows = all
+  const filtered = all
     .filter((item) => (view === "custom" ? item.custom : !item.custom))
     .filter(
       (item) =>
@@ -101,6 +103,15 @@ export function EmailTemplatesPage() {
         nameOf(item.eventKey, item.name).toLowerCase().includes(term) ||
         item.eventKey.includes(term)
     )
+  // A workspace's own templates keep growing (campaigns): the latest changes first. Lumora's emails keep their order.
+  const rows =
+    view === "custom"
+      ? [...filtered].sort((a, b) =>
+          (b.lastModifiedAt ?? "").localeCompare(a.lastModifiedAt ?? "")
+        )
+      : filtered
+  // 2026-12-06: paged, so a long list stays readable.
+  const pagination = useClientPagination(rows)
   const date = (value: string) =>
     new Intl.DateTimeFormat(locale, {
       dateStyle: "medium",
@@ -141,7 +152,10 @@ export function EmailTemplatesPage() {
         <div className="flex flex-col gap-2 border-b border-border/70 px-4 py-2.5 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
           <FilterTabs
             label={t("emailTemplates.scope")}
-            onChange={setView}
+            onChange={(next: TemplateView) => {
+              setView(next)
+              pagination.setPage(1)
+            }}
             tabs={[
               ...(session?.tenantId
                 ? [
@@ -178,7 +192,10 @@ export function EmailTemplatesPage() {
             <Input
               aria-label={t("emailTemplates.search")}
               className="h-9 pl-9"
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value)
+                pagination.setPage(1)
+              }}
               placeholder={t("emailTemplates.search")}
               type="search"
               value={query}
@@ -259,7 +276,7 @@ export function EmailTemplatesPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {rows.map((item) => {
+                {pagination.pageItems.map((item) => {
                   const href = `/admin/email-templates/${encodeURIComponent(item.eventKey)}?scope=${scope}`
                   const drafts = item.languages.filter(
                     (language) => language.hasDraft
@@ -384,6 +401,15 @@ export function EmailTemplatesPage() {
             </Table>
           </div>
         )}
+        {rows.length > 0 ? (
+          <TablePagination
+            currentPage={pagination.page}
+            onPageChange={pagination.setPage}
+            onPageSizeChange={pagination.setPageSize}
+            pageSize={pagination.pageSize}
+            totalItems={pagination.totalItems}
+          />
+        ) : null}
       </section>
       {creating ? (
         <NameDialog

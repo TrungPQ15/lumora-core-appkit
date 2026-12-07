@@ -10,15 +10,23 @@ import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 
 type Preview = { url: string; name: string }
 
+// Only these are shown in the page (as <img>); every other file is saved, never opened as a page of this app.
+const previewTypes = ["image/jpeg", "image/png", "image/webp"]
+
+/**
+ * A blob: link made here runs in the app's own origin, so a saved file gets a neutral type: an HTML or SVG file the
+ * browser opened anyway (download attribute ignored) would otherwise run script as the app.
+ */
+function savedBlob(bytes: Uint8Array<ArrayBuffer>) {
+  return new Blob([bytes], { type: "application/octet-stream" })
+}
+
 /** Saves downloaded file content (base64 bytes) under its file name. */
 export function saveChatFile(content: ChatAttachmentContent) {
   const bytes = Uint8Array.from(atob(content.bytes), (character) =>
     character.charCodeAt(0)
   )
-  saveObjectUrl(
-    URL.createObjectURL(new Blob([bytes], { type: content.contentType })),
-    content.fileName
-  )
+  saveObjectUrl(URL.createObjectURL(savedBlob(bytes)), content.fileName)
 }
 
 function saveObjectUrl(url: string, fileName: string) {
@@ -79,12 +87,13 @@ export function useChatAttachmentPreview(
       const bytes = Uint8Array.from(atob(content.bytes), (character) =>
         character.charCodeAt(0)
       )
+      const preview = previewTypes.includes(content.contentType)
       const url = URL.createObjectURL(
-        new Blob([bytes], { type: content.contentType })
+        preview
+          ? new Blob([bytes], { type: content.contentType })
+          : savedBlob(bytes)
       )
-      if (
-        ["image/jpeg", "image/png", "image/webp"].includes(content.contentType)
-      ) {
+      if (preview) {
         if (scope.previewUrl) URL.revokeObjectURL(scope.previewUrl)
         scope.previewUrl = url
         setState({ scope, preview: { url, name: item.fileName }, error: "" })

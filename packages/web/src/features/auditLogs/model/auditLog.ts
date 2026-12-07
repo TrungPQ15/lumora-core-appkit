@@ -30,6 +30,7 @@ export type SystemAuditRecord = AuditRecordBase & {
   ipAddress: string | null
   userAgent: string | null
   metadata: Record<string, unknown> | null
+  entityName?: string | null
 }
 
 export type PaymentAuditRecord = AuditRecordBase & {
