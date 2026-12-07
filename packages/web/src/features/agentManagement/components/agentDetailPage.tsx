@@ -13,6 +13,7 @@ import {
   Bot,
   FlaskConical,
   History,
+  MessageCircle,
   MessageSquareText,
   Puzzle,
   Settings2,
@@ -47,10 +48,11 @@ import {
 } from "./agentEditorForm"
 import { AgentEvaluationsPanel } from "./agentEvaluationsPanel"
 import { AgentMembersPanel } from "./agentMembersPanel"
+import { AgentChannelsPanel } from "@trungpq15/lumora-core-web/features/channels/components/agentChannelsPanel"
 import { AgentSessionsPanel } from "./agentSessionsPanel"
 
 export type AgentPageTab =
-  AgentEditorSection | "evaluations" | "sessions" | "members"
+  AgentEditorSection | "evaluations" | "sessions" | "members" | "channels"
 
 const formTabs: ReadonlySet<AgentPageTab> = new Set<AgentPageTab>([
   "general",
@@ -70,6 +72,8 @@ const tabs: ReadonlyArray<
   { id: "evaluations", label: "agents.evaluations.open", icon: FlaskConical },
   { id: "sessions", label: "agents.sessions.open", icon: History },
   { id: "members", label: "agents.members", icon: UsersRound },
+  // 2026-12-07: Telegram and Messenger, for people who may connect channels.
+  { id: "channels", label: "agents.page.channels", icon: MessageCircle },
 ]
 
 /**
@@ -100,6 +104,10 @@ export function AgentDetailPage({
   const visible = tabs.filter((item) => {
     if (item.id === "knowledge") return !isNew && can.knowledge
     if (formTabs.has(item.id)) return canEdit
+    if (item.id === "channels")
+      return (
+        !isNew && hasPermission(session, PermissionCode.AgentManageChannels)
+      )
     return !isNew && (item.id === "members" ? can.viewMembers : can.update)
   })
   // "config" was the single configuration tab before the split.
@@ -277,6 +285,9 @@ export function AgentDetailPage({
           ) : null}
           {active.id === "sessions" && listItem ? (
             <AgentSessionsPanel agent={listItem} />
+          ) : null}
+          {active.id === "channels" && !isNew ? (
+            <AgentChannelsPanel agentId={agentId} />
           ) : null}
           {active.id === "members" && listItem ? (
             <AgentMembersPanel

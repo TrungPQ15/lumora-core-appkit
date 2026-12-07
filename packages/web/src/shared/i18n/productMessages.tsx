@@ -1,7 +1,10 @@
 "use client"
 
 import { createContext, useContext, type ReactNode } from "react"
-import type { Locale } from "@trungpq15/lumora-core-web/shared/i18n"
+import {
+  registerProductMessages,
+  type ProductMessageCatalog,
+} from "@trungpq15/lumora-core-web/shared/i18n/productCatalog"
 
 /**
  * The message keys a product adds to the Core catalog. A product augments this interface with its
@@ -16,10 +19,7 @@ export interface ProductMessages {}
 
 export type ProductMessageKey = Extract<keyof ProductMessages, string>
 
-/** Product messages per locale, merged over the Core catalog. */
-export type ProductMessageCatalog = Readonly<
-  Partial<Record<Locale, Readonly<Record<string, string>>>>
->
+export type { ProductMessageCatalog }
 
 const ProductMessagesContext = createContext<ProductMessageCatalog>({})
 
@@ -27,6 +27,8 @@ export function ProductMessagesProvider({
   messages,
   children,
 }: Readonly<{ messages: ProductMessageCatalog; children: ReactNode }>) {
+  // The catalog is fixed for the app's lifetime; registering it again on render changes nothing.
+  registerProductMessages(messages)
   return (
     <ProductMessagesContext.Provider value={messages}>
       {children}

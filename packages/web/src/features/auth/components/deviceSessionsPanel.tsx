@@ -15,6 +15,7 @@ import {
   DialogTitle,
 } from "@trungpq15/lumora-core-web/components/controls"
 import {
+  useDeviceTrustSettingsQuery,
   useDevicesQuery,
   useRevokeAllDevicesMutation,
   useRevokeDeviceMutation,
@@ -28,6 +29,7 @@ import { useAppDispatch } from "@trungpq15/lumora-core-web/shared/store/hooks"
 import { TablePagination } from "@trungpq15/lumora-core-web/shared/components/tablePagination"
 import { useClientPagination } from "@trungpq15/lumora-core-web/shared/hooks/useClientPagination"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
+import { fillMessage } from "@trungpq15/lumora-core-web/shared/lib/displayFormat"
 
 export function DeviceSessionsPanel({ canManage }: { canManage: boolean }) {
   const { t, locale } = useLocale()
@@ -36,6 +38,7 @@ export function DeviceSessionsPanel({ canManage }: { canManage: boolean }) {
   const devices = useDevicesQuery(undefined, {
     refetchOnMountOrArgChange: true,
   })
+  const trustSettings = useDeviceTrustSettingsQuery()
   const pagination = useClientPagination(devices.data ?? [])
   const [trust, trustState] = useTrustCurrentDeviceMutation()
   const [revoke, revokeState] = useRevokeDeviceMutation()
@@ -83,9 +86,13 @@ export function DeviceSessionsPanel({ canManage }: { canManage: boolean }) {
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border/70 px-4 py-3 sm:px-5">
         <div className="min-w-0">
           <h2 className="text-sm font-semibold">{t("devices.title")}</h2>
-          <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
-            {t("devices.description")}
-          </p>
+          {trustSettings.data ? (
+            <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
+              {fillMessage(t("devices.description"), {
+                days: trustSettings.data.idleDays,
+              })}
+            </p>
+          ) : null}
         </div>
         {canManage && devices.data?.length ? (
           <Button

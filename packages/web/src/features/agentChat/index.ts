@@ -1,4 +1,5 @@
 export { AgentChatPage } from "@trungpq15/lumora-core-web/features/agentChat/components/agentChatPage"
+export { AgentChatRouteLoading } from "@trungpq15/lumora-core-web/features/agentChat/components/agentChatRouteLoading"
 export { FloatingAgentChat } from "@trungpq15/lumora-core-web/features/agentChat/components/floatingAgentChat"
 export { useListChatAgentsQuery } from "@trungpq15/lumora-core-web/features/agentChat/api/agentChatApi"
 export { AssistantMarkdown } from "@trungpq15/lumora-core-web/features/agentChat/components/assistantMarkdown"

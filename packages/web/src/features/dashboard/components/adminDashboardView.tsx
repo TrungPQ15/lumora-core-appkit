@@ -8,15 +8,12 @@ import {
   ShieldCheck,
   UsersRound,
 } from "lucide-react"
-import { useAuthSession } from "@trungpq15/lumora-core-web/features/auth"
 import {
   DashboardBlocks,
   type CoreDashboardBlock,
 } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardBlocks"
-import { productQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/model/productQuickActions"
-import { useLumoraProduct } from "@trungpq15/lumora-core-web/features/product/lumoraProductContext"
+import { AiActivityCard } from "@trungpq15/lumora-core-web/features/dashboard/components/aiActivityCard"
 import { AgentStatusCard } from "@trungpq15/lumora-core-web/features/dashboard/components/agentStatusCard"
-import { DashboardQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardQuickActions"
 import type { DashboardStat } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardStatCard"
 import type { DashboardStatEntry } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardStatGrid"
 import { RecentActivityCard } from "@trungpq15/lumora-core-web/features/dashboard/components/recentActivityCard"
@@ -24,7 +21,6 @@ import { TenantOverviewCard } from "@trungpq15/lumora-core-web/features/dashboar
 import { UserDirectoryCard } from "@trungpq15/lumora-core-web/features/dashboard/components/userDirectoryCard"
 import { useAdminDashboardData } from "@trungpq15/lumora-core-web/features/dashboard/hooks/useAdminDashboardData"
 import type { DashboardAccess } from "@trungpq15/lumora-core-web/features/dashboard/model/dashboardAccess"
-import { resolveQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/model/dashboardActions"
 import {
   fillMessage,
   formatCount,
@@ -36,7 +32,6 @@ import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 export function AdminDashboardView({
   access,
 }: Readonly<{ access: DashboardAccess }>) {
-  const session = useAuthSession()
   const { locale, t } = useLocale()
   const data = useAdminDashboardData(access)
   const count = (value: number) => formatCount(value, locale)
@@ -130,8 +125,16 @@ export function AdminDashboardView({
     },
   ]
 
-  const product = useLumoraProduct()
   const blocks: CoreDashboardBlock[] = [
+    // 2026-12-07: what the workspace did with AI comes first; the inventory counts follow.
+    {
+      kind: "widget",
+      id: "aiActivity",
+      order: 20,
+      width: "full",
+      visible: access.audit,
+      content: <AiActivityCard />,
+    },
     { kind: "stats", id: "admin.overview", order: 30, stats },
     {
       kind: "widget",
@@ -170,13 +173,6 @@ export function AdminDashboardView({
   return (
     <div className="space-y-5">
       <DashboardBlocks blocks={blocks} tenantId={null} view="admin" />
-      <DashboardQuickActions
-        actions={resolveQuickActions(
-          access,
-          "admin",
-          productQuickActions(product, session)
-        )}
-      />
     </div>
   )
 }

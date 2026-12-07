@@ -8,6 +8,16 @@ export const brandingImageTypes = [
 
 export type BrandingImageKind = "avatar" | "logo"
 
+/** Why an image could not be prepared; the field words each reason. */
+export type BrandingImageProblem = "type" | "canvas" | "encode" | "size"
+
+export class BrandingImageError extends Error {
+  constructor(readonly problem: BrandingImageProblem) {
+    super(problem)
+    this.name = "BrandingImageError"
+  }
+}
+
 /** Avatars become a 256 px square (centre crop); logos keep their shape within 512 px. */
 export function targetSize(
   kind: BrandingImageKind,
@@ -43,7 +53,7 @@ export async function prepareBrandingImage(
   kind: BrandingImageKind
 ): Promise<Blob> {
   if (!(brandingImageTypes as readonly string[]).includes(file.type))
-    throw new Error("type")
+    throw new BrandingImageError("type")
   const bitmap = await createImageBitmap(file)
   try {
     const size = targetSize(kind, bitmap.width, bitmap.height)
@@ -51,7 +61,7 @@ export async function prepareBrandingImage(
     canvas.width = size.width
     canvas.height = size.height
     const context = canvas.getContext("2d")
-    if (!context) throw new Error("canvas")
+    if (!context) throw new BrandingImageError("canvas")
     if (size.crop)
       context.drawImage(
         bitmap,
@@ -68,8 +78,8 @@ export async function prepareBrandingImage(
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob(resolve, "image/png")
     )
-    if (!blob) throw new Error("encode")
-    if (blob.size > maxBrandingImageBytes) throw new Error("size")
+    if (!blob) throw new BrandingImageError("encode")
+    if (blob.size > maxBrandingImageBytes) throw new BrandingImageError("size")
     return blob
   } finally {
     bitmap.close()

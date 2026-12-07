@@ -49,6 +49,9 @@ export enum ApiTag {
   JobSchedule = "JobSchedule",
   NavigationLayout = "NavigationLayout",
   Usage = "Usage",
+  /** Messaging channels and the customer inbox (2026-12-07). */
+  Channels = "Channels",
+  Inbox = "Inbox",
 }
 
 export enum ApiTagId {
@@ -207,6 +210,8 @@ export const baseApi = createApi({
     ApiTag.JobSchedule,
     ApiTag.NavigationLayout,
     ApiTag.Usage,
+    ApiTag.Channels,
+    ApiTag.Inbox,
   ],
   baseQuery: baseQueryWithReauth,
   endpoints: () => ({}),

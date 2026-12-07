@@ -32,6 +32,7 @@ import {
   switchMode,
   type ScheduleDraft,
 } from "@trungpq15/lumora-core-web/features/jobSchedule/model/scheduleDraft"
+import { wordErrorCode } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import { fillMessage } from "@trungpq15/lumora-core-web/shared/lib/displayFormat"
 
@@ -357,7 +358,11 @@ export function JobScheduleFields({
               </p>
               {check.preview.error ? (
                 <p className="mt-0.5 text-muted-foreground">
-                  {check.preview.error}
+                  {wordErrorCode(
+                    check.preview.errorCode,
+                    check.preview.errorValues,
+                    check.preview.error
+                  )}
                 </p>
               ) : null}
             </div>

@@ -8,6 +8,7 @@ import {
   ComboboxChipsInput,
   ComboboxContent,
   ComboboxEmpty,
+  ComboboxInput,
   ComboboxItem,
   ComboboxList,
   ComboboxValue,
@@ -186,5 +187,75 @@ export function DepartmentIdentity({
         </span>
       </span>
     </span>
+  )
+}
+
+/**
+ * One person chosen from a search (2026-12-07): the single-choice sibling of {@link PeoplePicker}. Only people the
+ * caller offers can be chosen, so a mistyped address never reaches the server.
+ */
+export function PersonSelect({
+  id,
+  options,
+  selected,
+  onSelectedChange,
+  search,
+  onSearchChange,
+  placeholder,
+  emptyLabel,
+  className = "",
+}: Readonly<{
+  id: string
+  options: readonly PeoplePickerOption[]
+  selected: PeoplePickerOption | null
+  onSelectedChange: (selected: PeoplePickerOption | null) => void
+  search: string
+  onSearchChange: (search: string) => void
+  placeholder: string
+  /** Shown when nothing matches (or while loading). */
+  emptyLabel: string
+  className?: string
+}>) {
+  return (
+    <Combobox
+      filter={null}
+      inputValue={search}
+      isItemEqualToValue={(
+        item: PeoplePickerOption,
+        value: PeoplePickerOption
+      ) => item.key === value.key}
+      itemToStringLabel={(item: PeoplePickerOption) =>
+        item.label === item.detail
+          ? item.label
+          : `${item.label} (${item.detail})`
+      }
+      items={[...options]}
+      onInputValueChange={onSearchChange}
+      onValueChange={(value: PeoplePickerOption | null) =>
+        onSelectedChange(value)
+      }
+      value={selected}
+    >
+      <ComboboxInput
+        className={`h-10 w-full ${className}`}
+        id={id}
+        placeholder={placeholder}
+        showClear={selected !== null}
+      />
+      <ComboboxContent>
+        <ComboboxEmpty>{emptyLabel}</ComboboxEmpty>
+        <ComboboxList>
+          {(option: PeoplePickerOption) => (
+            <ComboboxItem key={option.key} value={option}>
+              <Mark option={option} size="item" />
+              <span className="min-w-0 flex-1 truncate">{option.label}</span>
+              <span className="max-w-[50%] shrink-0 truncate text-xs text-muted-foreground">
+                {option.detail}
+              </span>
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
   )
 }

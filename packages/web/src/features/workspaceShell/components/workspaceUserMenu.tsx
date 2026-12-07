@@ -96,58 +96,53 @@ export function WorkspaceUserMenu({
 
   return (
     <>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          aria-label={`${t("shell.accountMenu")}: ${name}`}
-          className="grid size-9 shrink-0 place-items-center rounded-full outline-none transition-shadow hover:ring-2 hover:ring-border focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:ring-2 data-[popup-open]:ring-ring/60"
-          title={name}
-        >
-          <UserAvatar
-            avatarUrl={avatarUrl}
-            className="size-8 text-[11px]"
-            name={name}
-          />
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-72 p-1.5" sideOffset={8}>
-          {/* Base UI menu labels must sit inside a group; outside one, opening the menu throws. */}
-          <DropdownMenuGroup>
-            <DropdownMenuLabel className="flex items-center gap-3 px-2 py-2 font-normal">
-              <UserAvatar
-                avatarUrl={avatarUrl}
-                className="size-10 text-sm"
-                name={name}
-              />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-foreground">
-                  {name}
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`${t("shell.accountMenu")}: ${name}`}
+        className="grid size-9 shrink-0 place-items-center rounded-full outline-none transition-shadow hover:ring-2 hover:ring-border focus-visible:ring-2 focus-visible:ring-ring data-[popup-open]:ring-2 data-[popup-open]:ring-ring/60"
+        title={name}
+      >
+        <UserAvatar
+          avatarUrl={avatarUrl}
+          className="size-8 text-[11px]"
+          name={name}
+        />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-72 p-1.5" sideOffset={8}>
+        {/* Base UI menu labels must sit inside a group; outside one, opening the menu throws. */}
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="flex items-center gap-3 px-2 py-2 font-normal">
+            <UserAvatar
+              avatarUrl={avatarUrl}
+              className="size-10 text-sm"
+              name={name}
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-semibold text-foreground">
+                {name}
+              </span>
+              {email !== name ? (
+                <span className="block truncate text-xs text-muted-foreground">
+                  {email}
                 </span>
-                {email !== name ? (
-                  <span className="block truncate text-xs text-muted-foreground">
-                    {email}
+              ) : null}
+              {departments.length > 0 ? (
+                <span
+                  className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-muted-foreground"
+                  title={t("shell.department")}
+                >
+                  <FolderTree aria-hidden="true" className="size-3 shrink-0" />
+                  <span className="truncate">
+                    <span className="sr-only">{t("shell.department")}: </span>
+                    {departments
+                      .map((path) => path.split(".").join(" › "))
+                      .join(", ")}
                   </span>
-                ) : null}
-                {departments.length > 0 ? (
-                  <span
-                    className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-muted-foreground"
-                    title={t("shell.department")}
-                  >
-                    <FolderTree
-                      aria-hidden="true"
-                      className="size-3 shrink-0"
-                    />
-                    <span className="truncate">
-                      <span className="sr-only">{t("shell.department")}: </span>
-                      {departments
-                        .map((path) => path.split(".").join(" › "))
-                        .join(", ")}
-                    </span>
-                  </span>
-                ) : null}
-                <span className="mt-1 flex flex-wrap gap-1">
-                  {(roles.length > 0
-                    ? roles
-                    : [t("shell.roleUnavailable")]
-                  ).map((role) => (
+                </span>
+              ) : null}
+              <span className="mt-1 flex flex-wrap gap-1">
+                {(roles.length > 0 ? roles : [t("shell.roleUnavailable")]).map(
+                  (role) => (
                     <Badge
                       className="h-5 px-1.5 text-[10px]"
                       key={role}
@@ -155,53 +150,51 @@ export function WorkspaceUserMenu({
                     >
                       {role}
                     </Badge>
-                  ))}
-                </span>
+                  )
+                )}
               </span>
-            </DropdownMenuLabel>
-          </DropdownMenuGroup>
-          {links.length > 0 ? (
-            <>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                {links.map(({ href, dialog: opens, label, icon: Icon }) => (
-                  <DropdownMenuItem
-                    className="gap-2.5 px-2 py-1.5"
-                    key={label}
-                    onClick={() =>
-                      opens ? setDialog(opens) : href ? router.push(href) : null
-                    }
-                  >
-                    <Icon
-                      aria-hidden="true"
-                      className="text-muted-foreground"
-                    />
-                    {t(label)}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuGroup>
-            </>
-          ) : null}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            className="gap-2.5 px-2 py-1.5"
-            disabled={isSigningOut}
-            onClick={() => void signOut()}
-            variant="destructive"
-          >
-            <LogOut aria-hidden="true" />
-            {t("shell.signOut")}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <ProfileDialog
-        onClose={() => setDialog(null)}
-        open={dialog === "profile"}
-      />
-      <PasswordDialog
-        onClose={() => setDialog(null)}
-        open={dialog === "password"}
-      />
+            </span>
+          </DropdownMenuLabel>
+        </DropdownMenuGroup>
+        {links.length > 0 ? (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              {links.map(({ href, dialog: opens, label, icon: Icon }) => (
+                <DropdownMenuItem
+                  className="gap-2.5 px-2 py-1.5"
+                  key={label}
+                  onClick={() =>
+                    opens ? setDialog(opens) : href ? router.push(href) : null
+                  }
+                >
+                  <Icon aria-hidden="true" className="text-muted-foreground" />
+                  {t(label)}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuGroup>
+          </>
+        ) : null}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="gap-2.5 px-2 py-1.5"
+          disabled={isSigningOut}
+          onClick={() => void signOut()}
+          variant="destructive"
+        >
+          <LogOut aria-hidden="true" />
+          {t("shell.signOut")}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+    <ProfileDialog
+      onClose={() => setDialog(null)}
+      open={dialog === "profile"}
+    />
+    <PasswordDialog
+      onClose={() => setDialog(null)}
+      open={dialog === "password"}
+    />
     </>
   )
 }

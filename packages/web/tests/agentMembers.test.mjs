@@ -164,10 +164,12 @@ test("the agent catalog lets agent roles, not only tenant-wide permissions, driv
   )
   assert.match(
     editor,
-    /useState<AgentVisibility>\(\(\) => agent\?\.visibility \?\? AgentVisibility\.Private\)/
+    // Whitespace-tolerant: the formatter may break the call over lines.
+    /useState<AgentVisibility>\(\s*\(\) => agent\?\.visibility \?\? AgentVisibility\.Private\s*\)/
   )
   assert.match(
     menu,
-    /href: "\/agents".*requiredPermissions: \[PermissionCode\.AgentView, PermissionCode\.AgentChat\]/
+    // Within the same menu entry (no closing brace in between), across its lines.
+    /href: "\/agents",[^}]*requiredPermissions: \[PermissionCode\.AgentView, PermissionCode\.AgentChat\]/
   )
 })

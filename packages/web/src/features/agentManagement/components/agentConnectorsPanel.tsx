@@ -6,7 +6,6 @@ import {
   LayoutGrid,
   MoreHorizontal,
   Pencil,
-  Plug,
   Plus,
   RefreshCw,
   Search,
@@ -177,12 +176,6 @@ export function AgentConnectorsCard({
     >
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border/70 px-4 py-3 sm:px-5">
         <div className="flex min-w-0 items-start gap-3">
-          <span
-            aria-hidden="true"
-            className="grid size-8 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground"
-          >
-            <Plug className="size-4" />
-          </span>
           <div className="min-w-0">
             <h2
               className="text-sm font-semibold text-foreground"

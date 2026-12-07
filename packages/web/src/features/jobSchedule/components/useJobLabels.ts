@@ -13,6 +13,7 @@ import {
 } from "@trungpq15/lumora-core-web/features/jobSchedule/model/jobScheduleContracts"
 import type { MessageKey } from "@trungpq15/lumora-core-web/shared/i18n"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
+import { useProductMessages } from "@trungpq15/lumora-core-web/shared/i18n/productMessages"
 import { fillMessage } from "@trungpq15/lumora-core-web/shared/lib/displayFormat"
 import { zoneOffset } from "@trungpq15/lumora-core-web/features/jobSchedule/model/timeZones"
 
@@ -60,14 +61,16 @@ const featureNames: Readonly<Record<string, MessageKey>> = {
   billing: "jobs.feature.billing",
 }
 
+/** The kinds of result Core's jobs report (JobOutputs on the server), each worded with its count. */
 const outputKeys: Readonly<Record<string, MessageKey>> = {
-  Expired: "jobs.output.expired",
-  Deleted: "jobs.output.deleted",
-  "Agents processed:": "jobs.output.agents",
-  "Queues announced:": "jobs.output.queues",
-  Started: "jobs.output.started",
-  Queued: "jobs.output.queued",
-  Sent: "jobs.output.sent",
+  nothing: "jobs.output.nothing",
+  expired: "jobs.output.expired",
+  deleted: "jobs.output.deleted",
+  agentsProcessed: "jobs.output.agents",
+  queuesAnnounced: "jobs.output.queues",
+  started: "jobs.output.started",
+  queued: "jobs.output.queued",
+  sent: "jobs.output.sent",
 }
 
 export const runStatusLabels: Readonly<Record<JobRunStatus, MessageKey>> = {
@@ -131,7 +134,13 @@ export const changeVariants: Readonly<
 /** Names, schedule descriptions, times in the jobs' time zone and durations, in the reader's language. */
 export function useJobLabels(timeZone: string | undefined) {
   const { locale, t } = useLocale()
+  const productMessages = useProductMessages()
   return useMemo(() => {
+    /**
+     * A product's own jobs are worded from its message catalog: jobs.job.<job key>.name / .description and
+     * jobs.feature.<feature key>. Without those keys the server's English text is shown.
+     */
+    const productText = (key: string) => productMessages[locale]?.[key]
     const zone = timeZone || undefined
     const safeFormat = (options: Intl.DateTimeFormatOptions) => {
       try {
@@ -169,16 +178,33 @@ export function useJobLabels(timeZone: string | undefined) {
 
     return {
       jobName: (key: string, fallback: string) =>
-        jobNames[key] ? t(jobNames[key]![0]) : fallback,
-      jobDescription: (key: string, fallback: string) =>
-        jobNames[key] ? t(jobNames[key]![1]) : fallback,
+        jobNames[key]
+          ? t(jobNames[key]![0])
+          : (productText(`jobs.job.${key}.name`) ?? fallback),
+      /** Core's description in the reader's language, with the server's settings (such as days) filled in. */
+      jobDescription: (
+        key: string,
+        fallback: string,
+        values?: Readonly<Record<string, string>> | null
+      ) => {
+        const names = jobNames[key]
+        const template = names
+          ? t(names[1])
+          : productText(`jobs.job.${key}.description`)
+        if (!template) return fallback
+        const text = fillMessage(template, values ?? {})
+        return /\{\w+\}/.test(text) ? fallback : text
+      },
       featureName: (
         key: string | null | undefined,
         fallback: string | null | undefined
       ) =>
         key && featureNames[key]
           ? t(featureNames[key]!)
-          : fallback || key || "",
+          : (key ? productText(`jobs.feature.${key}`) : undefined) ||
+            fallback ||
+            key ||
+            "",
       weekdayName,
       /** A full date and time in the jobs' time zone. */
       time: (iso: string) => dateTime.format(new Date(iso)),
@@ -217,15 +243,16 @@ export function useJobLabels(timeZone: string | undefined) {
           seconds: seconds % 60,
         })
       },
-      /** Core jobs' outputs in the reader's language; other jobs' outputs as they are. */
-      output: (text: string) => {
-        if (text === "Nothing to do") return t("jobs.output.nothing")
-        const counted =
-          /^(Expired|Deleted|Agents processed:|Queues announced:|Started|Queued) (\d+)$/.exec(
-            text
-          )
-        if (!counted) return text
-        return fillMessage(t(outputKeys[counted[1]!]!), { count: counted[2]! })
+      /** A run's result in the reader's language; the job's own text when it reports no known kind. */
+      output: (run: {
+        output: string | null
+        outputKind?: string | null
+        outputCount?: number | null
+      }) => {
+        const key = run.outputKind ? outputKeys[run.outputKind] : undefined
+        return key
+          ? fillMessage(t(key), { count: run.outputCount ?? 0 })
+          : (run.output ?? "")
       },
       /** The schedule in words; null when it is not a shape the quick pick knows (show the cron instead). */
       describe: (cron: string): string | null => {
@@ -274,7 +301,7 @@ export function useJobLabels(timeZone: string | undefined) {
         }
       },
     }
-  }, [locale, t, timeZone])
+  }, [locale, productMessages, t, timeZone])
 }
 
 export type JobLabels = ReturnType<typeof useJobLabels>

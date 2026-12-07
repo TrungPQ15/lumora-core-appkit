@@ -261,10 +261,10 @@ export const zh: Record<MessageKey, string> = {
   "helpAdmin.deleteHint": "永久删除此指南？",
   "devices.title": "设备和受信任的会话",
   "devices.description":
-    "受信任的浏览器会保持登录，即使已开启双重验证。30天未使用后信任将过期。清除 Cookie 或更换浏览器需要重新登录。",
+    "受信任的浏览器会保持登录，即使已开启双重验证。{days}天未使用后信任将过期。清除 Cookie 或更换浏览器需要重新登录。",
   "devices.confirmTitle": "信任此设备？",
   "devices.confirmDescription":
-    "在此浏览器中保持登录，无需再次输入密码或验证码。每次会话刷新将信任期限延长30天。",
+    "在此浏览器中保持登录，无需再次输入密码或验证码。每次会话刷新将信任期限延长{days}天。",
   "devices.sharedWarning":
     "仅在个人设备上确认。请勿信任公共或共享计算机。退出登录或撤销设备将终止信任。",
   "devices.trust": "信任此设备",
@@ -590,7 +590,7 @@ export const zh: Record<MessageKey, string> = {
   "auth.passwordLength": "密码至少需要 8 个字符。",
   "auth.signingIn": "正在登录…",
   "auth.signInTooManyAttempts":
-    "登录尝试次数过多。请等待 15 分钟后重试，或重置密码。",
+    "登录尝试次数过多。请稍等几分钟后重试，或重置密码。",
   "auth.signInFailed": "无法登录，请检查信息后重试。",
   "auth.signOutFailed": "本地会话已结束，但后端无法撤销刷新令牌。",
   "auth.signingUp": "正在创建账号…",
@@ -1143,6 +1143,7 @@ export const zh: Record<MessageKey, string> = {
   "chat.messages": "消息",
   "chat.loadingOlder": "正在加载更早的消息...",
   "chat.scrollToBottom": "滚动到最新消息",
+  "chat.loadingChat": "正在加载聊天…",
   "chat.loadingHistory": "正在加载对话…",
   "chat.historyFailed": "无法加载对话历史记录。",
   "chat.noHistory": "暂无对话。",
@@ -1180,8 +1181,7 @@ export const zh: Record<MessageKey, string> = {
   "chat.plugins.mine": "我的插件",
   "chat.loadingAgents": "正在加载智能体…",
   "chat.loadFailed": "无法加载可用智能体。",
-  "chat.noReadyAgents":
-    "还没有可以聊天的智能体。管理员可在“AI 与智能体”中创建并启用智能体。",
+  "chat.noReadyAgents": "还没有可以聊天的智能体。管理员可在“AI 与智能体”中创建并启用智能体。",
   "chat.sendFailed": "消息发送失败，请重试。",
   "chat.codeRunFailed":
     "代码运行失败或被中断。请重试，或将请求拆分为更小的步骤。",
@@ -1348,6 +1348,132 @@ export const zh: Record<MessageKey, string> = {
   "shell.expandNavigation": "展开导航栏",
   "nav.tenants": "租户",
   "nav.notifications": "通知",
+  "nav.statistics": "统计",
+  "statistics.title": "统计",
+  "statistics.period": "时间范围",
+  "statistics.days": "{days} 天",
+  "statistics.kpi.aiRequests": "AI 使用次数",
+  "statistics.kpi.activeUsers": "使用 AI 的人数",
+  "statistics.kpi.cost": "预估模型费用",
+  "statistics.kpi.newMembers": "新成员",
+  "statistics.costHint": "按各模型价格估算，不含税。",
+  "statistics.change": "较前 {days} 天 {change}",
+  "statistics.noPrevious": "上一周期没有数据",
+  "statistics.daily.title": "每日 AI 使用次数",
+  "statistics.daily.description": "智能体每次调用模型（聊天回复、语音、评估和产品功能）计为一次。",
+  "statistics.daily.empty": "此期间没有 AI 使用。",
+  "statistics.topAgents": "使用最多的智能体",
+  "statistics.topPeople": "使用 AI 最多的人",
+  "statistics.requestsShort": "{count} 次",
+  "statistics.deletedAgent": "已删除的智能体",
+  "statistics.unknownPerson": "已删除的用户",
+  "statistics.noTop": "暂无数据。",
+  "statistics.members.title": "按方案统计成员",
+  "statistics.members.description": "{count} 名活跃成员",
+  "statistics.plan.free": "免费",
+  "statistics.support.title": "支持请求",
+  "statistics.support.waiting": "等待中",
+  "statistics.support.opened": "期间内新提交",
+  "statistics.support.closed": "期间内已关闭",
+  "statistics.support.open": "打开支持管理",
+  "statistics.loadFailed": "无法加载统计数据。",
+  "dashboard.aiActivity.title": "AI 使用情况",
+  "dashboard.aiActivity.description": "此工作区过去 {days} 天的模型使用情况。",
+  "dashboard.aiActivity.open": "查看统计",
+  "agents.page.channels": "渠道",
+  "nav.inbox": "客户收件箱",
+  "notifications.customerHandoffTitle": "{customer} 需要人工协助",
+  "channels.title": "消息渠道",
+  "channels.description": "智能体在 Telegram 和 Facebook Messenger 上回复客户。客户需要人工时，对话会转到客户收件箱。",
+  "channels.connect": "连接渠道",
+  "channels.empty": "还没有渠道。连接 Telegram 机器人或 Facebook 主页，让智能体回复客户。",
+  "channels.kind.Telegram": "Telegram",
+  "channels.kind.Messenger": "Messenger",
+  "channels.enabled": "已开启",
+  "channels.paused": "已暂停",
+  "channels.lastEvent": "最近消息 {time}",
+  "channels.noEvents": "还没有消息",
+  "channels.owner": "连接人：{name}",
+  "channels.lastError": "最近发送错误：{error}",
+  "channels.handoff": "转交给",
+  "channels.handoffEveryone": "所有可用收件箱的人",
+  "channels.pause": "暂停",
+  "channels.resume": "重新开启",
+  "channels.remove": "移除渠道",
+  "channels.actions": "渠道操作",
+  "channels.saved": "已保存",
+  "channels.saveFailed": "无法保存渠道。",
+  "channels.removed": "已移除渠道",
+  "channels.loadFailed": "无法加载渠道。",
+  "channels.safety": "在渠道中，智能体只使用自己的知识和网页搜索：不读取本体数据，不执行操作或插件，也不记住客户。它以连接渠道者的权限和 AI 额度运行。",
+  "channels.removeTitle": "移除 {name}？",
+  "channels.removeDescription": "智能体将停止在此渠道回复，该渠道的对话也会被删除。",
+  "channels.connected": "已连接 {name}",
+  "channels.dialog.title": "连接渠道",
+  "channels.dialog.description": "选择应用并粘贴令牌。令牌会被加密，且不会再次显示。",
+  "channels.dialog.app": "应用",
+  "channels.unavailable.telegram": "服务器还没有接收 Telegram 消息的公开地址。",
+  "channels.unavailable.messenger": "服务器尚未配置 Messenger（Meta 应用密钥和验证令牌）。",
+  "channels.telegram.step1": "在 Telegram 中打开 @BotFather，发送 /newbot。",
+  "channels.telegram.step2": "为机器人设置名称和以“bot”结尾的用户名。",
+  "channels.telegram.step3": "复制 BotFather 发来的令牌（形如 123456789:AA…）并粘贴到下方。",
+  "channels.messenger.step1": "服务器管理员在 Meta for Developers 中将应用的 Messenger Webhook 设为下方地址，并订阅 messages。",
+  "channels.messenger.step2": "在应用的 Messenger 设置中为你的主页生成 Page 访问令牌。",
+  "channels.messenger.step3": "在下方输入主页编号（在主页的“关于”中）和令牌。",
+  "channels.messenger.webhook": "Webhook 地址：",
+  "channels.messenger.pageId": "主页编号",
+  "channels.telegram.token": "机器人令牌",
+  "channels.messenger.token": "Page 访问令牌",
+  "channels.invalidPageId": "主页编号只能是数字。",
+  "channels.invalidToken": "这不像该应用的令牌。",
+  "channels.tokenHint": "连接时会向应用核验。",
+  "inbox.title": "客户收件箱",
+  "inbox.filters": "对话",
+  "inbox.filter.needsPerson": "需要人工",
+  "inbox.filter.agent": "智能体回复中",
+  "inbox.filter.closed": "已关闭",
+  "inbox.filter.all": "全部",
+  "inbox.search": "搜索客户或消息",
+  "inbox.loadFailed": "无法加载收件箱。",
+  "inbox.emptyNeedsPerson": "没有客户在等待人工。",
+  "inbox.empty": "没有对话。",
+  "inbox.pick": "选择一个对话查看。",
+  "inbox.waiting": "等待回复",
+  "inbox.back": "对话列表",
+  "inbox.sendFailed": "消息发送失败。",
+  "inbox.status.Agent": "智能体回复中",
+  "inbox.status.Human": "人工处理中",
+  "inbox.status.Closed": "已关闭",
+  "inbox.assignee": "负责人：{name}",
+  "inbox.reason": "转交原因：{reason}",
+  "inbox.takeOver": "接手",
+  "inbox.returnToAgent": "交还智能体",
+  "inbox.close": "关闭",
+  "inbox.windowClosed": "Messenger 只允许在客户最后一条消息后 24 小时内回复。",
+  "inbox.reply": "回复",
+  "inbox.replyPlaceholder": "输入回复…",
+  "inbox.replyHint": "回复后，此对话中的智能体将暂停。",
+  "inbox.lastCustomerMessage": "客户最后一条消息 {time}",
+  "inbox.send": "发送",
+  "inbox.author.customer": "客户",
+  "inbox.author.agent": "智能体",
+  "inbox.author.staff": "同事",
+  "inbox.failed": "未送达",
+  "inbox.attachment": "[客户发送了文件或贴纸]",
+  "inbox.handoff.agentAsked": "智能体请求人工",
+  "inbox.handoff.empty": "智能体没有给出回答",
+  "inbox.handoff.noModel": "智能体没有可用模型",
+  "inbox.handoff.allowance": "连接渠道者的 AI 额度已用完",
+  "inbox.handoff.ownerAccess": "连接渠道者已无法使用该智能体",
+  "inbox.handoff.agentUnavailable": "智能体已不可用",
+  "inbox.handoff.retries": "智能体多次尝试后仍无法回答",
+  "inbox.handoff.failed": "智能体无法回答（{code}）",
+  "inbox.note.tookOver": "{name} 已接手",
+  "inbox.note.returned": "{name} 已交还智能体",
+  "inbox.note.closed": "{name} 已关闭对话",
+  "inbox.handoff.pageReply": "有人从主页收件箱回复了",
+  "inbox.author.page": "主页收件箱",
+  "inbox.customerFallback": "{app} 客户 …{ref}",
   "nav.auditLogs": "审计日志",
   "profile.title": "个人资料",
   "profile.fullName": "姓名",
@@ -1522,8 +1648,7 @@ export const zh: Record<MessageKey, string> = {
   "departments.saved": "已保存部门。",
   "departments.deleted": "已删除部门。",
   "departments.deleteFailed": "无法删除部门。",
-  "departments.deleteHint":
-    "将解除 {count} 个成员的部门归属；他们仍留在工作区中。共享给此部门的智能体、本体和支持规则将不再与他们共享。",
+  "departments.deleteHint": "将解除 {count} 个成员的部门归属；他们仍留在工作区中。共享给此部门的智能体、本体和支持规则将不再与他们共享。",
   "departments.deleteHasChildren": "请先移动或删除其下级部门",
   "departments.edit": "编辑",
   "departments.addChild": "添加下级部门",
@@ -3008,6 +3133,11 @@ export const zh: Record<MessageKey, string> = {
     "适用于重要变更：用户下次打开 Lumora 时必须同意此版本。",
   "emailSettings.layout.slot.privacyUrl": "隐私政策地址（可能为空）",
   "emailSettings.layout.slot.termsUrl": "使用条款地址（可能为空）",
+  "settings.agents.tabs": "智能体设置",
+  "settings.agents.tab.categories": "分类",
+  "settings.agents.tab.tools": "工具",
+  "settings.agents.tab.plugins": "插件",
+  "settings.agents.tab.functions": "功能分配",
   "settings.agents.title": "分类与函数工具",
   "settings.agents.description":
     "本工作区中智能体可归入的分类，以及可调用的函数工具。",
@@ -3235,7 +3365,10 @@ export const zh: Record<MessageKey, string> = {
   "billingAdmin.grantSetPlan": "设置方案",
   "billingAdmin.grantDescription":
     "用于以其他方式付款的情况，例如现金。原因会保存在付款记录和审计日志中。",
-  "billingAdmin.grantEmail": "账户邮箱",
+  "billingAdmin.grantAccountPlaceholder": "按姓名或邮箱搜索成员",
+  "billingAdmin.grantAccountNone": "没有匹配的活跃成员。",
+  "billingAdmin.grantAccountLoadFailed": "无法加载成员。",
+  "billingAdmin.grantEmail": "账户",
   "billingAdmin.grantPlan": "方案",
   "billingAdmin.grantUntil": "付费至",
   "billingAdmin.grantAmount": "已收金额（可选）",
@@ -3589,7 +3722,7 @@ export const zh: Record<MessageKey, string> = {
     "释放归档时间超过工作区保留期的智能体文件。",
   "jobs.name.purgeRunHistory": "清理作业历史",
   "jobs.description.purgeRunHistory":
-    "删除 90 天前的作业运行记录。计划变更记录会保留。",
+    "删除 {days} 天前的作业运行记录。计划变更记录会保留。",
   "jobs.name.resumeBackgroundWork": "继续后台工作",
   "jobs.description.resumeBackgroundWork":
     "向每个后台工作队列发送一次通知，让重启或消息丢失后遗留的工作继续进行。",
@@ -4255,19 +4388,1338 @@ export const zh: Record<MessageKey, string> = {
   "emailTemplates.event.billingPlanExpired": "套餐已结束",
   "jobs.feature.billing": "付款",
   "jobs.name.billingReminders": "发送套餐提醒",
-  "jobs.description.billingReminders":
-    "向 3 天内到期且不会自动续期的用户，以及套餐刚结束的用户发送邮件。",
+  "jobs.description.billingReminders": "向 {days} 天内到期且不会自动续期的用户，以及套餐刚结束的用户发送邮件。",
   "jobs.output.sent": "已发送 {count}",
   "billingAdmin.cardTitle": "银行卡 (Stripe)",
-  "billingAdmin.cardHint":
-    "用户在 Stripe 付款页面用银行卡付款；套餐每期自动续期。",
+  "billingAdmin.cardHint": "用户在 Stripe 付款页面用银行卡付款；套餐每期自动续期。",
   "billingAdmin.cardEnabled": "允许银行卡付款",
-  "billingAdmin.cardNotConfigured":
-    "服务器尚未配置 Stripe 密钥，因此用户看不到此付款方式。",
-  "billingAdmin.cardOffNote":
-    "关闭银行卡只会停止新的银行卡购买：已用银行卡付款的套餐仍会自动续期，也仍可管理。",
-  "billingAdmin.noPaymentMethod":
-    "银行卡和银行转账都已关闭：用户无法购买套餐。管理员仍可手动设置套餐。",
+  "billingAdmin.cardNotConfigured": "服务器尚未配置 Stripe 密钥，因此用户看不到此付款方式。",
+  "billingAdmin.cardOffNote": "关闭银行卡只会停止新的银行卡购买：已用银行卡付款的套餐仍会自动续期，也仍可管理。",
+  "billingAdmin.noPaymentMethod": "银行卡和银行转账都已关闭：用户无法购买套餐。管理员仍可手动设置套餐。",
   "billing.noPaymentMethod": "此工作区暂不接受在线付款。请联系管理员。",
+  "errors.api.unauthorized":
+    "会话已结束，请重新登录。",
+  "errors.api.forbidden":
+    "你没有执行此操作的权限。",
+  "errors.api.notFound":
+    "找不到此项目，可能已被删除。",
+  "errors.api.concurrency":
+    "其他人同时修改了此内容。请刷新后重试。",
+  "errors.api.rateLimited":
+    "请求过多，请稍候再试。",
+  "errors.api.timeout":
+    "服务器响应超时，请重试。",
+  "errors.api.maintenance":
+    "系统正在维护，请稍后再试。",
+  "errors.api.network":
+    "无法连接服务器，请检查网络后重试。",
+  "errors.api.withReference":
+    "{message}（参考编号：{id}）",
+  "errors.code.AUTH_REAUTHENTICATION_REQUIRED":
+    "信任此设备前，请重新登录。",
+  "errors.code.AUTH_INVALID_CREDENTIALS":
+    "邮箱或密码不正确。",
+  "errors.code.AUTH_EMAIL_TAKEN":
+    "此邮箱已有账户，请直接登录。",
+  "errors.code.AUTH_CODE_INVALID":
+    "验证码不正确或已过期。",
+  "errors.code.AUTH_CODE_COOLDOWN":
+    "请稍候再请求新的验证码。",
+  "errors.code.AUTH_EMAIL_NOT_VERIFIED":
+    "登录前请先验证邮箱。",
+  "errors.code.AUTH_ACCOUNT_INACTIVE":
+    "此账户已停用，请联系管理员。",
+  "errors.code.AUTH_TWO_FACTOR_INVALID":
+    "双重验证码不正确或已过期。",
+  "errors.code.AUTH_TWO_FACTOR_ENABLED":
+    "双重验证已开启。",
+  "errors.code.TENANT_SCOPE_TENANT_REQUIRED":
+    "请先选择一个工作区。",
+  "errors.code.TENANT_SCOPE_USER_REQUIRED":
+    "需要登录。",
+  "errors.code.TENANT_SCOPE_MEMBERSHIP_REQUIRED":
+    "你不是此工作区的成员。",
+  "errors.code.ROLE_LAST_ADMINISTRATOR":
+    "此更改会导致这里没有人能管理角色和用户。",
+  "errors.code.ROLE_BUILT_IN":
+    "内置角色无法删除。",
+  "errors.code.ROLE_NAME_REQUIRED":
+    "请输入角色名称。",
+  "errors.code.ROLE_NOT_FOUND":
+    "找不到该角色。",
+  "errors.code.ROLE_DUPLICATE":
+    "已存在同名角色。",
+  "errors.code.ROLE_INVALID_PERMISSION":
+    "包含无效的权限。",
+  "errors.code.ROLE_READ_ONLY":
+    "只有拥有平台角色管理权限的人才能更改内置角色和平台角色。",
+  "errors.code.ROLE_OWNER_FIXED":
+    "所有者角色始终拥有租户的全部权限并保持启用。",
+  "errors.code.ROLE_PERMISSION_NOT_HELD":
+    "你只能授予自己拥有的权限。",
+  "errors.code.ROLE_WRONG_SCOPE":
+    "平台角色只能包含平台权限，租户角色只能包含租户权限。",
+  "errors.code.ROLE_TENANT_REQUIRED":
+    "请先选择租户：角色在租户内创建。",
+  "errors.code.ROLE_HAS_ASSIGNMENTS":
+    "角色仍有分配的用户时无法删除。",
+  "errors.code.USER_ROLE_NOT_FOUND":
+    "找不到此角色分配。",
+  "errors.code.USER_ROLE_USER_NOT_FOUND":
+    "找不到该用户。",
+  "errors.code.USER_ROLE_ROLE_NOT_FOUND":
+    "找不到该角色。",
+  "errors.code.USER_ROLE_USER_ID_MISMATCH":
+    "请求中的用户不匹配。",
+  "errors.code.USER_ROLE_INVALID_METADATA":
+    "附加数据无效。",
+  "errors.code.USER_ROLE_DUPLICATE":
+    "此人已拥有该角色。",
+  "errors.code.USER_ROLE_NOT_MEMBER":
+    "此人不是该租户的成员。",
+  "errors.code.USER_ROLE_PLATFORM_ROLE_FORBIDDEN":
+    "只有拥有平台角色管理权限的人才能授予或收回平台角色。",
+  "errors.code.AGENT_ACCESS_DENIED":
+    "你在此智能体上没有所需的角色。",
+  "errors.code.AGENT_ACCESS_MEMBER_NOT_FOUND":
+    "此人不是该智能体的成员。",
+  "errors.code.AGENT_ACCESS_MEMBER_ALREADY_EXISTS":
+    "此人已可访问该智能体。",
+  "errors.code.AGENT_ACCESS_CREATOR_IS_IMPLICIT_OWNER":
+    "智能体的创建者始终是所有者，无法更改或移除。",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_NOT_FOUND":
+    "此工作区中找不到该部门。",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_ALREADY_INVITED":
+    "该部门已可访问此智能体。",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_NOT_INVITED":
+    "该部门无权访问此智能体。",
+  "errors.code.AGENT_ACCESS_INVALID_ROLE":
+    "请选择使用、管理或所有者。",
+  "errors.code.AGENT_ACCESS_INVITEE_NOT_TENANT_MEMBER":
+    "只有此工作区的活跃成员才能被邀请使用智能体。",
+  "errors.code.AGENT_CHAT_SESSION_COMPLETED":
+    "此会话已返回结果，不再接收消息。请开始新的会话。",
+  "errors.code.AGENT_CHAT_ANSWER_WITHOUT_FILES":
+    "请先回答智能体的问题，文件请在下一条消息中附加。",
+  "errors.code.AGENT_CHAT_APPROVALS_REQUIRED":
+    "请允许或拒绝智能体等待的每个工具调用。",
+  "errors.code.AGENT_CHAT_NO_APPROVAL_WAITING":
+    "智能体没有在等待决定。",
+  "errors.code.AGENT_CHAT_EVENT_WHILE_WAITING":
+    "会话正在等待人工回答，暂时无法接收事件。",
+  "errors.code.AGENT_CHAT_PROPOSAL_NOT_DECIDED":
+    "必须先对此对话中的提议作出决定，会话才能继续。",
+  "errors.code.AGENT_CHAT_INVALID_ATTACHMENT":
+    "附件不可用、未验证或超出支持的限制。",
+  "errors.code.AGENT_CHAT_ATTACHMENT_NOT_FOUND":
+    "找不到附件。",
+  "errors.code.AGENT_CHAT_INVALID_SESSION_UPDATE":
+    "标题需为 1–200 个字符，状态需为活动或已归档。",
+  "errors.code.AGENT_CHAT_SESSION_READ_ONLY":
+    "此对话已归档或无法更改。",
+  "errors.code.AGENT_CHAT_MODEL_UNAVAILABLE":
+    "请选择此智能体已启用的聊天模型。",
+  "errors.code.AGENT_CHAT_INVALID_PAGINATION":
+    "分页位置或每页数量无效。",
+  "errors.code.AGENT_CHAT_SESSION_NOT_FOUND":
+    "找不到该对话。",
+  "errors.code.AGENT_CHAT_RUN_NOT_FOUND":
+    "找不到智能体的运行记录。",
+  "errors.code.AGENT_CHAT_AGENT_NOT_READY":
+    "智能体尚未准备好聊天。",
+  "errors.code.AGENT_CHAT_UNSUPPORTED_AGENT_MODE":
+    "目前只有文本智能体支持聊天。",
+  "errors.code.AGENT_CHAT_PROVIDER_UNAVAILABLE":
+    "AI 服务未能完成请求，请重试。",
+  "errors.code.AGENT_CHAT_GENERATED_FILE_UNAVAILABLE":
+    "无法读取分析生成的文件。",
+  "errors.code.AGENT_CHAT_FILE_STAGING_UNAVAILABLE":
+    "无法为分析准备附件。",
+  "errors.code.AGENT_CHAT_KNOWLEDGE_SEARCH_UNAVAILABLE":
+    "无法搜索智能体的知识。",
+  "errors.code.AGENT_CONNECTOR_NOT_FOUND":
+    "找不到连接器。",
+  "errors.code.AGENT_CONNECTOR_NAME_REQUIRED":
+    "请为连接器命名，最多 {max} 个字符。",
+  "errors.code.AGENT_CONNECTOR_INVALID_LABEL":
+    "标签须以小写字母开头，只能包含小写字母、数字和 '_'（最多 40 个）。",
+  "errors.code.AGENT_CONNECTOR_LABEL_TAKEN":
+    "此标签已被工作区的其他连接器使用。",
+  "errors.code.AGENT_CONNECTOR_INVALID_URL":
+    "服务器地址须为公开的 https URL，最多 500 个字符。",
+  "errors.code.AGENT_CONNECTOR_DESCRIPTION_TOO_LONG":
+    "描述最多 {max} 个字符。",
+  "errors.code.AGENT_CONNECTOR_TOKEN_TOO_LONG":
+    "访问令牌最多 {max} 个字符。",
+  "errors.code.AGENT_CONNECTOR_TOOLS_REQUIRED":
+    "最多列出 50 个工具名称，不含空格。",
+  "errors.code.AGENT_CONNECTOR_INVALID_APPROVAL_MODE":
+    "请选择辅助、每次询问或全部允许。",
+  "errors.code.AGENT_CONNECTOR_INVALID_DETAILS":
+    "发布者最多 100 个字符，类别最多 40 个，图标须为公开 https 地址。",
+  "errors.code.AGENT_CONNECTOR_INVALID_SIGN_IN":
+    "请选择登录方式；按人登录需要服务器地址。",
+  "errors.code.AGENT_CONNECTOR_SIGN_IN_UNAVAILABLE":
+    "按人登录需要 API 的公开地址（AgentPlugins:PublicApiBaseUrl 或 Email:PublicApiBaseUrl）。",
+  "errors.code.AGENT_CONNECTOR_NO_SIGN_IN":
+    "此服务器没有 Lumora 可用的 OAuth 登录（带 PKCE 的 MCP 授权）。请选择共享。",
+  "errors.code.AGENT_CONNECTOR_NEEDS_REGISTERED_APP":
+    "此服务器不允许 Lumora 自行注册。请在该服务注册一个应用，重定向地址为 {redirectUri}，将其客户端 ID 和密钥写入服务器配置（AgentPlugins:Apps:<名称>），然后选择该登录应用。",
+  "errors.code.AGENT_CONNECTOR_APP_NOT_CONFIGURED":
+    "登录应用“{name}”未在此服务器上配置。请设置 AgentPlugins:Apps:{name}:ClientId 和 ClientSecret（Key Vault、用户机密或环境变量）。",
+  "errors.code.AGENT_CONNECTOR_TOO_MANY":
+    "每个工作区最多 {max} 个连接器。",
+  "errors.code.AGENT_DELETION_STARTED":
+    "已开始删除智能体资源。请重试删除；此智能体已无法恢复。",
+  "errors.code.AGENT_RETAINED_HISTORY":
+    "此智能体保留有聊天或使用记录。请归档而不是删除。",
+  "errors.code.AGENT_NOT_FOUND":
+    "找不到智能体。",
+  "errors.code.AGENT_NAME_REQUIRED":
+    "请输入智能体名称。",
+  "errors.code.AGENT_CATEGORY_NOT_FOUND":
+    "请选择此工作区的智能体类别。",
+  "errors.code.AGENT_FUNCTION_NOT_ALLOWED":
+    "所选的某个函数工具未提供给此工作区的智能体。",
+  "errors.code.AGENT_NAME_ALREADY_EXISTS":
+    "已存在同名智能体。",
+  "errors.code.AGENT_INVALID_STATE":
+    "智能体当前状态下无法更改。",
+  "errors.code.AGENT_DEFAULT_MODEL_REQUIRED":
+    "请选择一个或多个已启用的聊天模型，并只指定一个默认模型。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND":
+    "找不到所选模型。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
+    "所选模型已停用。",
+  "errors.code.AGENT_CHAT_MODEL_REQUIRED":
+    "所选模型必须支持聊天。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
+    "所选模型不能用于配置智能体。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":
+    "所选模型没有部署名称。",
+  "errors.code.AGENT_TEMPERATURE_NOT_SUPPORTED":
+    "所选模型不支持自定义温度。",
+  "errors.code.AGENT_UNSUPPORTED_MODEL_PROVIDER":
+    "只能使用 Microsoft Foundry 的模型部署。",
+  "errors.code.AGENT_TENANT_CONTEXT_REQUIRED":
+    "请先选择一个工作区。",
+  "errors.code.AGENT_USER_CONTEXT_REQUIRED":
+    "需要登录。",
+  "errors.code.AGENT_TENANT_MEMBERSHIP_REQUIRED":
+    "你不是此工作区的成员。",
+  "errors.code.AGENT_DELETION_CLEANUP_FAILED":
+    "部分智能体文件或对话未能删除。智能体已归档，请重试删除。",
+  "errors.code.AGENT_PICKED_PLUGIN_NOT_READY":
+    "所选插件暂不可用：请先在 设置 › 插件 中连接或开启。",
+  "errors.code.AGENT_GROUP_NOT_FOUND":
+    "找不到智能体组。",
+  "errors.code.AGENT_GROUP_CONVERSATION_NOT_FOUND":
+    "找不到群组对话。",
+  "errors.code.AGENT_GROUP_RUN_NOT_FOUND":
+    "找不到群组运行记录。",
+  "errors.code.AGENT_GROUP_COORDINATOR_NOT_MEMBER":
+    "协调者必须是群组成员之一。",
+  "errors.code.AGENT_GROUP_CONVERSATION_READ_ONLY":
+    "此群组对话已归档。",
+  "errors.code.AGENT_GROUP_INVALID_CONVERSATION_UPDATE":
+    "标题需为 1–200 个字符，状态需为活动或已归档。",
+  "errors.code.AGENT_GROUP_INVALID_PAGINATION":
+    "分页位置、每页数量或顺序无效。",
+  "errors.code.AGENT_GROUP_TARGET_NOT_MEMBER":
+    "提到的智能体不是此群组的成员。",
+  "errors.code.AGENT_GROUP_RUN_NOT_STOPPABLE":
+    "只能停止排队中或运行中的群组运行。",
+  "errors.code.AGENT_GROUP_RUN_NOT_RETRYABLE":
+    "只有在没有其他运行时，才能重试最近一次失败或停止的运行。",
+  "errors.code.AGENT_GROUP_MEMBER_UNAVAILABLE":
+    "智能体“{agentName}”不可用：它必须处于活动状态、允许你聊天，并有默认聊天模型。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_FOUND":
+    "找不到智能体。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_READY":
+    "添加知识文件前，智能体必须先在 Microsoft Foundry 中完成配置。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_TENANT_MEMBERSHIP_REQUIRED":
+    "需要是工作区的活跃成员才能上传知识文件。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_INVALID_UPLOAD":
+    "上传的知识文件无效。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_ALREADY_ADDED":
+    "此文件已在智能体的知识中。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_UNSUPPORTED_TYPE":
+    "此类文件无法添加到智能体的知识中。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_QUEUE_PUBLISH_FAILED":
+    "文件已保存，但未能加入处理队列。请重试。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_NOT_FOUND":
+    "找不到此智能体的知识文件。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_INDEXING_IN_PROGRESS":
+    "知识文件正在建立索引，完成后请重试。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_PROVIDER_CLEANUP_FAILED":
+    "无法从智能体的搜索索引中移除该文件。未删除任何内容，请重试。",
+  "errors.code.AGENT_PROVISIONING_UNSUPPORTED_PROVIDER":
+    "不支持该智能体提供商。",
+  "errors.code.AGENT_PROVISIONING_FAILED":
+    "未能在提供商处创建智能体，请重试。",
+  "errors.code.AGENT_PROVISIONING_INVALID_CONFIGURATION":
+    "服务器上的 Microsoft Foundry 配置无效。",
+  "errors.code.AI_MODEL_DEPLOYMENT_DISABLE_BEFORE_DELETE":
+    "删除前请先停用该模型。",
+  "errors.code.AI_MODEL_DEPLOYMENT_IN_USE":
+    "此模型已分配给智能体或保留在聊天/使用记录中。请保持停用而不是删除。",
+  "errors.code.AI_MODEL_DEPLOYMENT_NOT_FOUND":
+    "找不到该模型。",
+  "errors.code.AI_MODEL_DEPLOYMENT_DUPLICATE_DEPLOYMENT_NAME":
+    "已存在使用此部署名称的模型。",
+  "errors.code.TENANT_AGENT_SETTINGS_TENANT_NOT_FOUND":
+    "找不到该租户。",
+  "errors.code.TENANT_AGENT_SETTINGS_CATEGORIES_REQUIRED":
+    "请提交完整的类别列表。",
+  "errors.code.TENANT_AGENT_SETTINGS_TOO_MANY_CATEGORIES":
+    "每个工作区最多 50 个智能体类别。",
+  "errors.code.TENANT_AGENT_SETTINGS_INVALID_CATEGORY_NAME":
+    "类别名称需为 1–60 个字符。",
+  "errors.code.TENANT_AGENT_SETTINGS_DUPLICATE_CATEGORY_NAME":
+    "每个类别名称只能使用一次。",
+  "errors.code.TENANT_AGENT_SETTINGS_UNKNOWN_CATEGORY":
+    "列表中有不属于此租户的类别。",
+  "errors.code.TENANT_AGENT_SETTINGS_UNKNOWN_FUNCTION":
+    "请从目录中选择函数工具，每个一次。",
+  "errors.code.TENANT_AGENT_SETTINGS_INVALID_PERSONAL_PLUGIN_LIMIT":
+    "个人插件上限为 0 到 {max} 之间的数字。",
+  "errors.code.AGENT_EVALUATION_SUITE_NOT_FOUND":
+    "找不到评估套件。",
+  "errors.code.AGENT_EVALUATION_CASE_NOT_FOUND":
+    "找不到评估用例。",
+  "errors.code.AGENT_EVALUATION_RUN_NOT_FOUND":
+    "找不到评估运行。",
+  "errors.code.AGENT_EVALUATION_SOURCE_RUN_NOT_FOUND":
+    "只有你自己与此智能体的直接聊天才能变成用例。",
+  "errors.code.AGENT_FEEDBACK_ANSWER_NOT_FOUND":
+    "找不到该回答。",
+  "errors.code.AGENT_FEEDBACK_INVALID_RATING":
+    "请将回答评为有帮助或没帮助。",
+  "errors.code.AGENT_FUNCTION_MAPPING_UNKNOWN_FUNCTION":
+    "此智能体功能不存在。",
+  "errors.code.AGENT_FUNCTION_MAPPING_AGENT_NOT_USABLE":
+    "智能体尚未准备好此功能，或交互方式不对。",
+  "errors.code.AGENT_FUNCTION_MAPPING_MODEL_NOT_AVAILABLE":
+    "请选择智能体已启用的模型。",
+  "errors.code.AGENT_FUNCTION_MAPPING_CONFLICT":
+    "映射已更改，请刷新后重试。",
+  "errors.code.AGENT_PERSONAL_PLUGIN_NOT_SUPPORTED":
+    "此工作区不提供该插件。",
+  "errors.code.AGENT_PERSONAL_PLUGIN_TURNED_OFF":
+    "此工作区已关闭个人插件。",
+  "errors.code.AGENT_PERSONAL_PLUGIN_LIMIT_REACHED":
+    "你最多只能开启 {limit} 个插件。请先关闭一个。",
+  "errors.code.AGENT_PLUGIN_CATALOG_NOT_FOUND":
+    "找不到目录条目。",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_KEY":
+    "键须以小写字母开头，只能包含小写字母、数字和 '_'（最多 40 个）。",
+  "errors.code.AGENT_PLUGIN_CATALOG_KEY_TAKEN":
+    "此键已被其他条目使用。",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_DETAILS":
+    "请检查信息：名称最多 100 个字符，服务器为公开 https 地址，发布者最多 100 个字符，类别和图标有效。",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_SIGN_IN":
+    "请选择登录方式。范围最多 1,000 个字符，登录应用名称只能包含小写字母、数字、'_' 或 '-'。",
+  "errors.code.AGENT_PLUGIN_NOT_FOUND":
+    "找不到插件。",
+  "errors.code.AGENT_PLUGIN_NOT_PERSONAL":
+    "此插件不需要每个人单独登录。",
+  "errors.code.AGENT_PLUGIN_NOT_READY":
+    "此插件的登录尚未设置，请询问管理员。",
+  "errors.code.SKILL_IMPORT_SOURCE_REQUIRED":
+    "请提供 GitHub 文件夹地址，或上传 .zip 或 .skill 文件。",
+  "errors.code.SKILL_IMPORT_NOTHING_FOUND":
+    "那里没有找到包含 SKILL.md 的文件夹。",
+  "errors.code.SKILL_IMPORT_NOTHING_SELECTED":
+    "请至少选择一个可导入的技能。",
+  "errors.code.AGENT_FILE_RETENTION_INVALID_DAYS":
+    "请选择 0（关闭）或 1 到 {max} 天。",
+  "errors.code.AI_USAGE_INVALID_RANGE":
+    "使用报告的日期范围无效。",
+  "errors.code.AUDIT_LOG_INVALID_FILTERS":
+    "审计日志的筛选条件无效。",
+  "errors.code.EXTERNAL_LOGIN_PROVIDER_UNAVAILABLE":
+    "此登录方式不可用。",
+  "errors.code.EXTERNAL_LOGIN_NOT_LINKED":
+    "此登录方式未关联到你的账户。",
+  "errors.code.USER_INVITATION_INVALID":
+    "邀请无效、已过期或已被接受。",
+  "errors.code.USER_INVITATION_UNAVAILABLE":
+    "此账户或成员资格不可用，请联系管理员。",
+  "errors.code.USER_INVITATION_FORBIDDEN":
+    "需要是发出邀请的租户的活跃成员。",
+  "errors.code.USER_INVITATION_INVALID_ORIGIN":
+    "请使用此租户已注册且启用的门户域名。",
+  "errors.code.USER_INVITATION_ALREADY_MEMBER":
+    "此人已是该租户的成员。",
+  "errors.code.USER_INVITATION_COOLDOWN":
+    "请等待 60 秒后再向此邮箱发送邀请。",
+  "errors.code.USER_INVITATION_NOT_FOUND":
+    "找不到邀请。",
+  "errors.code.USER_INVITATION_ALREADY_ACCEPTED":
+    "此邀请已被接受。",
+  "errors.code.USER_INVITATION_SIGN_IN_REQUIRED":
+    "接受前请先用受邀邮箱登录。现有密码不能通过邀请更改。",
+  "errors.code.BANK_TRANSFER_INVALID_WEBHOOK_KEY":
+    "银行流水 Webhook 密钥缺失或错误。",
+  "errors.code.BANK_TRANSFER_INVALID_WEBHOOK_PAYLOAD":
+    "银行交易数据格式错误。",
+  "errors.code.BANK_TRANSFER_INVALID_RECEIPT_QUERY":
+    "请选择列出的视图，搜索内容最多 100 个字符。",
+  "errors.code.BILLING_CATALOG_ACCESS_DENIED":
+    "需要是当前工作区的活跃成员。",
+  "errors.code.BILLING_CATALOG_VERSION_CONFLICT":
+    "价格已更改，请刷新后重试。",
+  "errors.code.BILLING_CATALOG_PROMOTION_NOT_FOUND":
+    "找不到促销。",
+  "errors.code.SUBSCRIPTION_TIER_GRANT_ACCESS_DENIED":
+    "你没有手动设置套餐的权限。",
+  "errors.code.BRANDING_IMAGE_NOT_FOUND":
+    "找不到图片。",
+  "errors.code.BRANDING_IMAGE_EMPTY":
+    "请选择一个图片文件。",
+  "errors.code.BRANDING_IMAGE_TOO_LARGE":
+    "图片最大 1 MB。",
+  "errors.code.BRANDING_IMAGE_UNSUPPORTED_FORMAT":
+    "请使用 PNG、JPEG 或 WebP 图片。",
+  "errors.code.CHANNEL_NOT_FOUND":
+    "找不到渠道。",
+  "errors.code.CHANNEL_CONVERSATION_NOT_FOUND":
+    "找不到会话。",
+  "errors.code.CHANNEL_AGENT_NOT_FOUND":
+    "找不到智能体。",
+  "errors.code.DATA_LIFECYCLE_UNKNOWN_KIND":
+    "此类对象不能在这里删除。",
+  "errors.code.DATA_LIFECYCLE_NOT_FOUND":
+    "找不到该对象。",
+  "errors.code.DATA_LIFECYCLE_FORBIDDEN":
+    "你不能删除此类对象。",
+  "errors.code.DATA_LIFECYCLE_NOT_IN_TRASH":
+    "请先将其移到回收站。",
+  "errors.code.DATA_LIFECYCLE_NAME_MISMATCH":
+    "请准确输入名称以确认。",
+  "errors.code.DATA_LIFECYCLE_INVALID_PAGE":
+    "页码须从 1 开始，每页数量为 1 到 100。",
+  "errors.code.DATA_LIFECYCLE_INVALID_DAYS":
+    "请选择 0（保留至删除）或 1 到 3650 天。",
+  "errors.code.DEPARTMENT_NOT_FOUND":
+    "找不到该部门。",
+  "errors.code.DEPARTMENT_PARENT_NOT_FOUND":
+    "找不到上级部门。",
+  "errors.code.DEPARTMENT_INVALID_NAME":
+    "部门名称需为 1–120 个字符。",
+  "errors.code.DEPARTMENT_DESCRIPTION_TOO_LONG":
+    "描述最多 500 个字符。",
+  "errors.code.DEPARTMENT_DUPLICATE_NAME":
+    "同一上级下已有同名部门。",
+  "errors.code.DEPARTMENT_CYCLE":
+    "部门不能移到自身或其子部门之下。",
+  "errors.code.DEPARTMENT_HAS_CHILDREN":
+    "请先移动或删除子部门。",
+  "errors.code.DEPARTMENT_INVALID_MEMBERS":
+    "请选择 1 到 100 名此工作区的活跃成员。",
+  "errors.code.DEPARTMENT_MEMBER_NOT_FOUND":
+    "此人不在该部门。",
+  "errors.code.DEPARTMENT_SAME_DEPARTMENT":
+    "请选择另一个部门进行调动。",
+  "errors.code.DEPARTMENT_TOO_MANY_USERS":
+    "每次最多查询 200 人。",
+  "errors.code.DEPARTMENT_INVALID_QUERY":
+    "搜索内容最多 100 个字符。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_FOUND":
+    "找不到活动。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_EDITABLE":
+    "只能更改草稿和已排期的活动。如需再次发送，请复制。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_CANCELLABLE":
+    "只能取消已排期或正在发送的活动。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_SENDABLE":
+    "此活动已发送或已取消。",
+  "errors.code.EMAIL_CAMPAIGN_SENDING":
+    "删除前请先取消活动。",
+  "errors.code.EMAIL_CAMPAIGN_NO_RECIPIENTS":
+    "受众中还没有任何人。",
+  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_IN_PAST":
+    "请选择将来的时间。",
+  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_TOO_FAR":
+    "请选择一年内的时间。",
+  "errors.code.EMAIL_CAMPAIGN_NO_TENANT":
+    "请先选择一个工作区。",
+  "errors.code.EMAIL_CAMPAIGN_INVALID_LINK":
+    "此链接无效。",
+  "errors.code.EMAIL_CAMPAIGN_NO_EMAIL":
+    "你的账户没有邮箱地址。",
+  "errors.code.EMAIL_CAMPAIGN_TEST_FAILED":
+    "测试邮件发送失败。",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_FOUND":
+    "请选择工作区的模板（邮件 › 模板）。",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_PUBLISHED":
+    "发送前请至少用一种语言发布模板。",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_IN_USE":
+    "有已排期或正在发送的活动使用此模板。请先取消它。",
+  "errors.code.EMAIL_SETTINGS_TENANT_REQUIRED":
+    "请先选择一个工作区。",
+  "errors.code.EMAIL_SETTINGS_FORBIDDEN":
+    "你无法更改邮件设置。",
+  "errors.code.EMAIL_SETTINGS_NOT_FOUND":
+    "此项目不存在。",
+  "errors.code.EMAIL_TEMPLATE_NOT_FOUND":
+    "此邮件或语言不存在。",
+  "errors.code.EMAIL_TEMPLATE_FORBIDDEN":
+    "你无法更改这些模板。",
+  "errors.code.EMAIL_TEMPLATE_TENANT_REQUIRED":
+    "请先选择一个工作区。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_SUBJECT":
+    "主题需为 1–200 个字符。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_PREHEADER":
+    "预览文本最多 200 个字符。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_BODY":
+    "正文需为 1–100,000 个字符。",
+  "errors.code.EMAIL_TEMPLATE_NO_DRAFT":
+    "没有可发布的草稿。",
+  "errors.code.EMAIL_TEMPLATE_NO_OVERRIDE":
+    "此工作区在该语言下使用默认模板。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_RECIPIENTS":
+    "请输入 1 到 5 个有效的邮箱地址。",
+  "errors.code.EMAIL_TEMPLATE_MISSING_VALUES":
+    "发送前请填写 {names}。",
+  "errors.code.HELP_CENTER_ACCESS_DENIED":
+    "需要是当前工作区的活跃成员。",
+  "errors.code.HELP_CENTER_ARTICLE_NOT_FOUND":
+    "找不到帮助文章。",
+  "errors.code.HELP_CENTER_VERSION_CONFLICT":
+    "文章已更改，请刷新后重试。",
+  "errors.code.HELP_CENTER_TICKET_NOT_FOUND":
+    "找不到支持请求。",
+  "errors.code.JOB_FORBIDDEN":
+    "你无法管理后台任务。",
+  "errors.code.JOB_NOT_FOUND":
+    "此任务不存在或未分配。",
+  "errors.code.JOB_UNKNOWN_JOB":
+    "此任务未声明。",
+  "errors.code.JOB_INVALID_MAX_DURATION":
+    "最长运行时间须在 {min} 到 {max} 分钟之间。",
+  "errors.code.JOB_INVALID_TIME_ZONE":
+    "请从列表中选择时区。",
+  "errors.code.JOB_INVALID_RANGE":
+    "开始日期须早于结束日期。",
+  "errors.code.LEGAL_NOT_FOUND":
+    "此文档或版本不存在。",
+  "errors.code.LEGAL_FORBIDDEN":
+    "你无法更改法律文档。",
+  "errors.code.LEGAL_INVALID_TITLE":
+    "标题需为 1–200 个字符。",
+  "errors.code.LEGAL_INVALID_BODY":
+    "正文需为 1–200,000 个字符。",
+  "errors.code.LEGAL_INVALID_NOTE":
+    "备注最多 500 个字符。",
+  "errors.code.NAVIGATION_LAYOUT_TENANT_REQUIRED":
+    "请先选择一个工作区。",
+  "errors.code.NOTIFICATION_INVALID_PREFERENCES":
+    "请填写通知偏好设置。",
+  "errors.code.NOTIFICATION_NOT_FOUND":
+    "找不到通知。",
+  "errors.code.ONTOLOGY_ACTION_NOT_FOUND":
+    "此包版本中找不到该操作类型。",
+  "errors.code.ONTOLOGY_ACTION_PROPOSAL_NOT_FOUND":
+    "找不到操作提议。",
+  "errors.code.ONTOLOGY_ACTION_LOG_ENTRY_NOT_FOUND":
+    "找不到操作日志条目。",
+  "errors.code.ONTOLOGY_ACTION_EDITOR_REQUIRED":
+    "运行此操作需要在包所在工作区拥有编辑者角色。",
+  "errors.code.ONTOLOGY_ACTION_OWNER_REQUIRED":
+    "只有请求者以外的工作区所有者才能批准此操作。",
+  "errors.code.ONTOLOGY_ACTION_NOT_REQUESTER":
+    "只有提议对象本人才能确认。",
+  "errors.code.ONTOLOGY_ACTION_NOT_PENDING":
+    "此提议已作出决定。",
+  "errors.code.ONTOLOGY_ACTION_EXPIRED":
+    "提议已过期，请重新提议该操作。",
+  "errors.code.ONTOLOGY_ACTION_CONFLICT":
+    "操作运行期间对象发生变化，未应用任何内容。请重试。",
+  "errors.code.ONTOLOGY_ACTION_NOT_REVERTIBLE":
+    "此操作无法撤销。",
+  "errors.code.ONTOLOGY_ACTION_ALREADY_REVERTED":
+    "此操作已撤销。",
+  "errors.code.ONTOLOGY_ACTION_CHANGED_SINCE":
+    "此操作之后对象已更改，撤销会丢失这些更改。",
+  "errors.code.ONTOLOGY_ACTION_APPROVAL_NEEDED":
+    "此操作需要工作区所有者批准，请改为申请批准。",
+  "errors.code.ONTOLOGY_ENGINE_DATA_ACCESS_DENIED":
+    "你无权访问此包的数据。请让工作区所有者将你添加为查看者。",
+  "errors.code.ONTOLOGY_ENGINE_OBJECT_NOT_FOUND":
+    "找不到该对象。",
+  "errors.code.ONTOLOGY_ENGINE_NO_PUBLISHED_VERSION":
+    "该包没有可用于读取对象的已发布版本。",
+  "errors.code.ONTOLOGY_ENGINE_PROPERTY_RESTRICTED":
+    "“{objectType}”的“{property}”对你的角色受限，无法筛选、排序、分组、追踪或返回。",
+  "errors.code.ONTOLOGY_INTEGRATION_NOT_FOUND":
+    "找不到集成。",
+  "errors.code.ONTOLOGY_INTEGRATION_DUPLICATE":
+    "已存在同名或同主机的集成。",
+  "errors.code.ONTOLOGY_PACK_NOT_FOUND":
+    "找不到本体包。",
+  "errors.code.ONTOLOGY_VERSION_NOT_FOUND":
+    "找不到本体包的版本。",
+  "errors.code.ONTOLOGY_DEFINITION_NOT_FOUND":
+    "此版本中找不到该定义。",
+  "errors.code.ONTOLOGY_PACK_API_NAME_EXISTS":
+    "已存在使用此 API 名称的包。",
+  "errors.code.ONTOLOGY_ACCESS_DENIED":
+    "你在此本体上没有所需权限。",
+  "errors.code.ONTOLOGY_CREATE_DENIED":
+    "你不能创建或导入本体。",
+  "errors.code.ONTOLOGY_DEFINITION_EXISTS":
+    "此版本中已存在使用此 API 名称的定义。",
+  "errors.code.ONTOLOGY_DRAFT_EXISTS":
+    "该包已有草稿。请先发布或丢弃它。",
+  "errors.code.ONTOLOGY_VERSION_NOT_DRAFT":
+    "只能更改草稿版本。",
+  "errors.code.ONTOLOGY_PACK_ARCHIVED":
+    "该包已归档。",
+  "errors.code.ONTOLOGY_TOO_MANY_DEFINITIONS":
+    "每个版本最多 300 个定义。",
+  "errors.code.ONTOLOGY_NO_PUBLISHED_VERSION":
+    "该包没有已发布的版本。",
+  "errors.code.ONTOLOGY_VERSION_NOT_PUBLISHED":
+    "只能选择该包的已发布版本。",
+  "errors.code.ONTOLOGY_PACK_NOT_ARCHIVED":
+    "删除数据前请先归档该包。",
+  "errors.code.ONTOLOGY_PACK_IN_USE":
+    "仍有 {agents} 个智能体在使用此包。请先为它们选择其他包。",
+  "errors.code.ONTOLOGY_PUBLISH_BLOCKED":
+    "此版本有 {errorCount} 个验证错误。请在发布前修复。",
+  "errors.code.AUTH_DEVICE_SESSION_INVALID":
+    "此设备的会话无效或已过期，请重新登录。",
+  "errors.code.AUTH_FIELDS_REQUIRED":
+    "请填写必填项。",
+  "errors.code.SUBSCRIPTION_CHECKOUT_NOT_FOUND":
+    "找不到结账会话。",
+  "errors.code.SUBSCRIPTION_NO_BILLING_ACCOUNT":
+    "没有可管理的 Stripe 订阅。",
+  "errors.code.SUBSCRIPTION_USER_NOT_FOUND":
+    "找不到该用户。",
+  "errors.code.SUBSCRIPTION_PAYMENT_NOT_FOUND":
+    "找不到付款记录。",
+  "errors.code.SUBSCRIPTION_INVALID_PAYMENT_COMPLETION":
+    "需要付款完成状态。",
+  "errors.code.USER_SELF_LIFECYCLE_CHANGE":
+    "你不能停用、移除或删除自己。",
+  "errors.code.USER_ACCOUNT_INACTIVE":
+    "账户本身已停用，无法在租户中重新启用。",
+  "errors.code.USER_VERIFICATION_REQUIRED":
+    "更改账户状态需要已验证的账户。",
+  "errors.code.USER_DEACTIVATE_BEFORE_DELETE":
+    "删除前请先停用账户。",
+  "errors.code.USER_HAS_RELATED_DATA":
+    "该账户仍有成员资格或保留的数据。请移除不用的成员资格，或保持账户停用。",
+  "errors.code.USER_NOT_FOUND":
+    "找不到该用户。",
+  "errors.code.USER_CURRENT_PASSWORD_INVALID":
+    "当前密码不正确。",
+  "errors.code.USER_PASSWORD_REQUIRED":
+    "请输入密码。",
+  "errors.code.STATISTICS_INVALID_PERIOD":
+    "请选择 7、30 或 90 天的周期。",
+  "errors.code.TENANT_STATUS_ACTION_REQUIRED":
+    "请使用单独的启用或停用操作来更改租户状态。",
+  "errors.code.TENANT_NOT_FOUND":
+    "此地址没有对应的活动租户。",
+  "errors.code.TENANT_INVALID_HOST":
+    "主机地址无效。",
+  "errors.code.TENANT_INVALID_TENANT_CONTEXT":
+    "请求的工作区无效。",
+  "errors.code.TENANT_MEMBERSHIP_REQUIRED":
+    "你不是此工作区的成员。",
+  "errors.code.TENANT_REGISTRATION_DISABLED":
+    "此私有工作区已关闭自助注册。",
+  "errors.code.TENANT_MANAGEMENT_NOT_FOUND":
+    "找不到该租户。",
+  "errors.code.TENANT_INACTIVE":
+    "该租户已停用。",
+  "errors.code.TENANT_SLUG_ALREADY_EXISTS":
+    "已存在使用此标识的租户。",
+  "errors.code.TENANT_DOMAIN_ALREADY_EXISTS":
+    "此主机已分配给某个租户。",
+  "errors.code.TENANT_DOMAIN_NOT_FOUND":
+    "找不到租户域名。",
+  "errors.code.TENANT_MEMBER_NOT_FOUND":
+    "找不到成员资格。",
+  "errors.code.TENANT_MEMBER_ALREADY_EXISTS":
+    "此人已是该租户的成员。",
+  "errors.code.TENANT_USER_NOT_FOUND":
+    "没有使用此邮箱的账户。",
+  "errors.code.TENANT_USER_INACTIVE":
+    "激活成员资格前，账户必须已验证且处于活动状态。",
+  "errors.code.AGENT_ACTIONS_INVALID":
+    "操作类型最多 100 个，名称不能为空且不能重复。",
+  "errors.code.AGENT_ACTION_TYPES_TOO_MANY":
+    "最多可允许 {max} 种操作类型。",
+  "errors.code.AGENT_ACTION_TYPE_UNKNOWN":
+    "“{actionType}”不是 {ontology} v{version} 的操作类型。",
+  "errors.code.AGENT_AUTOMATION_EVENT_MESSAGE_REQUIRED":
+    "事件需要一条消息。",
+  "errors.code.AGENT_AUTOMATION_INITIAL_MESSAGE_REQUIRED":
+    "智能体需要一条初始消息才能从自动化运行。",
+  "errors.code.AGENT_CHAT_ANSWERS_INVALID":
+    "最多回答 {maxFields} 个问题，每个最多 {maxLength} 个字符。",
+  "errors.code.AGENT_CHAT_APPROVALS_DUPLICATE":
+    "每个等待中的工具调用只需决定一次。",
+  "errors.code.AGENT_DEFAULT_MODEL_ONE":
+    "所选模型中必须恰好有一个是默认模型。",
+  "errors.code.AGENT_EVALUATION_FUNCTIONS_INVALID":
+    "预期函数只能是 {functions}。",
+  "errors.code.AGENT_EVALUATION_MODEL_COUNT_INVALID":
+    "请选择该智能体的 1 到 {max} 个模型。",
+  "errors.code.AGENT_EVALUATION_MODEL_NOT_OFFERED":
+    "请选择该智能体提供的模型。",
+  "errors.code.AGENT_EVALUATION_NO_CASES":
+    "运行套件前请先添加用例。",
+  "errors.code.AGENT_EVALUATION_PASS_SCORE_INVALID":
+    "及格分在 0.1 到 1 之间，最多两位小数。",
+  "errors.code.AGENT_EVALUATION_PHRASES_INVALID":
+    "最多 20 个预期短语，每个最多 200 个字符。",
+  "errors.code.AGENT_EVALUATION_QUESTION_INVALID":
+    "每个用例需要一个最多 4,000 个字符的问题。",
+  "errors.code.AGENT_EVALUATION_RUBRIC_TOO_LONG":
+    "评分标准最多 2,000 个字符。",
+  "errors.code.AGENT_EVALUATION_SUITE_NAME_INVALID":
+    "套件需要一个最多 200 个字符的名称。",
+  "errors.code.AGENT_EVALUATION_TOO_MANY_CASES":
+    "每个套件最多包含 {max} 个用例。",
+  "errors.code.AGENT_FUNCTIONS_INVALID":
+    "函数必须是已知且不重复的名称。",
+  "errors.code.AGENT_GROUP_MEMBER_COUNT_INVALID":
+    "群组需要 {min} 到 {max} 个智能体。",
+  "errors.code.AGENT_GROUP_MEMBER_DUPLICATE":
+    "每个智能体只能加入群组一次。",
+  "errors.code.AGENT_GROUP_MESSAGE_INVALID":
+    "消息需为 1 到 10,000 个字符。",
+  "errors.code.AGENT_GROUP_NAME_INVALID":
+    "群组名称需为 1 到 120 个字符。",
+  "errors.code.AGENT_GROUP_TOO_MANY_ATTACHMENTS":
+    "最多附加 {max} 个不同的文件。",
+  "errors.code.AGENT_KNOWLEDGE_CONTENT_TYPE_UNSUPPORTED":
+    "不支持此类文件。",
+  "errors.code.AGENT_MAX_TOKENS_INVALID":
+    "设置令牌上限时必须大于 0。",
+  "errors.code.AGENT_MEMBER_PERMISSIONS_REQUIRED":
+    "请指定权限（或角色）。",
+  "errors.code.AGENT_MEMBER_PERMISSION_UNKNOWN":
+    "未知的智能体权限。",
+  "errors.code.AGENT_MODEL_DUPLICATE":
+    "每个模型只能选择一次。",
+  "errors.code.AGENT_ONTOLOGIES_REQUIRED":
+    "请列出智能体的本体；空列表会全部移除。",
+  "errors.code.AGENT_ONTOLOGIES_TOO_MANY":
+    "每个智能体最多读取 {max} 个本体。",
+  "errors.code.AGENT_ONTOLOGY_DUPLICATE":
+    "每个本体只能选择一次。",
+  "errors.code.AGENT_ONTOLOGY_ID_REQUIRED":
+    "每个本体都需要 ID。",
+  "errors.code.AGENT_PROVIDER_NAME_VOICE_ONLY":
+    "仅语音智能体可以设置提供商智能体名称。",
+  "errors.code.AGENT_PROVIDER_UNSUPPORTED":
+    "不支持此提供商。",
+  "errors.code.AGENT_PROVIDER_VERSION_VOICE_ONLY":
+    "仅语音智能体可以设置提供商智能体版本。",
+  "errors.code.AGENT_TEMPERATURE_INVALID":
+    "温度必须在 0 到 2 之间。",
+  "errors.code.AGENT_VOICE_CACHED_PRICE_TOO_HIGH":
+    "缓存输入价格不能高于文本输入价格。",
+  "errors.code.AGENT_VOICE_PRICES_INVALID":
+    "语音价格为每百万令牌 0 到 10,000 美元，最多 8 位小数。",
+  "errors.code.AGENT_VOICE_PRICES_VOICE_ONLY":
+    "仅语音智能体可以设置语音价格。",
+  "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
+    "缓存输入价格不能高于输入价格。",
+  "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
+    "请输入现有 Microsoft Foundry 部署的准确名称。",
+  "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":
+    "请设置每百万令牌的输入价格。",
+  "errors.code.AI_MODEL_METADATA_SECRET":
+    "元数据不得包含机密。",
+  "errors.code.AI_MODEL_OUTPUT_PRICE_REQUIRED":
+    "请设置每百万令牌的输出价格。",
+  "errors.code.AI_MODEL_PRICE_INVALID":
+    "价格必须在每百万令牌 0 到 {max} 美元之间。",
+  "errors.code.AI_MODEL_REASONING_CHAT_ONLY":
+    "推理强度仅适用于聊天模型。",
+  "errors.code.AI_USAGE_RANGE_INVALID":
+    "使用报告的日期范围最多 367 天，开始日期须早于结束日期。",
+  "errors.code.AUDIT_LOG_DATE_RANGE_INVALID":
+    "结束日期不能早于开始日期。",
+  "errors.code.BILLING_BUDGET_INVALID":
+    "额度必须在 0.01 到 10,000 美元之间，最多四位小数。",
+  "errors.code.BILLING_CAMPAIGN_END_REQUIRED":
+    "活动需要结束日期。",
+  "errors.code.BILLING_CAMPAIGN_NO_CODE":
+    "活动会自动应用，没有代码。",
+  "errors.code.BILLING_COUPON_CODE_INVALID":
+    "优惠码由 3 到 32 个字母、数字、'-' 或 '_' 组成，并以字母或数字开头。",
+  "errors.code.BILLING_GRANT_ACCOUNT_REQUIRED":
+    "请按用户 ID 或邮箱选择账户。",
+  "errors.code.BILLING_GRANT_AMOUNT_INVALID":
+    "实收金额须大于等于 0，最多两位小数。",
+  "errors.code.BILLING_GRANT_CURRENCY_INVALID":
+    "请使用 USD 或 VND。",
+  "errors.code.BILLING_GRANT_EXPIRY_INVALID":
+    "付费截止日期必须是将来的日期，且在 {years} 年以内。",
+  "errors.code.BILLING_GRANT_EXPIRY_REQUIRED":
+    "请选择套餐的付费截止日期。",
+  "errors.code.BILLING_GRANT_REASON_INVALID":
+    "请写下手动设置套餐的原因（3 到 {max} 个字符）。",
+  "errors.code.BILLING_LIMITS_REQUIRED":
+    "请提供使用限额。",
+  "errors.code.BILLING_LONG_PRICE_TOO_HIGH":
+    "6 个月或 12 个月的价格均不得超过 {max} 美元。",
+  "errors.code.BILLING_MONTHLY_PRICE_INVALID":
+    "月价必须在 {min} 到 {max} 美元之间，最多两位小数。",
+  "errors.code.BILLING_MULTIPLIERS_INCOMPLETE":
+    "请为 Free、Max、Ultra 各提供一次倍数；Pro 如提供则保持为 1。",
+  "errors.code.BILLING_MULTIPLIER_INVALID":
+    "倍数必须在 {min} 到 {max} 之间，最多两位小数。",
+  "errors.code.BILLING_PLANS_INCOMPLETE":
+    "请为三个套餐各提供一次。",
+  "errors.code.BILLING_PLAN_ONE_ENABLED":
+    "请至少保留一个启用的套餐。",
+  "errors.code.BILLING_PROMOTION_END_BEFORE_START":
+    "结束时间必须晚于开始时间。",
+  "errors.code.BILLING_PROMOTION_PLANS_REQUIRED":
+    "请至少选择一个套餐。",
+  "errors.code.BILLING_TAX_REQUIRED":
+    "请提供税务设置。",
+  "errors.code.BILLING_TIERS_INCOMPLETE":
+    "请为 Pro、Max、Ultra 各提供一次。",
+  "errors.code.BILLING_TIER_ONE_ON_SALE":
+    "请至少保留一个在售的付费套餐。",
+  "errors.code.BILLING_VAT_INVALID":
+    "增值税必须在 0 到 {max}% 之间。",
+  "errors.code.BILLING_VND_RATE_INVALID":
+    "越南盾汇率必须在 {min} 到 {max} 之间，最多两位小数。",
+  "errors.code.BILLING_WEEKLY_BELOW_SESSION":
+    "每周额度必须不低于每次会话额度。",
+  "errors.code.CONTENT_TRANSLATION_KEYS_DUPLICATE":
+    "键必须唯一。",
+  "errors.code.CONTENT_TRANSLATION_KEY_REQUIRED":
+    "每段文本都需要一个键。",
+  "errors.code.CONTENT_TRANSLATION_NOTHING":
+    "没有需要翻译的内容。",
+  "errors.code.CONTENT_TRANSLATION_SOURCE_REQUIRED":
+    "请选择源语言。",
+  "errors.code.CONTENT_TRANSLATION_TARGETS_REQUIRED":
+    "请选择要翻译成的语言。",
+  "errors.code.CONTENT_TRANSLATION_TOO_LONG":
+    "内容太长，无法一次翻译。",
+  "errors.code.CONTENT_TRANSLATION_TOO_MANY":
+    "一次最多翻译 {max} 段文本。",
+  "errors.code.CRON_DAY_OF_MONTH_OUT_OF_RANGE":
+    "日期必须在 {min} 到 {max} 之间。",
+  "errors.code.CRON_DAY_OF_MONTH_STEP_INVALID":
+    "日期的步长“{step}”不是正数。",
+  "errors.code.CRON_DAY_OF_MONTH_VALUE_INVALID":
+    "日期的值“{value}”无效。",
+  "errors.code.CRON_DAY_OF_WEEK_OUT_OF_RANGE":
+    "星期必须在 {min} 到 {max} 之间。",
+  "errors.code.CRON_DAY_OF_WEEK_STEP_INVALID":
+    "星期的步长“{step}”不是正数。",
+  "errors.code.CRON_DAY_OF_WEEK_VALUE_INVALID":
+    "星期的值“{value}”无效。",
+  "errors.code.CRON_FIELD_COUNT":
+    "计划有五个字段：分钟 小时 日期 月份 星期（{timeZone}）。",
+  "errors.code.CRON_HOUR_OUT_OF_RANGE":
+    "小时必须在 {min} 到 {max} 之间。",
+  "errors.code.CRON_HOUR_STEP_INVALID":
+    "小时的步长“{step}”不是正数。",
+  "errors.code.CRON_HOUR_VALUE_INVALID":
+    "小时的值“{value}”无效。",
+  "errors.code.CRON_MINUTE_OUT_OF_RANGE":
+    "分钟必须在 {min} 到 {max} 之间。",
+  "errors.code.CRON_MINUTE_STEP_INVALID":
+    "分钟的步长“{step}”不是正数。",
+  "errors.code.CRON_MINUTE_VALUE_INVALID":
+    "分钟的值“{value}”无效。",
+  "errors.code.CRON_MONTH_OUT_OF_RANGE":
+    "月份必须在 {min} 到 {max} 之间。",
+  "errors.code.CRON_MONTH_STEP_INVALID":
+    "月份的步长“{step}”不是正数。",
+  "errors.code.CRON_MONTH_VALUE_INVALID":
+    "月份的值“{value}”无效。",
+  "errors.code.CRON_TOO_FREQUENT":
+    "计划最多每 {minutes} 分钟运行一次。",
+  "errors.code.EMAIL_CAMPAIGN_AUDIENCE_TOO_LARGE":
+    "最多选择 500 个部门和 500 人；更多请使用“所有人”。",
+  "errors.code.EMAIL_CAMPAIGN_DEPARTMENT_NOT_FOUND":
+    "所选部门不在此工作区中。",
+  "errors.code.EMAIL_CAMPAIGN_KIND_INVALID":
+    "请选择促销或公告。",
+  "errors.code.EMAIL_CAMPAIGN_NAME_REQUIRED":
+    "请为活动命名。",
+  "errors.code.EMAIL_CAMPAIGN_NAME_TOO_LONG":
+    "名称最多 200 个字符。",
+  "errors.code.EMAIL_CAMPAIGN_PERSON_NOT_MEMBER":
+    "所选人员不是此工作区的成员。",
+  "errors.code.EMAIL_CAMPAIGN_TEST_NOT_SENT":
+    "测试邮件未发送（{reason}）。",
+  "errors.code.EMAIL_CAMPAIGN_TEST_RATE_LIMITED":
+    "工作区已达到每分钟邮件上限，请一分钟后重试。",
+  "errors.code.EMAIL_CODE_EXPIRED":
+    "验证码已过期。",
+  "errors.code.EMAIL_CODE_TEMPLATE_UNKNOWN":
+    "一次性验证码的邮件模板未知。",
+  "errors.code.EMAIL_LAYOUT_BODY_ONCE":
+    "布局必须恰好包含一次 {slot}。",
+  "errors.code.EMAIL_LAYOUT_EMPTY":
+    "布局为空。",
+  "errors.code.EMAIL_LAYOUT_NOTE_TOO_LONG":
+    "备注最多 200 个字符。",
+  "errors.code.EMAIL_LAYOUT_TOO_LONG":
+    "布局最多 100,000 个字符。",
+  "errors.code.EMAIL_LAYOUT_UNKNOWN_SLOT":
+    "{slot} 不是布局的插槽。",
+  "errors.code.EMAIL_SETTINGS_ACCENT_COLOR_INVALID":
+    "请以 #rrggbb 格式输入强调色。",
+  "errors.code.EMAIL_SETTINGS_EMAIL_INVALID":
+    "请输入有效的邮箱地址。",
+  "errors.code.EMAIL_SETTINGS_FOOTER_TOO_LONG":
+    "页脚最多 500 个字符。",
+  "errors.code.EMAIL_SETTINGS_LOCAL_PART_INVALID":
+    "@ 前面只能使用字母、数字、点和 - _ +。",
+  "errors.code.EMAIL_SETTINGS_RATE_INVALID":
+    "每分钟允许 1 到 1,000 封邮件。",
+  "errors.code.EMAIL_SETTINGS_REPLY_TO_INVALID":
+    "请输入有效的回复地址。",
+  "errors.code.EMAIL_SETTINGS_RETENTION_INVALID":
+    "日志保留 7 到 730 天。",
+  "errors.code.EMAIL_SETTINGS_SENDER_ADDRESS_INCOMPLETE":
+    "请填写发件地址的两个部分，或都不填。",
+  "errors.code.EMAIL_SETTINGS_SENDER_DOMAIN_INVALID":
+    "请选择此服务器可用的发件域名。",
+  "errors.code.EMAIL_SETTINGS_SENDER_NAME_TOO_LONG":
+    "发件人名称最多 100 个字符。",
+  "errors.code.EMAIL_SETTINGS_SUPPORT_EMAIL_INVALID":
+    "请输入有效的支持地址。",
+  "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_INVALID":
+    "请输入有效的测试地址。",
+  "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_REQUIRED":
+    "测试模式需要一个接收所有邮件的地址。",
+  "errors.code.EMAIL_SUPPRESSION_NOTE_TOO_LONG":
+    "备注最多 500 个字符。",
+  "errors.code.EMAIL_TEMPLATE_LANGUAGES_REQUIRED":
+    "请选择要翻译成的语言。",
+  "errors.code.EMAIL_TEMPLATE_MISSING_VARIABLE":
+    "邮件必须包含 {variable}。",
+  "errors.code.EMAIL_TEMPLATE_NAME_INVALID":
+    "模板名称需为 1 到 200 个字符。",
+  "errors.code.EMAIL_TEMPLATE_UNKNOWN_VARIABLE":
+    "{variable} 不是此邮件的变量。",
+  "errors.code.HELP_ARTICLE_BODY_TOO_LONG":
+    "每种语言的正文最多 {max} 个字符。",
+  "errors.code.HELP_ARTICLE_CONTENT_REQUIRED":
+    "请至少填写英文或越南文的标题和正文。",
+  "errors.code.HELP_ARTICLE_SLUG_INVALID":
+    "地址只能使用小写字母、数字和单个连字符。",
+  "errors.code.HELP_ARTICLE_SUMMARY_TOO_LONG":
+    "每种语言的摘要最多 {max} 个字符。",
+  "errors.code.HELP_ARTICLE_TITLE_TOO_LONG":
+    "每种语言的标题最多 {max} 个字符。",
+  "errors.code.JOB_INVALID_CRON":
+    "计划无效。",
+  "errors.code.NAVIGATION_GROUP_EMPTY":
+    "每个分组至少需要一个页面。",
+  "errors.code.NAVIGATION_GROUP_ID_INVALID":
+    "每个分组需要自己的 ID（字母、数字和连字符）。",
+  "errors.code.NAVIGATION_GROUP_NAME_REQUIRED":
+    "每个分组都需要名称。",
+  "errors.code.NAVIGATION_GROUP_NAME_TOO_LONG":
+    "分组名称最多 {max} 个字符。",
+  "errors.code.NAVIGATION_GROUP_NAME_UNKNOWN":
+    "未知的分组名称。",
+  "errors.code.NAVIGATION_GROUP_TOO_MANY_PAGES":
+    "每个分组最多 {max} 个页面。",
+  "errors.code.NAVIGATION_PAGE_ADDRESS_INVALID":
+    "页面地址必须以一个“/”开头。",
+  "errors.code.NAVIGATION_PAGE_IN_TWO_GROUPS":
+    "每个页面只能属于一个分组。",
+  "errors.code.NAVIGATION_TOO_MANY_GROUPS":
+    "菜单最多 {max} 个分组。",
+  "errors.code.ONTOLOGY_ACTION_CRITERION_FAILED":
+    "{message}",
+  "errors.code.ONTOLOGY_ACTION_NEEDS_CONFIRMATION":
+    "“{action}”需要确认，因此自动化无法运行它。",
+  "errors.code.ONTOLOGY_ACTION_NOT_ALLOWED_FOR_AGENT":
+    "“{actionType}”不是此智能体可以提议的操作。操作：{allowed}。",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_AMBIGUOUS":
+    "“{key}”是 {objectTypes}；“{parameter}”必须指定一个对象。",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_EXISTS":
+    "{objectType}“{key}”已存在。",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_NOT_FOUND":
+    "找不到“{parameter}”的 {objectType}“{key}”。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETERS_NOT_OBJECT":
+    "参数必须是参数名到值的 JSON 对象。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_INVALID":
+    "“{parameter}”：{problem}",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_NOT_ALLOWED":
+    "“{parameter}”必须是 {allowed} 之一。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_REQUIRED":
+    "“{parameter}”（{apiName}）为必填项。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_TAKES_KEY":
+    "“{parameter}”（{apiName}）接收 {objectType} 的键（文本），而不是对象。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_VIOLATION":
+    "“{parameter}”：{problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_EMPTY":
+    "“{property}”不能为空。",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_INVALID":
+    "“{property}”：{problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_VIOLATION":
+    "“{property}”：{problem}",
+  "errors.code.ONTOLOGY_ACTION_SYSTEM_SOURCE_READ_ONLY":
+    "系统数据源“{source}”无法编辑。",
+  "errors.code.ONTOLOGY_ACTION_UNKNOWN_PARAMETER":
+    "未知参数“{parameter}”。参数：{parameters}。",
+  "errors.code.ONTOLOGY_AUTOMATION_NOT_FOUND":
+    "“{automation}”不是已发布版本中的自动化。",
+  "errors.code.ONTOLOGY_AUTOMATION_NOT_SCHEDULED":
+    "只有计划型自动化可以立即运行；其他自动化从其对象或操作开始。",
+  "errors.code.ONTOLOGY_BINDING_COLUMNS_FAILED":
+    "{objectType}（{source}）：{problem}",
+  "errors.code.ONTOLOGY_BINDING_COLUMN_MISSING":
+    "{objectType}（{source}）：数据库中没有列“{column}”。列：{columns}。",
+  "errors.code.ONTOLOGY_CREDENTIAL_HEADER_INVALID":
+    "凭据头必须是 HTTP 头名称。",
+  "errors.code.ONTOLOGY_CREDENTIAL_NAME_INVALID":
+    "名称须为 camelCase 的 API 名称，例如 erp。",
+  "errors.code.ONTOLOGY_CREDENTIAL_REFERENCE_INVALID":
+    "凭据引用是诸如 Connectors:Erp:ApiKey 的配置键（存于 Key Vault），绝不是机密本身。",
+  "errors.code.ONTOLOGY_DATABASE_ERROR":
+    "数据库“{database}”返回：{detail}",
+  "errors.code.ONTOLOGY_DATABASE_NOT_CONFIGURED":
+    "此服务器未配置数据库数据源。",
+  "errors.code.ONTOLOGY_DATABASE_READ_ONLY":
+    "数据库拒绝了更改：本体读取为只读。",
+  "errors.code.ONTOLOGY_DATABASE_TABLE_COUNT_INVALID":
+    "请选择 1 到 {max} 个表。",
+  "errors.code.ONTOLOGY_DATABASE_TABLE_UNKNOWN":
+    "数据库中没有表“{table}”。",
+  "errors.code.ONTOLOGY_DATABASE_TIMEOUT":
+    "数据库耗时超过 {seconds} 秒；请用筛选条件缩小范围。",
+  "errors.code.ONTOLOGY_DATABASE_UNAVAILABLE":
+    "此组织无法使用数据库“{database}”。请让管理员进行配置。",
+  "errors.code.ONTOLOGY_DATABASE_UNREACHABLE":
+    "无法连接数据库“{database}”。",
+  "errors.code.ONTOLOGY_DATA_FILE_INVALID":
+    "请选择不超过 10 MiB 的 .xlsx 或 .csv 文件。",
+  "errors.code.ONTOLOGY_DEFINITION_KIND_UNKNOWN":
+    "未知的定义类型。",
+  "errors.code.ONTOLOGY_FILES_TOO_LARGE":
+    "本体文件大于 2 MiB。",
+  "errors.code.ONTOLOGY_FILE_NOT_OBJECT":
+    "本体文件必须是 JSON 对象。",
+  "errors.code.ONTOLOGY_FILE_UNREADABLE":
+    "无法读取本体文件：{detail}",
+  "errors.code.ONTOLOGY_IMPORTS_ITSELF":
+    "包不能导入自身。",
+  "errors.code.ONTOLOGY_IMPORT_NAME_INVALID":
+    "“{name}”不是包的 API 名称。",
+  "errors.code.ONTOLOGY_INTEGRATION_DESCRIPTION_TOO_LONG":
+    "描述太长。",
+  "errors.code.ONTOLOGY_INTEGRATION_HOST_INVALID":
+    "请输入主机名（如 api.example.com），不要包含协议或路径。",
+  "errors.code.ONTOLOGY_INTEGRATION_NAME_INVALID":
+    "名称须为 camelCase 的 API 名称，例如 erpOrders。",
+  "errors.code.ONTOLOGY_MAPPING_INVALID":
+    "数据映射无效：{detail}",
+  "errors.code.ONTOLOGY_MODEL_BEFORE_MAPPING":
+    "请先上传本体模型（.ttl），再上传映射。",
+  "errors.code.ONTOLOGY_MODEL_FILE_INVALID":
+    "请选择不超过 2 MiB 的 .ttl 文件。",
+  "errors.code.ONTOLOGY_MODEL_FIRST":
+    "请先上传本体模型（.ttl）。",
+  "errors.code.ONTOLOGY_MODEL_INVALID":
+    "模型有 {count} 个错误：{issues}",
+  "errors.code.ONTOLOGY_MODEL_MISSING":
+    "缺少本体模型。",
+  "errors.code.ONTOLOGY_MODEL_UNREADABLE":
+    "无法读取已保存的本体模型；请重新上传。",
+  "errors.code.ONTOLOGY_NOTES_TOO_LONG":
+    "备注超过 2,000 个字符。",
+  "errors.code.ONTOLOGY_NO_LUMORA_DEFAULT":
+    "此本体没有 Lumora 默认版本。",
+  "errors.code.ONTOLOGY_PLAN_ALREADY_LINKED":
+    "{from} 和 {to} 已关联。",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_FAILED":
+    "{function}：{problem}",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_VALUE_INVALID":
+    "{function}：“{property}”：{problem}",
+  "errors.code.ONTOLOGY_PLAN_LINK_OBJECTS_REQUIRED":
+    "需要关联的两个对象。",
+  "errors.code.ONTOLOGY_PLAN_LINK_PROPERTY_REQUIRED":
+    "关联 {from} 和 {to} 需要“{property}”。",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED":
+    "{from} 和 {to} 未关联。",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED_TO":
+    "{to} 未关联到 {from}。",
+  "errors.code.ONTOLOGY_PLAN_PARAMETER_REQUIRED":
+    "此操作需要“{parameter}”。",
+  "errors.code.ONTOLOGY_PLAN_PROPERTY_REQUIRED":
+    "创建 {objectType} 需要“{property}”。",
+  "errors.code.ONTOLOGY_PLAN_RULE_KIND_UNKNOWN":
+    "未知的规则类型。",
+  "errors.code.ONTOLOGY_QUERY_AGGREGATE_NEEDS_NUMBER":
+    "{function} 需要“{objectType}”的数字属性。",
+  "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_INVALID":
+    "“{value}”不是“{property}”的有效 {valueKind} 值。",
+  "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_REQUIRED":
+    "“{property}”上的筛选需要一个值。",
+  "errors.code.ONTOLOGY_QUERY_GROUP_BY_INVALID":
+    "“{property}”不是“{objectType}”的单值属性。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_AVERAGE":
+    "接口范围内无法求平均值；请使用求和与计数。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_LINKS":
+    "关联须从对象类型追踪，而不是从接口“{interface}”。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_PAGES":
+    "接口查询不分页；请用筛选条件缩小范围。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_PROPERTY_UNKNOWN":
+    "“{property}”不是接口“{interface}”的属性。属性：{properties}。",
+  "errors.code.ONTOLOGY_QUERY_IN_VALUES_INVALID":
+    "In 需要 1 到 {max} 个值的列表。",
+  "errors.code.ONTOLOGY_QUERY_LINK_NO_FOREIGN_KEY":
+    "关联“{link}”没有外键属性，无法追踪。",
+  "errors.code.ONTOLOGY_QUERY_LINK_NO_JOIN_TYPE":
+    "多对多关联“{link}”没有连接类型，无法追踪。",
+  "errors.code.ONTOLOGY_QUERY_LINK_UNKNOWN":
+    "“{link}”不是“{objectType}”的关联。关联：{links}。",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_NOT_APPLICABLE":
+    "{operator} 不适用于“{property}”（{valueKind}）。",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_UNKNOWN":
+    "未知的运算符。",
+  "errors.code.ONTOLOGY_QUERY_PROPERTY_UNKNOWN":
+    "“{property}”不是“{objectType}”的属性。属性：{properties}。",
+  "errors.code.ONTOLOGY_QUERY_SORT_LIST":
+    "“{property}”是列表，无法排序。",
+  "errors.code.ONTOLOGY_QUERY_TYPE_UNKNOWN":
+    "“{objectType}”不是此包的对象类型。类型：{objectTypes}。",
+  "errors.code.ONTOLOGY_SHARED_DATABASE_NO_TENANT_COLUMN":
+    "“{objectType}”读取共享数据库，但未指定租户列。",
+  "errors.code.ONTOLOGY_SHARE_DEPARTMENT_INVALID":
+    "只能添加此组织的部门。",
+  "errors.code.ONTOLOGY_SHARE_NOT_MEMBER":
+    "只能添加此组织的活跃成员。",
+  "errors.code.ONTOLOGY_SHARE_OWNER_FIXED":
+    "所有者拥有全部权限，无法更改。",
+  "errors.code.ONTOLOGY_SHARE_PERMISSION_UNKNOWN":
+    "未知权限。请使用 {permissions}。",
+  "errors.code.ONTOLOGY_SHARE_SELF":
+    "你不能更改自己的访问权限。",
+  "errors.code.ONTOLOGY_SOURCE_FILE_NAME_INVALID":
+    "请上传名称不超过 300 个字符的 .xlsx 或 .csv 文件。",
+  "errors.code.ONTOLOGY_SOURCE_FILE_SIZE_INVALID":
+    "源文件大小须在 1 字节到 10 MiB 之间。",
+  "errors.code.ONTOLOGY_SOURCE_FILE_TYPE_MISMATCH":
+    "文件内容与其类型不符。",
+  "errors.code.ONTOLOGY_SOURCE_KIND_NOT_CONNECTED":
+    "{sourceKind} 数据源尚未连接。",
+  "errors.code.ONTOLOGY_SPEC_TOO_LONG":
+    "运营规范超过 {max} 个字符。",
+  "errors.code.ONTOLOGY_SYSTEM_SOURCE_UNAVAILABLE":
+    "系统数据源“{source}”不可用。",
+  "errors.code.ONTOLOGY_THREAD_TITLE_ONLY":
+    "只能更改会话的标题。",
+  "errors.code.ONTOLOGY_TOO_MANY_IMPORTS":
+    "每个包最多导入 {max} 个包。",
+  "errors.code.ONTOLOGY_TTL_INVALID":
+    "无法读取 Turtle 文件：{detail}",
+  "errors.code.ONTOLOGY_TTL_NAME_INVALID":
+    "请上传名称不超过 300 个字符的 Turtle 文件（.ttl）。",
+  "errors.code.ONTOLOGY_TTL_NOT_UTF8":
+    "文件不是 UTF-8 文本。",
+  "errors.code.ONTOLOGY_TTL_SIZE_INVALID":
+    "本体文件大小须在 1 字节到 2 MiB 之间。",
+  "errors.code.ONTOLOGY_TYPE_NOT_BOUND":
+    "“{objectType}”没有数据源，无法读取其对象。",
+  "errors.code.OUTBOUND_HOST_NOT_ALLOWED":
+    "“{host}”不在租户的允许主机列表中。",
+  "errors.code.OUTBOUND_URL_HAS_CREDENTIALS":
+    "请将凭据放在连接器的凭据引用中，不要放在 URL 里。",
+  "errors.code.OUTBOUND_URL_NOT_ABSOLUTE":
+    "请输入绝对 URL。",
+  "errors.code.OUTBOUND_URL_NOT_HTTPS":
+    "请使用 HTTPS（HTTP 仅允许用于本地回环主机）。",
+  "errors.code.SESSION_INPUT_NOT_DATE":
+    "{label}：请输入日期（YYYY-MM-DD）。",
+  "errors.code.SESSION_INPUT_NOT_NUMBER":
+    "{label}：请输入数字。",
+  "errors.code.SESSION_INPUT_NOT_YES_NO":
+    "{label}：请选择是或否。",
+  "errors.code.SESSION_INPUT_REQUIRED":
+    "请输入{label}。",
+  "errors.code.SESSION_INPUT_TEXT_INVALID":
+    "{label}：请在一行内输入最多 {max} 个字符。",
+  "errors.code.SESSION_INPUT_UNKNOWN":
+    "智能体没有输入项“{input}”。",
+  "errors.code.SKILL_GITHUB_ADDRESS_INVALID":
+    "请使用 GitHub 地址，例如 https://github.com/owner/repository/tree/main/skills/name。",
+  "errors.code.SKILL_GITHUB_BAD_RESPONSE":
+    "GitHub 返回的不是 JSON。",
+  "errors.code.SKILL_GITHUB_FILE_TOO_LARGE":
+    "有文件过大。",
+  "errors.code.SKILL_GITHUB_LIST_FAILED":
+    "无法列出仓库中的文件。",
+  "errors.code.SKILL_GITHUB_NOTHING_FOUND":
+    "那里没有找到包含 SKILL.md 的文件夹。",
+  "errors.code.SKILL_GITHUB_NOT_FOUND":
+    "找不到该仓库、分支或文件夹（或者它是私有的）。",
+  "errors.code.SKILL_GITHUB_RATE_LIMITED":
+    "GitHub 限制未登录时的读取频率。请一小时后重试，或上传 .zip。",
+  "errors.code.SKILL_GITHUB_REFUSED":
+    "GitHub 拒绝了请求（{status}）。",
+  "errors.code.SKILL_GITHUB_TIMEOUT":
+    "GitHub 未及时响应。",
+  "errors.code.SKILL_GITHUB_TOO_MANY_FILES":
+    "文件夹中的文件太多；请选择单个技能的文件夹。",
+  "errors.code.SKILL_GITHUB_UNREACHABLE":
+    "无法连接 GitHub。",
+  "errors.code.SKILL_PACKAGE_DAMAGED":
+    "压缩包已损坏：有文件解压后比声明的大。",
+  "errors.code.SKILL_PACKAGE_NOT_ZIP":
+    "文件不是 zip 压缩包。",
+  "errors.code.SKILL_PACKAGE_TOO_LARGE":
+    "压缩包解压后超过 40 MB。",
+  "errors.code.SKILL_PACKAGE_TOO_MANY_FILES":
+    "压缩包中的文件太多。",
+  "errors.code.SUPPORT_ASSIGNEE_NOT_HANDLER":
+    "此人不负责此工作区的支持。",
+  "errors.code.SUPPORT_ASSIGN_ONE_HANDLER":
+    "请选择一个人或一个部门，不要同时选择。",
+  "errors.code.SUPPORT_BODY_REQUIRED":
+    "请描述你需要帮助的内容。",
+  "errors.code.SUPPORT_DEPARTMENT_NOT_FOUND":
+    "此部门不在此工作区中。",
+  "errors.code.SUPPORT_MESSAGE_REQUIRED":
+    "请输入消息。",
+  "errors.code.SUPPORT_ROUTING_DUPLICATE_TOPIC":
+    "每个主题只能有一条规则。",
+  "errors.code.SUPPORT_ROUTING_HANDLER_REQUIRED":
+    "规则需要一个人或一个部门。",
+  "errors.code.SUPPORT_ROUTING_UNKNOWN_TOPIC":
+    "未知的主题。",
+  "errors.code.SUPPORT_SUBJECT_REQUIRED":
+    "请添加主题。",
+  "errors.code.TENANT_COLOR_INVALID":
+    "请以六位十六进制输入颜色，例如 #35695F。",
+  "errors.code.TENANT_DOMAIN_HOST_INVALID":
+    "请输入有效的域名或主机名。",
+  "errors.code.TENANT_DOMAIN_PRIMARY_INACTIVE":
+    "停用的主机不能作为主域名。",
+  "errors.code.TENANT_HOST_DUPLICATE":
+    "每个主机名只能列出一次。",
+  "errors.code.TENANT_HOST_INVALID":
+    "每个主机名都必须是有效的域名或主机。",
+  "errors.code.TENANT_LANGUAGE_INVALID":
+    "请选择一种支持的语言。",
+  "errors.code.TENANT_MEMBER_DEFAULT_INACTIVE":
+    "只有活跃的成员资格才能作为默认租户。",
+  "errors.code.TENANT_MEMBER_STATUS_INVALID":
+    "成员状态必须是已邀请、活跃或已暂停。",
+  "errors.code.TENANT_SLUG_INVALID":
+    "标识只能包含字母、数字和单个连字符。",
+  "errors.code.TENANT_TOO_MANY_HOSTS":
+    "租户最多可以从 {max} 个主机名开始。",
+  "errors.code.AI_TRANSLATION_FAILED":
+    "翻译未能完成，请稍后重试。",
+  "errors.code.AI_TRANSLATOR_NOT_ASSIGNED":
+    "还没有负责翻译内容的智能体。请在 设置 › 智能体 中为“内容翻译”指定一个。",
+  "errors.code.BILLING_CARD_DISABLED":
+    "此工作区已关闭银行卡支付，请选择其他支付方式。",
+  "errors.code.BILLING_CHANGE_NEEDS_TRANSFER":
+    "此套餐通过银行转账支付，请同样通过银行转账支付升级费用。",
+  "errors.code.BILLING_CHANGE_PAYMENT_FAILED":
+    "银行卡扣款失败，套餐未更改。请更新银行卡后重试。",
+  "errors.code.BILLING_CHECKOUT_EXPIRED":
+    "此结账已过期，请重新开始。",
+  "errors.code.BILLING_COUPON_CODE_TAKEN":
+    "此代码已被其他促销使用。",
+  "errors.code.BILLING_COUPON_REJECTED":
+    "此优惠码不适用于该套餐，请检查或移除。",
+  "errors.code.BILLING_GRANT_NOT_MEMBER":
+    "该账户不是当前租户的成员，因此在此没有套餐。",
+  "errors.code.BILLING_GRANT_STRIPE_ACTIVE":
+    "该账户正通过有效的 Stripe 订阅付费。手动设置套餐前请先在 Stripe 中取消。",
+  "errors.code.BILLING_NOT_CONFIGURED":
+    "此服务器尚未设置银行卡支付，请联系管理员。",
+  "errors.code.BILLING_NO_ACTIVE_PLAN":
+    "没有可更改的付费套餐，请选择一个套餐。",
+  "errors.code.BILLING_PERIOD_CHANGE_UNSUPPORTED":
+    "降级套餐会保留当前计费周期。如需按更短周期付费，请在本周期结束时取消并重新订阅。",
+  "errors.code.BILLING_PLAN_UNAVAILABLE":
+    "此套餐目前不可用。",
+  "errors.code.BILLING_PLAN_UNCHANGED":
+    "这已经是你当前的套餐。",
+  "errors.code.BILLING_PROMOTION_IN_USE":
+    "此促销已在结账中使用，请停用而不是删除。",
+  "errors.code.BILLING_PROVIDER_UNAVAILABLE":
+    "支付服务暂时不可用，请稍后重试。",
+  "errors.code.BILLING_SUBSCRIPTION_EXISTS":
+    "开始新订阅前，请先管理现有订阅。",
+  "errors.code.BILLING_TENANT_SETTINGS_MISSING":
+    "此租户使用平台的计费设置。请先为此租户单独设置。",
+  "errors.code.BILLING_TRANSFER_CLOSED":
+    "此转账已不再处于待处理状态。",
+  "errors.code.BILLING_TRANSFER_UNAVAILABLE":
+    "银行转账暂不可用，请使用银行卡支付或稍后重试。",
+  "errors.code.CHANNEL_ALREADY_CONNECTED":
+    "此机器人或主页已连接到某个智能体。",
+  "errors.code.CHANNEL_DEPARTMENT_NOT_FOUND":
+    "找不到该部门。",
+  "errors.code.CHANNEL_EMPTY_TEXT":
+    "请输入消息。",
+  "errors.code.CHANNEL_INVALID_KIND":
+    "请选择 Telegram 或 Messenger。",
+  "errors.code.CHANNEL_INVALID_QUERY":
+    "筛选条件无效。",
+  "errors.code.CHANNEL_NOT_CONFIGURED":
+    "服务器尚未设置此渠道，请联系管理员。",
+  "errors.code.CHANNEL_PAGE_REQUIRED":
+    "请输入主页 ID。",
+  "errors.code.CHANNEL_REPLY_WINDOW_CLOSED":
+    "Messenger 仅允许在客户最后一条消息后的 24 小时内回复。",
+  "errors.code.CHANNEL_SEND_FAILED":
+    "消息发送失败，请重试。",
+  "errors.code.CHANNEL_TEXT_TOO_LONG":
+    "消息太长。",
+  "errors.code.CHANNEL_TOKEN_REJECTED":
+    "应用未接受此令牌，请检查后重试。",
+  "errors.code.CHANNEL_TOKEN_REQUIRED":
+    "请输入令牌。",
+  "errors.code.CHANNEL_WEBHOOK_FAILED":
+    "应用未接受 Webhook，请稍后重试。",
+  "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":
+    "其中一些人已属于其他部门，请改为调动。",
+  "errors.code.DEPARTMENT_SELF_JOIN":
+    "请让其他管理员将你加入部门。",
+  "errors.code.EMAIL_ALREADY_SUPPRESSED":
+    "此地址已在列表中。",
+  "errors.code.EMAIL_DELIVERY_NOT_CONFIGURED":
+    "此服务器未设置邮件发送，无法发送测试邮件。",
+  "errors.code.EMAIL_RATE_LIMITED":
+    "此工作区已达到每分钟邮件上限，请一分钟后重试。",
+  "errors.code.HELP_ARTICLE_INCOMPLETE":
+    "发布前请填写英文和越南文的标题、摘要和正文。",
+  "errors.code.HELP_ARTICLE_SLUG_TAKEN":
+    "此地址已被其他文章使用。",
+  "errors.code.JOB_ALREADY_ASSIGNED":
+    "此任务已被分配。",
+  "errors.code.JOB_ALREADY_RUNNING":
+    "此任务正在运行，请等待完成。",
+  "errors.code.JOB_RUN_NOW_PENDING":
+    "此任务即将开始运行。",
+  "errors.code.LEGAL_NO_DRAFT":
+    "没有可发布的草稿。",
+  "errors.code.LEGAL_NO_TENANT":
+    "请选择一个租户以编辑其专属文档。",
+  "errors.code.ROLE_HIGHER_AUTHORITY":
+    "你无法更改拥有你所没有权限的角色或人员。",
+  "errors.code.SUPPORT_TICKET_CLOSED":
+    "此请求已关闭。",
+  "errors.code.SUPPORT_TOO_MANY_OPEN":
+    "你有很多未关闭的请求。请先关闭已解决的请求再提交新的。",
 }
 export default zh

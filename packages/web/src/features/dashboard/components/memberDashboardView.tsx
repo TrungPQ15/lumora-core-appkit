@@ -1,21 +1,16 @@
 "use client"
 
 import { Bell, CreditCard, MessageSquareText } from "lucide-react"
-import { useAuthSession } from "@trungpq15/lumora-core-web/features/auth"
 import {
   DashboardBlocks,
   type CoreDashboardBlock,
 } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardBlocks"
-import { productQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/model/productQuickActions"
-import { useLumoraProduct } from "@trungpq15/lumora-core-web/features/product/lumoraProductContext"
 import { ChatAgentsCard } from "@trungpq15/lumora-core-web/features/dashboard/components/chatAgentsCard"
-import { DashboardQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardQuickActions"
 import type { DashboardStat } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardStatCard"
 import type { DashboardStatEntry } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardStatGrid"
 import { NotificationsCard } from "@trungpq15/lumora-core-web/features/dashboard/components/notificationsCard"
 import { useMemberDashboardData } from "@trungpq15/lumora-core-web/features/dashboard/hooks/useMemberDashboardData"
 import type { DashboardAccess } from "@trungpq15/lumora-core-web/features/dashboard/model/dashboardAccess"
-import { resolveQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/model/dashboardActions"
 import {
   fillMessage,
   formatCount,
@@ -31,7 +26,6 @@ export function MemberDashboardView({
   tenantId,
 }: Readonly<{ access: DashboardAccess; tenantId: string | null }>) {
   const { locale, t } = useLocale()
-  const session = useAuthSession()
   const data = useMemberDashboardData(access)
   const count = (value: number) => formatCount(value, locale)
 
@@ -85,7 +79,6 @@ export function MemberDashboardView({
       })),
     },
   ]
-  const product = useLumoraProduct()
   const blocks: CoreDashboardBlock[] = [
     { kind: "stats", id: "member.overview", order: 10, stats },
     {
@@ -109,13 +102,6 @@ export function MemberDashboardView({
   return (
     <div className="space-y-5">
       <DashboardBlocks blocks={blocks} tenantId={tenantId} view="member" />
-      <DashboardQuickActions
-        actions={resolveQuickActions(
-          access,
-          "member",
-          productQuickActions(product, session)
-        )}
-      />
     </div>
   )
 }

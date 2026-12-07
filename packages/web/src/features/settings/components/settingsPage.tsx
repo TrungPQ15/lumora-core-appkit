@@ -35,8 +35,6 @@ import {
   useRetentionQuery,
 } from "@trungpq15/lumora-core-web/features/dataLifecycle"
 import {
-  AgentConnectorsCard,
-  AgentMappingPanel,
   AgentRetentionPanel,
   AllowedToolsPanel,
   MyPluginsPanel,
@@ -51,8 +49,7 @@ import {
   useUpdateNotificationPreferencesMutation,
 } from "@trungpq15/lumora-core-web/features/notifications"
 import { PromotionsPreferenceRow } from "@trungpq15/lumora-core-web/features/emailCampaigns/components/promotionsPreferenceRow"
-import { WorkspaceAgentSettingsCard } from "@trungpq15/lumora-core-web/features/tenantManagement/components/workspaceAgentSettingsCard"
-import { PersonalPluginLimitSetting } from "@trungpq15/lumora-core-web/features/tenantManagement/components/personalPluginLimitSetting"
+import { AgentSettingsTabs } from "@trungpq15/lumora-core-web/features/settings/components/agentSettingsTabs"
 import { useLumoraProduct } from "@trungpq15/lumora-core-web/features/product/lumoraProductContext"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import {
@@ -568,34 +565,23 @@ export function SettingsPage() {
                 active={active === "agents"}
                 area={areaOf("agents")}
               >
-                {canViewAgentSettings ? (
-                  <WorkspaceAgentSettingsCard
-                    canManage={hasPermission(
-                      session,
-                      PermissionCode.AgentManageTools
-                    )}
-                  />
-                ) : null}
-                {canViewAgentSettings ? (
-                  <AgentConnectorsCard
-                    canManage={hasPermission(
-                      session,
-                      PermissionCode.AgentManageTools
-                    )}
-                    limitSetting={
-                      <PersonalPluginLimitSetting
-                        canManage={hasPermission(
-                          session,
-                          PermissionCode.AgentManageTools
-                        )}
-                      />
-                    }
-                  />
-                ) : null}
-                {canManageAgentMapping ? <AgentMappingPanel /> : null}
-                {agentSections.map(({ id, Section }) => (
-                  <Section key={id} />
-                ))}
+                <AgentSettingsTabs
+                  canManageMapping={canManageAgentMapping}
+                  canManageTools={hasPermission(
+                    session,
+                    PermissionCode.AgentManageTools
+                  )}
+                  canView={canViewAgentSettings}
+                  extra={
+                    agentSections.length ? (
+                      <>
+                        {agentSections.map(({ id, Section }) => (
+                          <Section key={id} />
+                        ))}
+                      </>
+                    ) : null
+                  }
+                />
               </SettingsArea>
             ) : null}
             {showRetention ? (

@@ -26,6 +26,26 @@ export const apiEndpoints = {
   auditLogs: {
     list: "audit-logs",
   },
+  statistics: "statistics",
+  // Messaging channels (2026-12-07): an agent's Telegram bots and Facebook Pages, and the customer inbox.
+  channels: {
+    setup: "channels/setup",
+    ofAgent: (agentId: string) => `agents/${agentId}/channels`,
+    one: (agentId: string, channelId: string) =>
+      `agents/${agentId}/channels/${channelId}`,
+  },
+  inbox: {
+    list: "inbox/conversations",
+    one: (conversationId: string) => `inbox/conversations/${conversationId}`,
+    reply: (conversationId: string) =>
+      `inbox/conversations/${conversationId}/reply`,
+    takeOver: (conversationId: string) =>
+      `inbox/conversations/${conversationId}/take-over`,
+    returnToAgent: (conversationId: string) =>
+      `inbox/conversations/${conversationId}/return-to-agent`,
+    close: (conversationId: string) =>
+      `inbox/conversations/${conversationId}/close`,
+  },
   subscriptions: {
     me: "subscriptions/me",
     plans: "subscriptions/plans",
@@ -65,6 +85,7 @@ export const apiEndpoints = {
     tenantContext: "auth/tenant-context",
     devices: "auth/devices",
     trustCurrentDevice: "auth/devices/current/trust",
+    deviceTrustSettings: "auth/devices/trust-settings",
     externalProviders: "auth/external/providers",
     externalExchange: "auth/external/exchange",
     externalLink: "auth/external/link",
