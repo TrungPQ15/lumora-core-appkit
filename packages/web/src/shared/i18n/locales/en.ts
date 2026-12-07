@@ -268,10 +268,10 @@ export const en = {
   "helpAdmin.deleteHint": "Delete this guide permanently?",
   "devices.title": "Devices and trusted sessions",
   "devices.description":
-    "Trusted browsers keep you signed in, including with 2FA enabled. Trust expires after 30 days without use. Removing cookies or using another browser requires a new sign-in.",
+    "Trusted browsers keep you signed in, including with 2FA enabled. Trust expires after {days} days without use. Removing cookies or using another browser requires a new sign-in.",
   "devices.confirmTitle": "Trust this device?",
   "devices.confirmDescription":
-    "Stay signed in on this browser without entering your password or 2FA code again. Each session refresh renews trust for 30 days.",
+    "Stay signed in on this browser without entering your password or 2FA code again. Each session refresh renews trust for {days} days.",
   "devices.sharedWarning":
     "Only confirm on a personal device. Do not trust public or shared computers. Signing out or revoking the device ends its trust.",
   "devices.trust": "Trust this device",
@@ -358,7 +358,7 @@ export const en = {
     "Someone else changed this mapping. Reload and try again.",
   "settings.agentMapping.reload": "Reload",
   "settings.agentMapping.empty":
-    "No mappings yet. Add one to enable a feature.",
+    "No feature has an agent yet. Choose Assign agent to turn one on.",
   "settings.agentMapping.noAgents":
     "No agents exist yet. Create and publish an agent first.",
   "settings.agentMapping.agent": "Agent",
@@ -368,14 +368,14 @@ export const en = {
   "settings.agentMapping.none": "Not assigned",
   "settings.agentMapping.confirmRemove":
     "Remove this mapping? The feature will be hidden from learners.",
-  "settings.agentMapping.remove": "Remove mapping",
+  "settings.agentMapping.remove": "Unassign",
   "settings.agentMapping.allMapped": "Every feature already has an agent.",
   "settings.agentMapping.chooseAgent": "Choose an agent",
   "settings.agentMapping.chooseKey": "Choose a feature",
   "settings.agentMapping.key": "Feature",
-  "settings.agentMapping.addConfirm": "Save mapping",
-  "settings.agentMapping.addTitle": "New mapping",
-  "settings.agentMapping.add": "Add mapping",
+  "settings.agentMapping.addConfirm": "Save",
+  "settings.agentMapping.addTitle": "Assign an agent to a feature",
+  "settings.agentMapping.add": "Assign agent",
   "settings.agentMapping.requires": "Mode",
   "settings.agentMapping.noBinding": "not provisioned",
   "settings.agentMapping.notReady": "not ready",
@@ -619,6 +619,8 @@ export const en = {
   "auth.passwordMismatch": "The passwords do not match.",
   "auth.passwordLength": "Use at least 8 characters.",
   "auth.signingIn": "Signing in…",
+  "auth.signInTooManyAttempts":
+    "Too many sign-in attempts. Wait a few minutes and try again, or reset your password.",
   "auth.signInFailed":
     "We could not sign you in. Check your credentials and try again.",
   "auth.signOutFailed":
@@ -1209,6 +1211,7 @@ export const en = {
   "chat.messages": "Messages",
   "chat.loadingOlder": "Loading older messages...",
   "chat.scrollToBottom": "Scroll to latest message",
+  "chat.loadingChat": "Loading chat…",
   "chat.loadingHistory": "Loading conversations…",
   "chat.historyFailed": "Conversation history could not be loaded.",
   "chat.noHistory": "No conversations yet.",
@@ -1248,7 +1251,8 @@ export const en = {
   "chat.plugins.mine": "Your plugins",
   "chat.loadingAgents": "Loading agents…",
   "chat.loadFailed": "Available agents could not be loaded.",
-  "chat.noReadyAgents": "No ready prompt agents are available.",
+  "chat.noReadyAgents":
+    "No agent is ready to chat yet. An administrator creates and turns on an agent in AI and agents.",
   "chat.sendFailed": "Your message could not be sent. Try again.",
   "chat.codeRunFailed":
     "The code run failed or was cut off. Try again, or ask for a smaller step.",
@@ -1427,6 +1431,149 @@ export const en = {
   "shell.expandNavigation": "Expand navigation",
   "nav.tenants": "Tenants",
   "nav.notifications": "Notifications",
+  "nav.statistics": "Statistics",
+  "statistics.title": "Statistics",
+  "statistics.period": "Period",
+  "statistics.days": "{days} days",
+  "statistics.kpi.aiRequests": "AI requests",
+  "statistics.kpi.activeUsers": "People using AI",
+  "statistics.kpi.cost": "Estimated model cost",
+  "statistics.kpi.newMembers": "New members",
+  "statistics.costHint": "Estimated from each model's prices, before tax.",
+  "statistics.change": "{change} vs the previous {days} days",
+  "statistics.noPrevious": "No data for the previous period",
+  "statistics.daily.title": "AI requests per day",
+  "statistics.daily.description":
+    "Every model call by an agent: chat replies, voice, evaluations and product features.",
+  "statistics.daily.empty": "No AI use in this period.",
+  "statistics.topAgents": "Most used agents",
+  "statistics.topPeople": "People using AI most",
+  "statistics.requestsShort": "{count} requests",
+  "statistics.deletedAgent": "Deleted agent",
+  "statistics.unknownPerson": "Deleted user",
+  "statistics.noTop": "No data yet.",
+  "statistics.members.title": "Members by plan",
+  "statistics.members.description": "{count} active members",
+  "statistics.plan.free": "Free",
+  "statistics.support.title": "Support requests",
+  "statistics.support.waiting": "Waiting",
+  "statistics.support.opened": "Opened in period",
+  "statistics.support.closed": "Closed in period",
+  "statistics.support.open": "Open support",
+  "statistics.loadFailed": "Statistics could not be loaded.",
+  "dashboard.aiActivity.title": "AI activity",
+  "dashboard.aiActivity.description":
+    "Model use in this workspace over the last {days} days.",
+  "dashboard.aiActivity.open": "View statistics",
+  "agents.page.channels": "Channels",
+  "nav.inbox": "Customer inbox",
+  "notifications.customerHandoffTitle": "{customer} needs a person",
+  "channels.title": "Messaging channels",
+  "channels.description":
+    "The agent answers customers on Telegram and Facebook Messenger. When a customer needs a person, the conversation moves to the customer inbox.",
+  "channels.connect": "Connect a channel",
+  "channels.empty":
+    "No channel yet. Connect a Telegram bot or a Facebook Page so the agent can answer customers.",
+  "channels.kind.Telegram": "Telegram",
+  "channels.kind.Messenger": "Messenger",
+  "channels.enabled": "On",
+  "channels.paused": "Paused",
+  "channels.lastEvent": "Last message {time}",
+  "channels.noEvents": "No message yet",
+  "channels.owner": "Connected by {name}",
+  "channels.lastError": "Last delivery error: {error}",
+  "channels.handoff": "Hand over to",
+  "channels.handoffEveryone": "Everyone with the inbox",
+  "channels.pause": "Pause",
+  "channels.resume": "Turn back on",
+  "channels.remove": "Remove channel",
+  "channels.actions": "Channel actions",
+  "channels.saved": "Saved",
+  "channels.saveFailed": "The channel could not be saved.",
+  "channels.removed": "Channel removed",
+  "channels.loadFailed": "Channels could not be loaded.",
+  "channels.safety":
+    "On channels the agent only uses its knowledge and web search: it never reads ontology data, runs actions or plugins, or remembers customers. It runs with the access and AI allowance of the person who connected the channel.",
+  "channels.removeTitle": "Remove {name}?",
+  "channels.removeDescription":
+    "The agent stops answering on this channel, and the channel's conversations are deleted.",
+  "channels.connected": "Connected {name}",
+  "channels.dialog.title": "Connect a channel",
+  "channels.dialog.description":
+    "Choose the app and paste its token. The token is encrypted and never shown again.",
+  "channels.dialog.app": "App",
+  "channels.unavailable.telegram":
+    "The server has no public address to receive Telegram messages yet.",
+  "channels.unavailable.messenger":
+    "Messenger is not set up on the server yet (Meta app secret and verify token).",
+  "channels.telegram.step1": "In Telegram, open @BotFather and send /newbot.",
+  "channels.telegram.step2":
+    "Give the bot a name and a username ending in “bot”.",
+  "channels.telegram.step3":
+    "Copy the token BotFather sends (it looks like 123456789:AA…) and paste it below.",
+  "channels.messenger.step1":
+    "In Meta for Developers, the server admin sets the app's Messenger webhook to the address below and subscribes to messages.",
+  "channels.messenger.step2":
+    "Generate a Page access token for your Page in the app's Messenger settings.",
+  "channels.messenger.step3":
+    "Enter the Page id (in the Page's About section) and the token below.",
+  "channels.messenger.webhook": "Webhook address:",
+  "channels.messenger.pageId": "Page id",
+  "channels.telegram.token": "Bot token",
+  "channels.messenger.token": "Page access token",
+  "channels.invalidPageId": "A Page id is digits only.",
+  "channels.invalidToken": "This does not look like a token for this app.",
+  "channels.tokenHint": "Checked with the app when you connect.",
+  "inbox.title": "Customer inbox",
+  "inbox.filters": "Conversations",
+  "inbox.filter.needsPerson": "Needs a person",
+  "inbox.filter.agent": "Agent answering",
+  "inbox.filter.closed": "Closed",
+  "inbox.filter.all": "All",
+  "inbox.search": "Search customers or messages",
+  "inbox.loadFailed": "The inbox could not be loaded.",
+  "inbox.emptyNeedsPerson": "No customer is waiting for a person.",
+  "inbox.empty": "No conversation.",
+  "inbox.pick": "Choose a conversation to read it.",
+  "inbox.waiting": "Waiting for a reply",
+  "inbox.back": "Conversations",
+  "inbox.sendFailed": "The message could not be sent.",
+  "inbox.status.Agent": "Agent answering",
+  "inbox.status.Human": "With a person",
+  "inbox.status.Closed": "Closed",
+  "inbox.assignee": "handled by {name}",
+  "inbox.reason": "Handed over: {reason}",
+  "inbox.takeOver": "Take over",
+  "inbox.returnToAgent": "Give back to the agent",
+  "inbox.close": "Close",
+  "inbox.windowClosed":
+    "Messenger allows replies only for 24 hours after the customer's last message.",
+  "inbox.reply": "Reply",
+  "inbox.replyPlaceholder": "Write a reply…",
+  "inbox.replyHint": "Replying pauses the agent in this conversation.",
+  "inbox.lastCustomerMessage": "Customer's last message {time}",
+  "inbox.send": "Send",
+  "inbox.author.customer": "Customer",
+  "inbox.author.agent": "Agent",
+  "inbox.author.staff": "Colleague",
+  "inbox.failed": "Not delivered",
+  "inbox.attachment": "[The customer sent a file or sticker]",
+  "inbox.handoff.agentAsked": "The agent asked for a person",
+  "inbox.handoff.empty": "The agent gave no answer",
+  "inbox.handoff.noModel": "The agent has no model to answer with",
+  "inbox.handoff.allowance":
+    "The AI allowance of the person who connected the channel is used up",
+  "inbox.handoff.ownerAccess":
+    "The person who connected the channel can no longer use the agent",
+  "inbox.handoff.agentUnavailable": "The agent is no longer available",
+  "inbox.handoff.retries": "The agent could not answer after several tries",
+  "inbox.handoff.failed": "The agent could not answer ({code})",
+  "inbox.note.tookOver": "{name} took over",
+  "inbox.note.returned": "{name} gave the conversation back to the agent",
+  "inbox.note.closed": "{name} closed the conversation",
+  "inbox.handoff.pageReply": "Someone replied from the Page inbox",
+  "inbox.author.page": "Page inbox",
+  "inbox.customerFallback": "{app} customer …{ref}",
   "nav.auditLogs": "Audit logs",
   "profile.title": "My profile",
   "profile.fullName": "Full name",
@@ -1562,7 +1709,7 @@ export const en = {
   "tenants.agentUnsaved": "You have unsaved changes.",
   "tenants.agentDiscard": "Discard",
   "tenants.agentSaveCategories": "Save categories",
-  "tenants.agentFunctions": "Function tools",
+  "tenants.agentFunctions": "Agent tools",
   "tenants.agentFunctionsHint":
     "The tools this tenant's agents may call. Agents keep tools turned off here, but stop using them.",
   "tenants.agentNoFunctions": "No tools are offered.",
@@ -1617,7 +1764,7 @@ export const en = {
   "departments.deleted": "Department deleted.",
   "departments.deleteFailed": "Could not delete the department.",
   "departments.deleteHint":
-    "Its {count} memberships are removed; the people stay in the workspace.",
+    "Its {count} memberships are removed; the people stay in the workspace. Agents, ontologies and support rules shared with this department stop being shared with them.",
   "departments.deleteHasChildren": "Move or delete its sub-departments first",
   "departments.edit": "Edit",
   "departments.addChild": "Add sub-department",
@@ -3220,7 +3367,12 @@ export const en = {
     "Address of the Privacy Policy, or nothing",
   "emailSettings.layout.slot.termsUrl":
     "Address of the Terms of Use, or nothing",
-  "settings.agents.title": "Categories and function tools",
+  "settings.agents.tabs": "Agent settings",
+  "settings.agents.tab.categories": "Categories",
+  "settings.agents.tab.tools": "Tools",
+  "settings.agents.tab.plugins": "Plugins",
+  "settings.agents.tab.functions": "Feature agents",
+  "settings.agents.title": "Categories and tools",
   "settings.agents.description":
     "The categories agents can be filed under and the function tools they may call in this workspace.",
   "settings.agents.allTools":
@@ -3268,7 +3420,7 @@ export const en = {
     "The plugins you use with agents, and tools you always allow.",
   "settings.area.agents": "Agents",
   "settings.area.agentsDescription":
-    "Categories, function tools, the agents behind each feature and how long archived agents' files are kept.",
+    "How agents are grouped, which tools they may use, plugins, and which agent serves each feature.",
   "settings.area.general": "General",
   "settings.area.generalDescription":
     "Other settings for everyone in this workspace.",
@@ -3457,7 +3609,10 @@ export const en = {
   "billingAdmin.grantSetPlan": "Set plan",
   "billingAdmin.grantDescription":
     "For a payment made another way, for example in cash. The reason is kept in the payment history and the audit log.",
-  "billingAdmin.grantEmail": "Account email",
+  "billingAdmin.grantAccountPlaceholder": "Search a member by name or email",
+  "billingAdmin.grantAccountNone": "No active member matches.",
+  "billingAdmin.grantAccountLoadFailed": "Members could not be loaded.",
+  "billingAdmin.grantEmail": "Account",
   "billingAdmin.grantPlan": "Plan",
   "billingAdmin.grantUntil": "Paid until",
   "billingAdmin.grantAmount": "Amount received (optional)",
@@ -3582,6 +3737,8 @@ export const en = {
   "audit.subject.agentFunctionMapping": "Agent assignment",
   "audit.subject.agentMember": "Agent member",
   "audit.subject.agentDepartment": "Agent department",
+  "audit.subject.department": "Department",
+  "audit.subject.departmentMember": "Department member",
   "audit.subject.ingestionJob": "Processing job",
   "audit.subject.chatSession": "Chat",
   "audit.subject.learningUnit": "Learning unit",
@@ -3655,6 +3812,7 @@ export const en = {
   "audit.verb.accessDenied": "access denied",
   "audit.verb.queued": "queued",
   "audit.verb.upserted": "saved",
+  "audit.verb.moved": "moved",
   "audit.whole.platformSystemEvent": "Platform event",
   "audit.whole.manualGrant": "Plan granted manually",
   "agents.inUse": "In use",
@@ -3821,7 +3979,7 @@ export const en = {
     "Releases the files of agents archived longer than their workspace's retention period.",
   "jobs.name.purgeRunHistory": "Clean up job history",
   "jobs.description.purgeRunHistory":
-    "Deletes job runs older than 90 days. Schedule changes are kept.",
+    "Deletes job runs older than {days} days. Schedule changes are kept.",
   "jobs.name.resumeBackgroundWork": "Resume background work",
   "jobs.description.resumeBackgroundWork":
     "Announces every background work queue once, so work left by a restart or a lost message continues.",
@@ -4519,6 +4677,1203 @@ export const en = {
   "aiTranslation.formReplaceHint": "Off: only empty languages are filled.",
   "aiTranslation.formDone":
     "Translated into {languages}. Review the text, then save.",
+  "emailTemplates.event.billingPlanActivated": "Plan activated",
+  "emailTemplates.event.billingPlanRenewed": "Plan renewed",
+  "emailTemplates.event.billingPlanUpgraded": "Plan upgraded",
+  "emailTemplates.event.billingPlanChangeScheduled": "Plan change scheduled",
+  "emailTemplates.event.billingPlanCanceled": "Plan renewal turned off",
+  "emailTemplates.event.billingPaymentFailed": "Renewal payment failed",
+  "emailTemplates.event.billingPlanGranted": "Plan set by an admin",
+  "emailTemplates.event.billingExpiringSoon": "Plan ending soon",
+  "emailTemplates.event.billingPlanExpired": "Plan ended",
+  "jobs.feature.billing": "Billing",
+  "jobs.name.billingReminders": "Send plan reminders",
+  "jobs.description.billingReminders":
+    "Emails subscribers whose plan ends within {days} days and does not renew by itself, and those whose plan has just ended.",
+  "jobs.output.sent": "Sent {count}",
+  "billingAdmin.cardTitle": "Card (Stripe)",
+  "billingAdmin.cardHint":
+    "People pay by card on Stripe's checkout page; the plan renews by itself every period.",
+  "billingAdmin.cardEnabled": "Offer card payments",
+  "billingAdmin.cardNotConfigured":
+    "The server has no Stripe keys yet, so people do not see this method.",
+  "billingAdmin.cardOffNote":
+    "Turning cards off stops new card purchases only: plans already paid by card keep renewing and can still be managed.",
+  "billingAdmin.noPaymentMethod":
+    "Card and bank transfer are both off: people cannot buy a plan. Admins can still set plans by hand.",
+  "billing.noPaymentMethod":
+    "This workspace does not take online payments yet. Contact your administrator.",
+  "errors.api.unauthorized": "Your session has ended. Please sign in again.",
+  "errors.api.forbidden": "You do not have permission to do this.",
+  "errors.api.notFound": "This item was not found. It may have been deleted.",
+  "errors.api.concurrency":
+    "Someone changed this at the same time. Reload and try again.",
+  "errors.api.rateLimited": "Too many requests. Wait a moment and try again.",
+  "errors.api.timeout": "The server took too long to answer. Try again.",
+  "errors.api.maintenance": "The system is under maintenance. Try again later.",
+  "errors.api.network":
+    "Cannot reach the server. Check your connection and try again.",
+  "errors.api.withReference": "{message} (Reference: {id})",
+  "errors.code.AUTH_REAUTHENTICATION_REQUIRED":
+    "Sign in again before trusting this device.",
+  "errors.code.AUTH_INVALID_CREDENTIALS":
+    "The email or password is not correct.",
+  "errors.code.AUTH_EMAIL_TAKEN":
+    "An account with this email already exists. Sign in instead.",
+  "errors.code.AUTH_CODE_INVALID":
+    "The verification code is not correct or has expired.",
+  "errors.code.AUTH_CODE_COOLDOWN":
+    "Wait a little before asking for a new code.",
+  "errors.code.AUTH_EMAIL_NOT_VERIFIED": "Verify your email before signing in.",
+  "errors.code.AUTH_ACCOUNT_INACTIVE":
+    "This account is turned off. Contact your administrator.",
+  "errors.code.AUTH_TWO_FACTOR_INVALID":
+    "The two-factor code is not correct or has expired.",
+  "errors.code.AUTH_TWO_FACTOR_ENABLED":
+    "Two-factor authentication is already on.",
+  "errors.code.TENANT_SCOPE_TENANT_REQUIRED": "A tenant claim is required.",
+  "errors.code.TENANT_SCOPE_USER_REQUIRED":
+    "An authenticated user is required.",
+  "errors.code.TENANT_SCOPE_MEMBERSHIP_REQUIRED":
+    "The user is not an active member of this tenant.",
+  "errors.code.ROLE_LAST_ADMINISTRATOR":
+    "This change would leave no active person able to manage roles and users here.",
+  "errors.code.ROLE_BUILT_IN": "Built-in roles cannot be deleted.",
+  "errors.code.ROLE_NAME_REQUIRED": "A role name is required.",
+  "errors.code.ROLE_NOT_FOUND": "The role was not found.",
+  "errors.code.ROLE_DUPLICATE": "A role with this name already exists.",
+  "errors.code.ROLE_INVALID_PERMISSION":
+    "One or more permission IDs are invalid.",
+  "errors.code.ROLE_READ_ONLY":
+    "Built-in and platform roles can only be changed with the permission to manage platform roles.",
+  "errors.code.ROLE_OWNER_FIXED":
+    "The Owner role always has every tenant permission and stays active.",
+  "errors.code.ROLE_PERMISSION_NOT_HELD":
+    "You can only give permissions that you have yourself.",
+  "errors.code.ROLE_WRONG_SCOPE":
+    "A platform role takes only platform permissions, and a tenant role only tenant permissions.",
+  "errors.code.ROLE_TENANT_REQUIRED":
+    "Choose a tenant first: roles are made inside a tenant.",
+  "errors.code.ROLE_HAS_ASSIGNMENTS":
+    "The role cannot be deleted while it has user assignments.",
+  "errors.code.USER_ROLE_NOT_FOUND": "The user role assignment was not found.",
+  "errors.code.USER_ROLE_USER_NOT_FOUND": "The user was not found.",
+  "errors.code.USER_ROLE_ROLE_NOT_FOUND": "The role was not found.",
+  "errors.code.USER_ROLE_USER_ID_MISMATCH":
+    "The user in the request does not match.",
+  "errors.code.USER_ROLE_INVALID_METADATA": "Metadata must be valid JSON.",
+  "errors.code.USER_ROLE_DUPLICATE": "The user already has this role assigned.",
+  "errors.code.USER_ROLE_NOT_MEMBER":
+    "The person is not a member of this tenant.",
+  "errors.code.USER_ROLE_PLATFORM_ROLE_FORBIDDEN":
+    "Platform roles can only be given or taken away with the permission to manage platform roles.",
+  "errors.code.AGENT_ACCESS_DENIED":
+    "You do not have the required role on this agent.",
+  "errors.code.AGENT_ACCESS_MEMBER_NOT_FOUND":
+    "The user is not a member of this agent.",
+  "errors.code.AGENT_ACCESS_MEMBER_ALREADY_EXISTS":
+    "The user already has access to this agent.",
+  "errors.code.AGENT_ACCESS_CREATOR_IS_IMPLICIT_OWNER":
+    "The agent creator is always its owner and cannot be changed or removed.",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_NOT_FOUND":
+    "The department was not found in this workspace.",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_ALREADY_INVITED":
+    "The department already has access to this agent.",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_NOT_INVITED":
+    "The department has no access to this agent.",
+  "errors.code.AGENT_ACCESS_INVALID_ROLE": "Choose Use, Manage or Owner.",
+  "errors.code.AGENT_ACCESS_INVITEE_NOT_TENANT_MEMBER":
+    "Only active members of this workspace can be invited to an agent.",
+  "errors.code.AGENT_CHAT_SESSION_COMPLETED":
+    "This session has returned its result and takes no more messages. Start a new one.",
+  "errors.code.AGENT_CHAT_ANSWER_WITHOUT_FILES":
+    "Answer the agent's question first; attach files in your next message.",
+  "errors.code.AGENT_CHAT_APPROVALS_REQUIRED":
+    "Allow or deny each tool call the agent waits for.",
+  "errors.code.AGENT_CHAT_NO_APPROVAL_WAITING":
+    "The agent is not waiting for a tool call decision.",
+  "errors.code.AGENT_CHAT_EVENT_WHILE_WAITING":
+    "The session waits for a person's answer and cannot take an event now.",
+  "errors.code.AGENT_CHAT_PROPOSAL_NOT_DECIDED":
+    "The session can continue only after a decided proposal of this conversation.",
+  "errors.code.AGENT_CHAT_INVALID_ATTACHMENT":
+    "The attachment is unavailable, unverified, or outside the supported file limits.",
+  "errors.code.AGENT_CHAT_ATTACHMENT_NOT_FOUND":
+    "Chat attachment was not found.",
+  "errors.code.AGENT_CHAT_INVALID_SESSION_UPDATE":
+    "Use a title of 1-200 characters and an active or archived session status.",
+  "errors.code.AGENT_CHAT_SESSION_READ_ONLY":
+    "This conversation is archived or uses an unsupported storage mode.",
+  "errors.code.AGENT_CHAT_MODEL_UNAVAILABLE":
+    "Select an enabled Chat model assigned to this agent.",
+  "errors.code.AGENT_CHAT_INVALID_PAGINATION":
+    "The chat cursor or page size is invalid.",
+  "errors.code.AGENT_CHAT_SESSION_NOT_FOUND": "Chat session was not found.",
+  "errors.code.AGENT_CHAT_RUN_NOT_FOUND": "Agent run was not found.",
+  "errors.code.AGENT_CHAT_AGENT_NOT_READY": "The agent is not ready for chat.",
+  "errors.code.AGENT_CHAT_UNSUPPORTED_AGENT_MODE":
+    "Only text prompt agents are currently supported for chat.",
+  "errors.code.AGENT_CHAT_PROVIDER_UNAVAILABLE":
+    "Microsoft Foundry could not complete the chat request.",
+  "errors.code.AGENT_CHAT_GENERATED_FILE_UNAVAILABLE":
+    "A file the analysis produced could not be read.",
+  "errors.code.AGENT_CHAT_FILE_STAGING_UNAVAILABLE":
+    "The attached file could not be prepared for analysis.",
+  "errors.code.AGENT_CHAT_KNOWLEDGE_SEARCH_UNAVAILABLE":
+    "The agent's knowledge could not be searched.",
+  "errors.code.AGENT_CONNECTOR_NOT_FOUND": "The connector was not found.",
+  "errors.code.AGENT_CONNECTOR_NAME_REQUIRED":
+    "Give the connector a name of at most {max} characters.",
+  "errors.code.AGENT_CONNECTOR_INVALID_LABEL":
+    "The label must start with a lowercase letter and use only lowercase letters, digits and '_' (at most 40).",
+  "errors.code.AGENT_CONNECTOR_LABEL_TAKEN":
+    "Another connector of this workspace uses this label.",
+  "errors.code.AGENT_CONNECTOR_INVALID_URL":
+    "The server address must be a public https URL of at most 500 characters.",
+  "errors.code.AGENT_CONNECTOR_DESCRIPTION_TOO_LONG":
+    "The description can have at most {max} characters.",
+  "errors.code.AGENT_CONNECTOR_TOKEN_TOO_LONG":
+    "The access token can have at most {max} characters.",
+  "errors.code.AGENT_CONNECTOR_TOOLS_REQUIRED":
+    "List at most 50 tool names, without spaces.",
+  "errors.code.AGENT_CONNECTOR_INVALID_APPROVAL_MODE":
+    "Choose Assisted, Ask every time or Allow all.",
+  "errors.code.AGENT_CONNECTOR_INVALID_DETAILS":
+    "The publisher can have at most 100 characters, the category 40, and the icon must be a public https address.",
+  "errors.code.AGENT_CONNECTOR_INVALID_SIGN_IN":
+    "Choose how people sign in; signing in each person needs the server address.",
+  "errors.code.AGENT_CONNECTOR_SIGN_IN_UNAVAILABLE":
+    "Signing each person in needs the API's public address (AgentPlugins:PublicApiBaseUrl or Email:PublicApiBaseUrl).",
+  "errors.code.AGENT_CONNECTOR_NO_SIGN_IN":
+    "This server offers no OAuth sign-in Lumora can use (MCP authorization with PKCE). Choose Shared instead.",
+  "errors.code.AGENT_CONNECTOR_NEEDS_REGISTERED_APP":
+    "This server does not let Lumora register itself. Register an app at the service with the redirect address {redirectUri}, put its client ID and secret in the server configuration (AgentPlugins:Apps:<name>), then choose that sign-in app.",
+  "errors.code.AGENT_CONNECTOR_APP_NOT_CONFIGURED":
+    "The sign-in app '{name}' is not configured on this server. Set AgentPlugins:Apps:{name}:ClientId and ClientSecret (Key Vault, user secrets or environment variables).",
+  "errors.code.AGENT_CONNECTOR_TOO_MANY":
+    "A workspace can have at most {max} connectors.",
+  "errors.code.AGENT_DELETION_STARTED":
+    "Agent resource deletion has started. Retry deletion; this agent can no longer be restored.",
+  "errors.code.AGENT_RETAINED_HISTORY":
+    "This agent has retained chat or usage history. Archive it instead of deleting it.",
+  "errors.code.AGENT_NOT_FOUND": "Agent was not found.",
+  "errors.code.AGENT_NAME_REQUIRED": "Agent name is required.",
+  "errors.code.AGENT_CATEGORY_NOT_FOUND":
+    "Choose one of this workspace's agent categories.",
+  "errors.code.AGENT_FUNCTION_NOT_ALLOWED":
+    "One of the selected function tools is not offered to this workspace's agents.",
+  "errors.code.AGENT_NAME_ALREADY_EXISTS":
+    "An agent with this name already exists in the tenant.",
+  "errors.code.AGENT_INVALID_STATE":
+    "The agent cannot be changed in its current state.",
+  "errors.code.AGENT_DEFAULT_MODEL_REQUIRED":
+    "Select one or more enabled Chat deployments and choose exactly one default model.",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND":
+    "The selected model deployment was not found.",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
+    "The selected model deployment is disabled.",
+  "errors.code.AGENT_CHAT_MODEL_REQUIRED":
+    "The selected model deployment must support chat.",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
+    "The selected model deployment is not available for Agent configuration.",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":
+    "The selected model deployment has no deployment name.",
+  "errors.code.AGENT_TEMPERATURE_NOT_SUPPORTED":
+    "The selected model deployment does not support a custom temperature.",
+  "errors.code.AGENT_UNSUPPORTED_MODEL_PROVIDER":
+    "Only Microsoft Foundry model deployments can be used by the configured Agent runtime.",
+  "errors.code.AGENT_TENANT_CONTEXT_REQUIRED": "A tenant claim is required.",
+  "errors.code.AGENT_USER_CONTEXT_REQUIRED":
+    "An authenticated user is required.",
+  "errors.code.AGENT_TENANT_MEMBERSHIP_REQUIRED":
+    "The user is not an active member of this tenant.",
+  "errors.code.AGENT_DELETION_CLEANUP_FAILED":
+    "Some agent files or conversations could not be deleted. The agent is archived; retry the deletion.",
+  "errors.code.AGENT_PICKED_PLUGIN_NOT_READY":
+    "A picked plugin is not available to you: connect it or turn it on under Settings › Plugins first.",
+  "errors.code.AGENT_GROUP_NOT_FOUND": "Agent group was not found.",
+  "errors.code.AGENT_GROUP_CONVERSATION_NOT_FOUND":
+    "Group conversation was not found.",
+  "errors.code.AGENT_GROUP_RUN_NOT_FOUND": "Group run was not found.",
+  "errors.code.AGENT_GROUP_COORDINATOR_NOT_MEMBER":
+    "The coordinator must be one of the group members.",
+  "errors.code.AGENT_GROUP_CONVERSATION_READ_ONLY":
+    "This group conversation is archived.",
+  "errors.code.AGENT_GROUP_INVALID_CONVERSATION_UPDATE":
+    "Use a title of 1-200 characters and an active or archived status.",
+  "errors.code.AGENT_GROUP_INVALID_PAGINATION":
+    "The cursor, page size or sequence is invalid.",
+  "errors.code.AGENT_GROUP_TARGET_NOT_MEMBER":
+    "The mentioned agent is not a member of this group.",
+  "errors.code.AGENT_GROUP_RUN_NOT_STOPPABLE":
+    "Only queued or running group runs can be stopped.",
+  "errors.code.AGENT_GROUP_RUN_NOT_RETRYABLE":
+    "Only the latest failed or stopped run can be retried while no other run is active.",
+  "errors.code.AGENT_GROUP_MEMBER_UNAVAILABLE":
+    'Agent "{agentName}" is unavailable: it must be active, chat-enabled for you and have a default Chat model.',
+  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_FOUND":
+    "Agent was not found in the tenant.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_READY":
+    "The agent must be provisioned in Microsoft Foundry before adding knowledge files.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_TENANT_MEMBERSHIP_REQUIRED":
+    "An active tenant membership is required to upload Agent knowledge files.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_INVALID_UPLOAD":
+    "The knowledge file upload is invalid.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_ALREADY_ADDED":
+    "This file is already in the agent's knowledge.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_UNSUPPORTED_TYPE":
+    "This type of file cannot be added to an agent's knowledge.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_QUEUE_PUBLISH_FAILED":
+    "The ingestion job was stored but could not be queued.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_NOT_FOUND":
+    "The knowledge file was not found for this agent.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_INDEXING_IN_PROGRESS":
+    "The knowledge file is being indexed. Try again when indexing has finished.",
+  "errors.code.AGENT_KNOWLEDGE_FILE_PROVIDER_CLEANUP_FAILED":
+    "The knowledge file could not be removed from the agent's search index. Nothing was deleted; try again.",
+  "errors.code.AGENT_PROVISIONING_UNSUPPORTED_PROVIDER":
+    "The requested Agent provider is not supported.",
+  "errors.code.AGENT_PROVISIONING_FAILED":
+    "Agent provider provisioning failed.",
+  "errors.code.AGENT_PROVISIONING_INVALID_CONFIGURATION":
+    "Microsoft Foundry provisioning configuration is invalid.",
+  "errors.code.AI_MODEL_DEPLOYMENT_DISABLE_BEFORE_DELETE":
+    "Disable the model registration before deleting it.",
+  "errors.code.AI_MODEL_DEPLOYMENT_IN_USE":
+    "This model registration is assigned to an agent or retained in chat/usage history. Keep it disabled instead.",
+  "errors.code.AI_MODEL_DEPLOYMENT_NOT_FOUND":
+    "The AI model deployment was not found.",
+  "errors.code.AI_MODEL_DEPLOYMENT_DUPLICATE_DEPLOYMENT_NAME":
+    "A registration with this deployment name already exists in the Lumora catalog.",
+  "errors.code.TENANT_AGENT_SETTINGS_TENANT_NOT_FOUND":
+    "The tenant was not found.",
+  "errors.code.TENANT_AGENT_SETTINGS_CATEGORIES_REQUIRED":
+    "Send the complete list of categories.",
+  "errors.code.TENANT_AGENT_SETTINGS_TOO_MANY_CATEGORIES":
+    "A workspace can have at most 50 agent categories.",
+  "errors.code.TENANT_AGENT_SETTINGS_INVALID_CATEGORY_NAME":
+    "Category names need 1 to 60 characters.",
+  "errors.code.TENANT_AGENT_SETTINGS_DUPLICATE_CATEGORY_NAME":
+    "Each category name can be used once.",
+  "errors.code.TENANT_AGENT_SETTINGS_UNKNOWN_CATEGORY":
+    "A category in the list does not belong to this tenant.",
+  "errors.code.TENANT_AGENT_SETTINGS_UNKNOWN_FUNCTION":
+    "Choose function tools from the catalog, each once.",
+  "errors.code.TENANT_AGENT_SETTINGS_INVALID_PERSONAL_PLUGIN_LIMIT":
+    "The personal plugin limit is a number from 0 to {max}.",
+  "errors.code.AGENT_EVALUATION_SUITE_NOT_FOUND":
+    "The evaluation suite was not found.",
+  "errors.code.AGENT_EVALUATION_CASE_NOT_FOUND":
+    "The evaluation case was not found.",
+  "errors.code.AGENT_EVALUATION_RUN_NOT_FOUND":
+    "The evaluation run was not found.",
+  "errors.code.AGENT_EVALUATION_SOURCE_RUN_NOT_FOUND":
+    "Only your own direct-chat runs with this agent can become cases.",
+  "errors.code.AGENT_FEEDBACK_ANSWER_NOT_FOUND": "The answer was not found.",
+  "errors.code.AGENT_FEEDBACK_INVALID_RATING":
+    "Rate the answer Helpful or NotHelpful.",
+  "errors.code.AGENT_FUNCTION_MAPPING_UNKNOWN_FUNCTION":
+    "The agent function does not exist.",
+  "errors.code.AGENT_FUNCTION_MAPPING_AGENT_NOT_USABLE":
+    "The agent is not ready for this function or uses the wrong interaction mode.",
+  "errors.code.AGENT_FUNCTION_MAPPING_MODEL_NOT_AVAILABLE":
+    "Choose one of the agent's enabled models.",
+  "errors.code.AGENT_FUNCTION_MAPPING_CONFLICT":
+    "The mapping changed; reload it and retry.",
+  "errors.code.AGENT_PERSONAL_PLUGIN_NOT_SUPPORTED":
+    "This workspace does not offer that plugin.",
+  "errors.code.AGENT_PERSONAL_PLUGIN_TURNED_OFF":
+    "This workspace has turned personal plugins off.",
+  "errors.code.AGENT_PERSONAL_PLUGIN_LIMIT_REACHED":
+    "You can have at most {limit} plugins on. Turn one off first.",
+  "errors.code.AGENT_PLUGIN_CATALOG_NOT_FOUND":
+    "The catalog entry was not found.",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_KEY":
+    "The key must start with a lowercase letter and use only lowercase letters, digits and '_' (at most 40).",
+  "errors.code.AGENT_PLUGIN_CATALOG_KEY_TAKEN":
+    "Another catalog entry uses this key.",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_DETAILS":
+    "Check the details: a name of at most 100 characters, a public https server address, a publisher of at most 100 characters, and a valid category and icon.",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_SIGN_IN":
+    "Choose how people sign in. Scopes take at most 1,000 characters, and a sign-in app name uses only lowercase letters, digits, '_' or '-'.",
+  "errors.code.AGENT_PLUGIN_NOT_FOUND": "The plugin was not found.",
+  "errors.code.AGENT_PLUGIN_NOT_PERSONAL":
+    "This plugin does not ask each person to sign in.",
+  "errors.code.AGENT_PLUGIN_NOT_READY":
+    "This plugin's sign-in is not set up yet; ask your administrator.",
+  "errors.code.SKILL_IMPORT_SOURCE_REQUIRED":
+    "Give a GitHub folder address or upload a .zip or .skill file.",
+  "errors.code.SKILL_IMPORT_NOTHING_FOUND":
+    "No folder with a SKILL.md was found there.",
+  "errors.code.SKILL_IMPORT_NOTHING_SELECTED":
+    "Choose at least one skill that can be imported.",
+  "errors.code.AGENT_FILE_RETENTION_INVALID_DAYS":
+    "Choose 0 (off) or a number of days from 1 to {max}.",
+  "errors.code.AI_USAGE_INVALID_RANGE":
+    "The usage report date range is invalid.",
+  "errors.code.AUDIT_LOG_INVALID_FILTERS": "The audit log filters are invalid.",
+  "errors.code.EXTERNAL_LOGIN_PROVIDER_UNAVAILABLE":
+    "This sign-in provider is not available.",
+  "errors.code.EXTERNAL_LOGIN_NOT_LINKED":
+    "This provider is not linked to your account.",
+  "errors.code.USER_INVITATION_INVALID":
+    "The invitation is invalid, expired or already accepted.",
+  "errors.code.USER_INVITATION_UNAVAILABLE":
+    "This account or tenant membership is unavailable. Contact an administrator.",
+  "errors.code.USER_INVITATION_FORBIDDEN":
+    "Active membership of the invitation tenant is required.",
+  "errors.code.USER_INVITATION_INVALID_ORIGIN":
+    "Use an active, registered portal domain for this tenant.",
+  "errors.code.USER_INVITATION_ALREADY_MEMBER":
+    "This user is already an active member of this tenant.",
+  "errors.code.USER_INVITATION_COOLDOWN":
+    "Wait 60 seconds before sending another invitation to this email.",
+  "errors.code.USER_INVITATION_NOT_FOUND": "The invitation was not found.",
+  "errors.code.USER_INVITATION_ALREADY_ACCEPTED":
+    "This invitation was already accepted.",
+  "errors.code.USER_INVITATION_SIGN_IN_REQUIRED":
+    "Sign in with the invited email address before accepting. Existing passwords cannot be changed through an invitation.",
+  "errors.code.BANK_TRANSFER_INVALID_WEBHOOK_KEY":
+    "The bank-feed webhook key is missing or wrong.",
+  "errors.code.BANK_TRANSFER_INVALID_WEBHOOK_PAYLOAD":
+    "The bank-feed transaction is malformed.",
+  "errors.code.BANK_TRANSFER_INVALID_RECEIPT_QUERY":
+    "Choose a listed view and a search of at most 100 characters.",
+  "errors.code.BILLING_CATALOG_ACCESS_DENIED":
+    "An active membership of the current workspace is required.",
+  "errors.code.BILLING_CATALOG_VERSION_CONFLICT":
+    "The pricing changed; reload it and retry with its current version.",
+  "errors.code.BILLING_CATALOG_PROMOTION_NOT_FOUND":
+    "The promotion was not found.",
+  "errors.code.SUBSCRIPTION_TIER_GRANT_ACCESS_DENIED":
+    "You do not have permission to set plans by hand.",
+  "errors.code.BRANDING_IMAGE_NOT_FOUND": "The image was not found.",
+  "errors.code.BRANDING_IMAGE_EMPTY": "Choose an image file.",
+  "errors.code.BRANDING_IMAGE_TOO_LARGE": "Images can be at most 1 MB.",
+  "errors.code.BRANDING_IMAGE_UNSUPPORTED_FORMAT":
+    "Use a PNG, JPEG or WebP image.",
+  "errors.code.CHANNEL_NOT_FOUND": "The channel was not found.",
+  "errors.code.CHANNEL_CONVERSATION_NOT_FOUND":
+    "The conversation was not found.",
+  "errors.code.CHANNEL_AGENT_NOT_FOUND": "The agent was not found.",
+  "errors.code.DATA_LIFECYCLE_UNKNOWN_KIND":
+    "This kind of object cannot be deleted here.",
+  "errors.code.DATA_LIFECYCLE_NOT_FOUND": "The object was not found.",
+  "errors.code.DATA_LIFECYCLE_FORBIDDEN":
+    "You cannot delete this kind of object.",
+  "errors.code.DATA_LIFECYCLE_NOT_IN_TRASH": "Move it to the trash first.",
+  "errors.code.DATA_LIFECYCLE_NAME_MISMATCH": "Type the exact name to confirm.",
+  "errors.code.DATA_LIFECYCLE_INVALID_PAGE":
+    "Choose a page from 1 and a page size from 1 to 100.",
+  "errors.code.DATA_LIFECYCLE_INVALID_DAYS":
+    "Choose 0 (keep until deleted) or 1 to 3650 days.",
+  "errors.code.DEPARTMENT_NOT_FOUND": "The department was not found.",
+  "errors.code.DEPARTMENT_PARENT_NOT_FOUND":
+    "The parent department was not found.",
+  "errors.code.DEPARTMENT_INVALID_NAME":
+    "Department names need 1 to 120 characters.",
+  "errors.code.DEPARTMENT_DESCRIPTION_TOO_LONG":
+    "Descriptions can have at most 500 characters.",
+  "errors.code.DEPARTMENT_DUPLICATE_NAME":
+    "Another department under the same parent already has this name.",
+  "errors.code.DEPARTMENT_CYCLE":
+    "A department cannot move under itself or one of its own sub-departments.",
+  "errors.code.DEPARTMENT_HAS_CHILDREN":
+    "Move or delete the sub-departments first.",
+  "errors.code.DEPARTMENT_INVALID_MEMBERS":
+    "Choose 1 to 100 people who are active members of this workspace.",
+  "errors.code.DEPARTMENT_MEMBER_NOT_FOUND":
+    "This person is not in the department.",
+  "errors.code.DEPARTMENT_SAME_DEPARTMENT":
+    "Choose a different department to transfer to.",
+  "errors.code.DEPARTMENT_TOO_MANY_USERS":
+    "Ask for at most 200 people at a time.",
+  "errors.code.DEPARTMENT_INVALID_QUERY":
+    "Searches can have at most 100 characters.",
+  "errors.code.EMAIL_CAMPAIGN_NOT_FOUND": "The campaign was not found.",
+  "errors.code.EMAIL_CAMPAIGN_NOT_EDITABLE":
+    "Only drafts and scheduled campaigns can be changed. Duplicate it to send it again.",
+  "errors.code.EMAIL_CAMPAIGN_NOT_CANCELLABLE":
+    "Only scheduled campaigns and campaigns being sent can be cancelled.",
+  "errors.code.EMAIL_CAMPAIGN_NOT_SENDABLE":
+    "This campaign was already sent or cancelled.",
+  "errors.code.EMAIL_CAMPAIGN_SENDING":
+    "Cancel the campaign before deleting it.",
+  "errors.code.EMAIL_CAMPAIGN_NO_RECIPIENTS":
+    "The audience reaches nobody yet.",
+  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_IN_PAST": "Choose a time in the future.",
+  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_TOO_FAR": "Choose a time within a year.",
+  "errors.code.EMAIL_CAMPAIGN_NO_TENANT": "Choose a workspace first.",
+  "errors.code.EMAIL_CAMPAIGN_INVALID_LINK": "This link is not valid.",
+  "errors.code.EMAIL_CAMPAIGN_NO_EMAIL": "Your account has no email address.",
+  "errors.code.EMAIL_CAMPAIGN_TEST_FAILED": "The test email could not be sent.",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_FOUND":
+    "Choose one of the workspace's templates (Email › Templates).",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_PUBLISHED":
+    "Publish the template in at least one language before sending it.",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_IN_USE":
+    "A scheduled campaign or one being sent uses this template. Cancel it first.",
+  "errors.code.EMAIL_SETTINGS_TENANT_REQUIRED": "Choose a workspace first.",
+  "errors.code.EMAIL_SETTINGS_FORBIDDEN":
+    "You cannot change the email settings.",
+  "errors.code.EMAIL_SETTINGS_NOT_FOUND": "This item does not exist.",
+  "errors.code.EMAIL_TEMPLATE_NOT_FOUND":
+    "This email or language does not exist.",
+  "errors.code.EMAIL_TEMPLATE_FORBIDDEN": "You cannot change these templates.",
+  "errors.code.EMAIL_TEMPLATE_TENANT_REQUIRED": "Choose a workspace first.",
+  "errors.code.EMAIL_TEMPLATE_INVALID_SUBJECT":
+    "The subject needs 1 to 200 characters.",
+  "errors.code.EMAIL_TEMPLATE_INVALID_PREHEADER":
+    "The preheader can have at most 200 characters.",
+  "errors.code.EMAIL_TEMPLATE_INVALID_BODY":
+    "The body needs 1 to 100,000 characters.",
+  "errors.code.EMAIL_TEMPLATE_NO_DRAFT": "There is no draft to publish.",
+  "errors.code.EMAIL_TEMPLATE_NO_OVERRIDE":
+    "This workspace uses the default for this language.",
+  "errors.code.EMAIL_TEMPLATE_INVALID_RECIPIENTS":
+    "Enter 1 to 5 valid email addresses.",
+  "errors.code.EMAIL_TEMPLATE_MISSING_VALUES":
+    "Fill in {names} before sending.",
+  "errors.code.HELP_CENTER_ACCESS_DENIED":
+    "An active membership of the current workspace is required.",
+  "errors.code.HELP_CENTER_ARTICLE_NOT_FOUND":
+    "The help article was not found.",
+  "errors.code.HELP_CENTER_VERSION_CONFLICT":
+    "The article changed; reload it and retry with its current version.",
+  "errors.code.HELP_CENTER_TICKET_NOT_FOUND":
+    "The support request was not found.",
+  "errors.code.JOB_FORBIDDEN": "You cannot manage background jobs.",
+  "errors.code.JOB_NOT_FOUND": "This job does not exist or is not assigned.",
+  "errors.code.JOB_UNKNOWN_JOB": "This job is not declared.",
+  "errors.code.JOB_INVALID_MAX_DURATION":
+    "The maximum duration must be between {min} and {max} minutes.",
+  "errors.code.JOB_INVALID_TIME_ZONE": "Choose a time zone from the list.",
+  "errors.code.JOB_INVALID_RANGE":
+    "The start date must be before the end date.",
+  "errors.code.LEGAL_NOT_FOUND": "This document or version does not exist.",
+  "errors.code.LEGAL_FORBIDDEN": "You cannot change the legal documents.",
+  "errors.code.LEGAL_INVALID_TITLE": "The title needs 1 to 200 characters.",
+  "errors.code.LEGAL_INVALID_BODY": "The text needs 1 to 200,000 characters.",
+  "errors.code.LEGAL_INVALID_NOTE": "The note can have at most 500 characters.",
+  "errors.code.NAVIGATION_LAYOUT_TENANT_REQUIRED": "Choose a workspace first.",
+  "errors.code.NOTIFICATION_INVALID_PREFERENCES":
+    "Notification preference values are required.",
+  "errors.code.NOTIFICATION_NOT_FOUND": "The notification was not found.",
+  "errors.code.ONTOLOGY_ACTION_NOT_FOUND":
+    "The action type was not found in this pack version.",
+  "errors.code.ONTOLOGY_ACTION_PROPOSAL_NOT_FOUND":
+    "The action proposal was not found.",
+  "errors.code.ONTOLOGY_ACTION_LOG_ENTRY_NOT_FOUND":
+    "The action log entry was not found.",
+  "errors.code.ONTOLOGY_ACTION_EDITOR_REQUIRED":
+    "Running this action needs the Editor role in the pack's workspace.",
+  "errors.code.ONTOLOGY_ACTION_OWNER_REQUIRED":
+    "Only a workspace owner other than the requester can approve this action.",
+  "errors.code.ONTOLOGY_ACTION_NOT_REQUESTER":
+    "Only the person the proposal was made for can confirm it.",
+  "errors.code.ONTOLOGY_ACTION_NOT_PENDING":
+    "The proposal has already been decided.",
+  "errors.code.ONTOLOGY_ACTION_EXPIRED":
+    "The proposal expired; propose the action again.",
+  "errors.code.ONTOLOGY_ACTION_CONFLICT":
+    "An object changed while the action ran; nothing was applied. Try again.",
+  "errors.code.ONTOLOGY_ACTION_NOT_REVERTIBLE":
+    "This action cannot be reverted.",
+  "errors.code.ONTOLOGY_ACTION_ALREADY_REVERTED":
+    "This action has already been reverted.",
+  "errors.code.ONTOLOGY_ACTION_CHANGED_SINCE":
+    "The objects changed after this action, so it cannot be reverted without losing those changes.",
+  "errors.code.ONTOLOGY_ACTION_APPROVAL_NEEDED":
+    "This action needs a workspace owner's approval; request it instead.",
+  "errors.code.ONTOLOGY_ENGINE_DATA_ACCESS_DENIED":
+    "You do not have access to this pack's data. Ask a workspace owner to add you as a viewer.",
+  "errors.code.ONTOLOGY_ENGINE_OBJECT_NOT_FOUND": "The object was not found.",
+  "errors.code.ONTOLOGY_ENGINE_NO_PUBLISHED_VERSION":
+    "The pack has no published version to read objects with.",
+  "errors.code.ONTOLOGY_ENGINE_PROPERTY_RESTRICTED":
+    "'{property}' of '{objectType}' is restricted for your workspace role, so it cannot be filtered, sorted, grouped, followed or returned.",
+  "errors.code.ONTOLOGY_INTEGRATION_NOT_FOUND":
+    "The integration was not found.",
+  "errors.code.ONTOLOGY_INTEGRATION_DUPLICATE":
+    "An integration with this name or host already exists.",
+  "errors.code.ONTOLOGY_PACK_NOT_FOUND": "The ontology pack was not found.",
+  "errors.code.ONTOLOGY_VERSION_NOT_FOUND":
+    "The ontology pack version was not found.",
+  "errors.code.ONTOLOGY_DEFINITION_NOT_FOUND":
+    "The definition was not found in this version.",
+  "errors.code.ONTOLOGY_PACK_API_NAME_EXISTS":
+    "A pack with this API name already exists in this organization.",
+  "errors.code.ONTOLOGY_ACCESS_DENIED":
+    "You do not have the permission this needs on this ontology.",
+  "errors.code.ONTOLOGY_CREATE_DENIED":
+    "You may not create or import ontologies.",
+  "errors.code.ONTOLOGY_DEFINITION_EXISTS":
+    "A definition with this API name already exists in this version.",
+  "errors.code.ONTOLOGY_DRAFT_EXISTS":
+    "The pack already has a draft. Publish or discard it first.",
+  "errors.code.ONTOLOGY_VERSION_NOT_DRAFT":
+    "Only a draft version can be changed.",
+  "errors.code.ONTOLOGY_PACK_ARCHIVED": "The pack is archived.",
+  "errors.code.ONTOLOGY_TOO_MANY_DEFINITIONS":
+    "A version can hold at most 300 definitions.",
+  "errors.code.ONTOLOGY_NO_PUBLISHED_VERSION":
+    "The pack has no published version.",
+  "errors.code.ONTOLOGY_VERSION_NOT_PUBLISHED":
+    "Only a published version of this pack can be selected.",
+  "errors.code.ONTOLOGY_PACK_NOT_ARCHIVED":
+    "Archive the pack before deleting its data.",
+  "errors.code.ONTOLOGY_PACK_IN_USE":
+    "{agents} agent(s) still use this pack. Choose another pack for them first.",
+  "errors.code.ONTOLOGY_PUBLISH_BLOCKED":
+    "The version has {errorCount} validation error(s). Fix them before publishing.",
+  "errors.code.AUTH_DEVICE_SESSION_INVALID":
+    "The device session is invalid or expired.",
+  "errors.code.AUTH_FIELDS_REQUIRED": "Fill in the required fields.",
+  "errors.code.SUBSCRIPTION_CHECKOUT_NOT_FOUND":
+    "Checkout session was not found.",
+  "errors.code.SUBSCRIPTION_NO_BILLING_ACCOUNT":
+    "No Stripe subscription is available to manage.",
+  "errors.code.SUBSCRIPTION_USER_NOT_FOUND": "User was not found",
+  "errors.code.SUBSCRIPTION_PAYMENT_NOT_FOUND": "Payment was not found",
+  "errors.code.SUBSCRIPTION_INVALID_PAYMENT_COMPLETION":
+    "Payment completion status is required.",
+  "errors.code.USER_SELF_LIFECYCLE_CHANGE":
+    "You cannot deactivate, remove or delete yourself.",
+  "errors.code.USER_ACCOUNT_INACTIVE":
+    "The account itself is deactivated; it cannot be reactivated in a tenant.",
+  "errors.code.USER_VERIFICATION_REQUIRED":
+    "Account lifecycle changes require a verified account.",
+  "errors.code.USER_DEACTIVATE_BEFORE_DELETE":
+    "Deactivate the account before deleting it.",
+  "errors.code.USER_HAS_RELATED_DATA":
+    "The account has memberships or retained application data. Remove unused memberships or keep the account deactivated.",
+  "errors.code.USER_NOT_FOUND": "The user was not found.",
+  "errors.code.USER_CURRENT_PASSWORD_INVALID":
+    "The current password is invalid.",
+  "errors.code.USER_PASSWORD_REQUIRED": "A password is required.",
+  "errors.code.STATISTICS_INVALID_PERIOD":
+    "Choose a period of 7, 30 or 90 days.",
+  "errors.code.TENANT_STATUS_ACTION_REQUIRED":
+    "Use the separately authorized activate or deactivate action to change tenant status.",
+  "errors.code.TENANT_NOT_FOUND":
+    "No active tenant is configured for the provided host.",
+  "errors.code.TENANT_INVALID_HOST": "The provided host is invalid.",
+  "errors.code.TENANT_INVALID_TENANT_CONTEXT":
+    "The requested tenant context is invalid.",
+  "errors.code.TENANT_MEMBERSHIP_REQUIRED":
+    "The user is not an active member of this tenant.",
+  "errors.code.TENANT_REGISTRATION_DISABLED":
+    "Self-registration is disabled for this private tenant.",
+  "errors.code.TENANT_MANAGEMENT_NOT_FOUND": "The tenant was not found.",
+  "errors.code.TENANT_INACTIVE": "The tenant is inactive.",
+  "errors.code.TENANT_SLUG_ALREADY_EXISTS":
+    "A tenant with this slug already exists.",
+  "errors.code.TENANT_DOMAIN_ALREADY_EXISTS":
+    "This host is already assigned to a tenant.",
+  "errors.code.TENANT_DOMAIN_NOT_FOUND": "The tenant domain was not found.",
+  "errors.code.TENANT_MEMBER_NOT_FOUND": "The tenant membership was not found.",
+  "errors.code.TENANT_MEMBER_ALREADY_EXISTS":
+    "The user already has a membership in this tenant.",
+  "errors.code.TENANT_USER_NOT_FOUND":
+    "No user account exists with this email.",
+  "errors.code.TENANT_USER_INACTIVE":
+    "The user account must be verified and active before the membership can be activated.",
+  "errors.code.AGENT_ACTIONS_INVALID":
+    "Action types must be at most 100 distinct, non-empty action type names.",
+  "errors.code.AGENT_ACTION_TYPES_TOO_MANY":
+    "At most {max} action types can be allowed.",
+  "errors.code.AGENT_ACTION_TYPE_UNKNOWN":
+    "'{actionType}' is not an action type of {ontology} v{version}.",
+  "errors.code.AGENT_AUTOMATION_EVENT_MESSAGE_REQUIRED":
+    "The event needs a message.",
+  "errors.code.AGENT_AUTOMATION_INITIAL_MESSAGE_REQUIRED":
+    "The agent needs an initial message to run from an automation.",
+  "errors.code.AGENT_CHAT_ANSWERS_INVALID":
+    "Answer at most {maxFields} questions, each in at most {maxLength} characters.",
+  "errors.code.AGENT_CHAT_APPROVALS_DUPLICATE":
+    "Decide each waiting tool call once.",
+  "errors.code.AGENT_DEFAULT_MODEL_ONE":
+    "Exactly one selected model must be the default.",
+  "errors.code.AGENT_EVALUATION_FUNCTIONS_INVALID":
+    "Expected functions can be {functions}.",
+  "errors.code.AGENT_EVALUATION_MODEL_COUNT_INVALID":
+    "Choose 1 to {max} of the agent's models.",
+  "errors.code.AGENT_EVALUATION_MODEL_NOT_OFFERED":
+    "Choose models the agent offers.",
+  "errors.code.AGENT_EVALUATION_NO_CASES":
+    "Add a case before running the suite.",
+  "errors.code.AGENT_EVALUATION_PASS_SCORE_INVALID":
+    "The pass score is between 0.1 and 1, with at most two decimals.",
+  "errors.code.AGENT_EVALUATION_PHRASES_INVALID":
+    "Up to 20 expected phrases of up to 200 characters.",
+  "errors.code.AGENT_EVALUATION_QUESTION_INVALID":
+    "A case needs a question of up to 4,000 characters.",
+  "errors.code.AGENT_EVALUATION_RUBRIC_TOO_LONG":
+    "The rubric is up to 2,000 characters.",
+  "errors.code.AGENT_EVALUATION_SUITE_NAME_INVALID":
+    "A suite needs a name of up to 200 characters.",
+  "errors.code.AGENT_EVALUATION_TOO_MANY_CASES":
+    "A suite holds at most {max} cases.",
+  "errors.code.AGENT_FUNCTIONS_INVALID":
+    "Functions must be distinct, known function names.",
+  "errors.code.AGENT_GROUP_MEMBER_COUNT_INVALID":
+    "A group needs {min}-{max} agents.",
+  "errors.code.AGENT_GROUP_MEMBER_DUPLICATE":
+    "Each agent can join a group only once.",
+  "errors.code.AGENT_GROUP_MESSAGE_INVALID":
+    "A message needs 1 to 10,000 characters.",
+  "errors.code.AGENT_GROUP_NAME_INVALID":
+    "A group name needs 1 to 120 characters.",
+  "errors.code.AGENT_GROUP_TOO_MANY_ATTACHMENTS":
+    "Attach at most {max} different files.",
+  "errors.code.AGENT_KNOWLEDGE_CONTENT_TYPE_UNSUPPORTED":
+    "This type of file is not supported.",
+  "errors.code.AGENT_MAX_TOKENS_INVALID":
+    "The token limit must be greater than zero when set.",
+  "errors.code.AGENT_MEMBER_PERMISSIONS_REQUIRED":
+    "Give the permissions (or a role).",
+  "errors.code.AGENT_MEMBER_PERMISSION_UNKNOWN": "Unknown agent permission.",
+  "errors.code.AGENT_MODEL_DUPLICATE": "A model can be selected only once.",
+  "errors.code.AGENT_ONTOLOGIES_REQUIRED":
+    "List the agent's ontologies; an empty list removes them all.",
+  "errors.code.AGENT_ONTOLOGIES_TOO_MANY":
+    "An agent reads at most {max} ontologies.",
+  "errors.code.AGENT_ONTOLOGY_DUPLICATE":
+    "An ontology can be chosen only once.",
+  "errors.code.AGENT_ONTOLOGY_ID_REQUIRED": "Every ontology needs its ID.",
+  "errors.code.AGENT_PROVIDER_NAME_VOICE_ONLY":
+    "A provider agent name can only be set for voice.",
+  "errors.code.AGENT_PROVIDER_UNSUPPORTED": "This provider is not supported.",
+  "errors.code.AGENT_PROVIDER_VERSION_VOICE_ONLY":
+    "A provider agent version can only be set for voice.",
+  "errors.code.AGENT_TEMPERATURE_INVALID":
+    "Temperature must be between 0 and 2.",
+  "errors.code.AGENT_VOICE_CACHED_PRICE_TOO_HIGH":
+    "The cached input price cannot be higher than the text input price.",
+  "errors.code.AGENT_VOICE_PRICES_INVALID":
+    "Voice prices are numbers from 0 to 10,000 USD per million tokens, with at most 8 decimals.",
+  "errors.code.AGENT_VOICE_PRICES_VOICE_ONLY":
+    "Voice prices can only be set for voice.",
+  "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
+    "The cached input price cannot be higher than the input price.",
+  "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
+    "Enter the exact name of an existing Microsoft Foundry deployment.",
+  "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":
+    "Set the input price per million tokens.",
+  "errors.code.AI_MODEL_METADATA_SECRET": "Metadata must not contain secrets.",
+  "errors.code.AI_MODEL_OUTPUT_PRICE_REQUIRED":
+    "Set the output price per million tokens.",
+  "errors.code.AI_MODEL_PRICE_INVALID":
+    "Prices must be between 0 and {max} USD per million tokens.",
+  "errors.code.AI_MODEL_REASONING_CHAT_ONLY":
+    "Reasoning effort applies to chat models only.",
+  "errors.code.AI_USAGE_RANGE_INVALID":
+    "Usage reports need a date range of at most 367 days, start before end.",
+  "errors.code.AUDIT_LOG_DATE_RANGE_INVALID":
+    "The end date must not be before the start date.",
+  "errors.code.BILLING_BUDGET_INVALID":
+    "Allowances must be between 0.01 and 10,000 USD, with at most four decimals.",
+  "errors.code.BILLING_CAMPAIGN_END_REQUIRED": "A campaign needs an end date.",
+  "errors.code.BILLING_CAMPAIGN_NO_CODE":
+    "Campaigns apply automatically and have no code.",
+  "errors.code.BILLING_COUPON_CODE_INVALID":
+    "Coupon codes use 3–32 letters, digits, '-' or '_' and start with a letter or digit.",
+  "errors.code.BILLING_GRANT_ACCOUNT_REQUIRED":
+    "Choose the account by user id or email.",
+  "errors.code.BILLING_GRANT_AMOUNT_INVALID":
+    "The amount received must be zero or more, with at most two decimals.",
+  "errors.code.BILLING_GRANT_CURRENCY_INVALID": "Use USD or VND.",
+  "errors.code.BILLING_GRANT_EXPIRY_INVALID":
+    "The paid-until date must be in the future and within {years} years.",
+  "errors.code.BILLING_GRANT_EXPIRY_REQUIRED":
+    "Choose the date the plan is paid until.",
+  "errors.code.BILLING_GRANT_REASON_INVALID":
+    "Write why the plan is set by hand (3–{max} characters).",
+  "errors.code.BILLING_LIMITS_REQUIRED": "Provide the usage limits.",
+  "errors.code.BILLING_LONG_PRICE_TOO_HIGH":
+    "Every price for 6 or 12 months must stay at or below {max} USD.",
+  "errors.code.BILLING_MONTHLY_PRICE_INVALID":
+    "Monthly prices must be between {min} and {max} USD, with at most two decimals.",
+  "errors.code.BILLING_MULTIPLIERS_INCOMPLETE":
+    "Provide the multipliers of Free, Max and Ultra exactly once; Pro, when sent, stays 1.",
+  "errors.code.BILLING_MULTIPLIER_INVALID":
+    "Multipliers must be between {min} and {max}, with at most two decimals.",
+  "errors.code.BILLING_PLANS_INCOMPLETE":
+    "Provide each of the three plans exactly once.",
+  "errors.code.BILLING_PLAN_ONE_ENABLED": "Keep at least one plan enabled.",
+  "errors.code.BILLING_PROMOTION_END_BEFORE_START":
+    "The end must be after the start.",
+  "errors.code.BILLING_PROMOTION_PLANS_REQUIRED": "Choose at least one plan.",
+  "errors.code.BILLING_TAX_REQUIRED": "Provide the tax settings.",
+  "errors.code.BILLING_TIERS_INCOMPLETE":
+    "Provide Pro, Max and Ultra exactly once.",
+  "errors.code.BILLING_TIER_ONE_ON_SALE":
+    "Keep at least one paid plan on sale.",
+  "errors.code.BILLING_VAT_INVALID": "VAT must be between 0 and {max}%.",
+  "errors.code.BILLING_VND_RATE_INVALID":
+    "The VND rate must be between {min} and {max}, with at most two decimals.",
+  "errors.code.BILLING_WEEKLY_BELOW_SESSION":
+    "The weekly allowance must be at least the session allowance.",
+  "errors.code.CONTENT_TRANSLATION_KEYS_DUPLICATE": "Keys must be unique.",
+  "errors.code.CONTENT_TRANSLATION_KEY_REQUIRED": "Every text needs a key.",
+  "errors.code.CONTENT_TRANSLATION_NOTHING": "There is nothing to translate.",
+  "errors.code.CONTENT_TRANSLATION_SOURCE_REQUIRED":
+    "Choose the language to translate from.",
+  "errors.code.CONTENT_TRANSLATION_TARGETS_REQUIRED":
+    "Choose the languages to translate into.",
+  "errors.code.CONTENT_TRANSLATION_TOO_LONG":
+    "The content is too long to translate at once.",
+  "errors.code.CONTENT_TRANSLATION_TOO_MANY":
+    "Translate at most {max} texts at once.",
+  "errors.code.CRON_DAY_OF_MONTH_OUT_OF_RANGE":
+    "The day of month must be between {min} and {max}.",
+  "errors.code.CRON_DAY_OF_MONTH_STEP_INVALID":
+    "The day of month step '{step}' is not a positive number.",
+  "errors.code.CRON_DAY_OF_MONTH_VALUE_INVALID":
+    "The day of month '{value}' is not valid.",
+  "errors.code.CRON_DAY_OF_WEEK_OUT_OF_RANGE":
+    "The day of week must be between {min} and {max}.",
+  "errors.code.CRON_DAY_OF_WEEK_STEP_INVALID":
+    "The day of week step '{step}' is not a positive number.",
+  "errors.code.CRON_DAY_OF_WEEK_VALUE_INVALID":
+    "The day of week '{value}' is not valid.",
+  "errors.code.CRON_FIELD_COUNT":
+    "A schedule has five fields: minute hour day-of-month month day-of-week ({timeZone}).",
+  "errors.code.CRON_HOUR_OUT_OF_RANGE":
+    "The hour must be between {min} and {max}.",
+  "errors.code.CRON_HOUR_STEP_INVALID":
+    "The hour step '{step}' is not a positive number.",
+  "errors.code.CRON_HOUR_VALUE_INVALID": "The hour '{value}' is not valid.",
+  "errors.code.CRON_MINUTE_OUT_OF_RANGE":
+    "The minute must be between {min} and {max}.",
+  "errors.code.CRON_MINUTE_STEP_INVALID":
+    "The minute step '{step}' is not a positive number.",
+  "errors.code.CRON_MINUTE_VALUE_INVALID": "The minute '{value}' is not valid.",
+  "errors.code.CRON_MONTH_OUT_OF_RANGE":
+    "The month must be between {min} and {max}.",
+  "errors.code.CRON_MONTH_STEP_INVALID":
+    "The month step '{step}' is not a positive number.",
+  "errors.code.CRON_MONTH_VALUE_INVALID": "The month '{value}' is not valid.",
+  "errors.code.CRON_TOO_FREQUENT":
+    "A schedule may run at most every {minutes} minutes.",
+  "errors.code.EMAIL_CAMPAIGN_AUDIENCE_TOO_LARGE":
+    "Choose at most 500 departments and 500 people; use Everyone for more.",
+  "errors.code.EMAIL_CAMPAIGN_DEPARTMENT_NOT_FOUND":
+    "A chosen department is not in this workspace.",
+  "errors.code.EMAIL_CAMPAIGN_KIND_INVALID":
+    "Choose promotion or announcement.",
+  "errors.code.EMAIL_CAMPAIGN_NAME_REQUIRED": "Give the campaign a name.",
+  "errors.code.EMAIL_CAMPAIGN_NAME_TOO_LONG":
+    "The name can have at most 200 characters.",
+  "errors.code.EMAIL_CAMPAIGN_PERSON_NOT_MEMBER":
+    "A chosen person is not a member of this workspace.",
+  "errors.code.EMAIL_CAMPAIGN_TEST_NOT_SENT":
+    "The test email was not sent ({reason}).",
+  "errors.code.EMAIL_CAMPAIGN_TEST_RATE_LIMITED":
+    "The workspace reached its emails-per-minute limit. Try again in a minute.",
+  "errors.code.EMAIL_CODE_EXPIRED": "The verification code has expired.",
+  "errors.code.EMAIL_CODE_TEMPLATE_UNKNOWN":
+    "Unknown email template for a one-time code.",
+  "errors.code.EMAIL_LAYOUT_BODY_ONCE":
+    "The layout must contain {slot} exactly once.",
+  "errors.code.EMAIL_LAYOUT_EMPTY": "The layout is empty.",
+  "errors.code.EMAIL_LAYOUT_NOTE_TOO_LONG":
+    "The note can have at most 200 characters.",
+  "errors.code.EMAIL_LAYOUT_TOO_LONG":
+    "The layout can have at most 100,000 characters.",
+  "errors.code.EMAIL_LAYOUT_UNKNOWN_SLOT": "{slot} is not a layout slot.",
+  "errors.code.EMAIL_SETTINGS_ACCENT_COLOR_INVALID":
+    "Enter the accent colour as #rrggbb.",
+  "errors.code.EMAIL_SETTINGS_EMAIL_INVALID": "Enter a valid email address.",
+  "errors.code.EMAIL_SETTINGS_FOOTER_TOO_LONG":
+    "The footer can have at most 500 characters.",
+  "errors.code.EMAIL_SETTINGS_LOCAL_PART_INVALID":
+    "The part before @ can use letters, digits, dots and - _ + only.",
+  "errors.code.EMAIL_SETTINGS_RATE_INVALID":
+    "Allow 1 to 1,000 emails per minute.",
+  "errors.code.EMAIL_SETTINGS_REPLY_TO_INVALID":
+    "Enter a valid reply-to address.",
+  "errors.code.EMAIL_SETTINGS_RETENTION_INVALID":
+    "Keep the log for 7 to 730 days.",
+  "errors.code.EMAIL_SETTINGS_SENDER_ADDRESS_INCOMPLETE":
+    "Enter both parts of the sender address, or neither.",
+  "errors.code.EMAIL_SETTINGS_SENDER_DOMAIN_INVALID":
+    "Choose one of the sender domains this server can use.",
+  "errors.code.EMAIL_SETTINGS_SENDER_NAME_TOO_LONG":
+    "The sender name can have at most 100 characters.",
+  "errors.code.EMAIL_SETTINGS_SUPPORT_EMAIL_INVALID":
+    "Enter a valid support address.",
+  "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_INVALID":
+    "Enter a valid test address.",
+  "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_REQUIRED":
+    "Test mode needs an address to send every email to.",
+  "errors.code.EMAIL_SUPPRESSION_NOTE_TOO_LONG":
+    "The note can have at most 500 characters.",
+  "errors.code.EMAIL_TEMPLATE_LANGUAGES_REQUIRED":
+    "Choose the languages to translate into.",
+  "errors.code.EMAIL_TEMPLATE_MISSING_VARIABLE":
+    "The email must include {variable}.",
+  "errors.code.EMAIL_TEMPLATE_NAME_INVALID":
+    "Give the template a name of 1 to 200 characters.",
+  "errors.code.EMAIL_TEMPLATE_UNKNOWN_VARIABLE":
+    "{variable} is not a variable of this email.",
+  "errors.code.HELP_ARTICLE_BODY_TOO_LONG":
+    "Bodies are up to {max} characters per language.",
+  "errors.code.HELP_ARTICLE_CONTENT_REQUIRED":
+    "Write at least the English or Vietnamese title and body.",
+  "errors.code.HELP_ARTICLE_SLUG_INVALID":
+    "Use lowercase letters, digits and single hyphens for the address.",
+  "errors.code.HELP_ARTICLE_SUMMARY_TOO_LONG":
+    "Summaries are up to {max} characters per language.",
+  "errors.code.HELP_ARTICLE_TITLE_TOO_LONG":
+    "Titles are up to {max} characters per language.",
+  "errors.code.JOB_INVALID_CRON": "The schedule is not valid.",
+  "errors.code.NAVIGATION_GROUP_EMPTY": "Every group needs at least one page.",
+  "errors.code.NAVIGATION_GROUP_ID_INVALID":
+    "Every group needs its own id (letters, digits and dashes).",
+  "errors.code.NAVIGATION_GROUP_NAME_REQUIRED": "Every group needs a name.",
+  "errors.code.NAVIGATION_GROUP_NAME_TOO_LONG":
+    "A group name can have at most {max} characters.",
+  "errors.code.NAVIGATION_GROUP_NAME_UNKNOWN": "Unknown group name.",
+  "errors.code.NAVIGATION_GROUP_TOO_MANY_PAGES":
+    "A group can hold at most {max} pages.",
+  "errors.code.NAVIGATION_PAGE_ADDRESS_INVALID":
+    'A page address must start with one "/".',
+  "errors.code.NAVIGATION_PAGE_IN_TWO_GROUPS":
+    "A page can be in one group only.",
+  "errors.code.NAVIGATION_TOO_MANY_GROUPS":
+    "A menu can have at most {max} groups.",
+  "errors.code.ONTOLOGY_ACTION_CRITERION_FAILED": "{message}",
+  "errors.code.ONTOLOGY_ACTION_NEEDS_CONFIRMATION":
+    "'{action}' needs confirmation, so an automation cannot run it.",
+  "errors.code.ONTOLOGY_ACTION_NOT_ALLOWED_FOR_AGENT":
+    "'{actionType}' is not an action this agent may propose. Actions: {allowed}.",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_AMBIGUOUS":
+    "'{key}' is a {objectTypes}; '{parameter}' must name one object.",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_EXISTS":
+    "A {objectType} '{key}' already exists.",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_NOT_FOUND":
+    "No {objectType} '{key}' was found for '{parameter}'.",
+  "errors.code.ONTOLOGY_ACTION_PARAMETERS_NOT_OBJECT":
+    "Parameters must be a JSON object of parameter name to value.",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_INVALID": "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_NOT_ALLOWED":
+    "'{parameter}' must be one of {allowed}.",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_REQUIRED":
+    "'{parameter}' ({apiName}) is required.",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_TAKES_KEY":
+    "'{parameter}' ({apiName}) takes the {objectType} key as text, not an object.",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_VIOLATION": "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_EMPTY": "'{property}' cannot be empty.",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_INVALID": "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_VIOLATION": "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_SYSTEM_SOURCE_READ_ONLY":
+    "The system source '{source}' cannot be edited.",
+  "errors.code.ONTOLOGY_ACTION_UNKNOWN_PARAMETER":
+    "Unknown parameter '{parameter}'. Parameters: {parameters}.",
+  "errors.code.ONTOLOGY_AUTOMATION_NOT_FOUND":
+    "'{automation}' is not an automation of the published version.",
+  "errors.code.ONTOLOGY_AUTOMATION_NOT_SCHEDULED":
+    "Only scheduled automations can be run now; the others start from their object or action.",
+  "errors.code.ONTOLOGY_BINDING_COLUMNS_FAILED":
+    "{objectType} ({source}): {problem}",
+  "errors.code.ONTOLOGY_BINDING_COLUMN_MISSING":
+    "{objectType} ({source}): the database has no column '{column}'. Columns: {columns}.",
+  "errors.code.ONTOLOGY_CREDENTIAL_HEADER_INVALID":
+    "The credential header is an HTTP header name.",
+  "errors.code.ONTOLOGY_CREDENTIAL_NAME_INVALID":
+    "The name is a camelCase API name, for example erp.",
+  "errors.code.ONTOLOGY_CREDENTIAL_REFERENCE_INVALID":
+    "The credential reference is a configuration key such as Connectors:Erp:ApiKey (stored in Key Vault), never the secret itself.",
+  "errors.code.ONTOLOGY_DATABASE_ERROR":
+    "The database '{database}' answered: {detail}",
+  "errors.code.ONTOLOGY_DATABASE_NOT_CONFIGURED":
+    "Database sources are not configured on this server.",
+  "errors.code.ONTOLOGY_DATABASE_READ_ONLY":
+    "The database refused a change: ontology reads are read-only.",
+  "errors.code.ONTOLOGY_DATABASE_TABLE_COUNT_INVALID":
+    "Choose between 1 and {max} tables.",
+  "errors.code.ONTOLOGY_DATABASE_TABLE_UNKNOWN":
+    "The database has no table '{table}'.",
+  "errors.code.ONTOLOGY_DATABASE_TIMEOUT":
+    "The database took longer than {seconds} seconds; narrow the question with filters.",
+  "errors.code.ONTOLOGY_DATABASE_UNAVAILABLE":
+    "The database '{database}' is not available to this organization. Ask an administrator to configure it.",
+  "errors.code.ONTOLOGY_DATABASE_UNREACHABLE":
+    "The database '{database}' could not be reached.",
+  "errors.code.ONTOLOGY_DATA_FILE_INVALID":
+    "Choose an .xlsx or .csv file of at most 10 MiB.",
+  "errors.code.ONTOLOGY_DEFINITION_KIND_UNKNOWN": "Unknown definition kind.",
+  "errors.code.ONTOLOGY_FILES_TOO_LARGE":
+    "The ontology files are larger than 2 MiB.",
+  "errors.code.ONTOLOGY_FILE_NOT_OBJECT":
+    "The ontology file must be a JSON object.",
+  "errors.code.ONTOLOGY_FILE_UNREADABLE":
+    "The ontology file could not be read: {detail}",
+  "errors.code.ONTOLOGY_IMPORTS_ITSELF": "A pack cannot import itself.",
+  "errors.code.ONTOLOGY_IMPORT_NAME_INVALID":
+    "'{name}' is not a pack API name.",
+  "errors.code.ONTOLOGY_INTEGRATION_DESCRIPTION_TOO_LONG":
+    "The description is too long.",
+  "errors.code.ONTOLOGY_INTEGRATION_HOST_INVALID":
+    "Enter a host name such as api.example.com, without a scheme or path.",
+  "errors.code.ONTOLOGY_INTEGRATION_NAME_INVALID":
+    "The name is a camelCase API name, for example erpOrders.",
+  "errors.code.ONTOLOGY_MAPPING_INVALID":
+    "The data mapping is not valid: {detail}",
+  "errors.code.ONTOLOGY_MODEL_BEFORE_MAPPING":
+    "Upload the ontology model (.ttl) before its mapping.",
+  "errors.code.ONTOLOGY_MODEL_FILE_INVALID":
+    "Choose a .ttl file of at most 2 MiB.",
+  "errors.code.ONTOLOGY_MODEL_FIRST": "Upload the ontology model (.ttl) first.",
+  "errors.code.ONTOLOGY_MODEL_INVALID":
+    "The model has {count} error(s): {issues}",
+  "errors.code.ONTOLOGY_MODEL_MISSING": "The ontology model is missing.",
+  "errors.code.ONTOLOGY_MODEL_UNREADABLE":
+    "The stored ontology model could not be read; upload it again.",
+  "errors.code.ONTOLOGY_NOTES_TOO_LONG":
+    "Notes are longer than 2,000 characters.",
+  "errors.code.ONTOLOGY_NO_LUMORA_DEFAULT":
+    "This ontology has no Lumora default.",
+  "errors.code.ONTOLOGY_PLAN_ALREADY_LINKED":
+    "{from} and {to} are already linked.",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_FAILED": "{function}: {problem}",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_VALUE_INVALID":
+    "{function}: '{property}': {problem}",
+  "errors.code.ONTOLOGY_PLAN_LINK_OBJECTS_REQUIRED":
+    "Both objects of the link are required.",
+  "errors.code.ONTOLOGY_PLAN_LINK_PROPERTY_REQUIRED":
+    "'{property}' is required to link {from} and {to}.",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED": "{from} and {to} are not linked.",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED_TO": "{to} is not linked to {from}.",
+  "errors.code.ONTOLOGY_PLAN_PARAMETER_REQUIRED":
+    "'{parameter}' is required for this action.",
+  "errors.code.ONTOLOGY_PLAN_PROPERTY_REQUIRED":
+    "'{property}' is required to create a {objectType}.",
+  "errors.code.ONTOLOGY_PLAN_RULE_KIND_UNKNOWN": "Unknown rule kind.",
+  "errors.code.ONTOLOGY_QUERY_AGGREGATE_NEEDS_NUMBER":
+    "{function} needs a number property of '{objectType}'.",
+  "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_INVALID":
+    "'{value}' is not a valid {valueKind} value for '{property}'.",
+  "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_REQUIRED":
+    "The filter on '{property}' needs a value.",
+  "errors.code.ONTOLOGY_QUERY_GROUP_BY_INVALID":
+    "'{property}' is not a single-value property of '{objectType}'.",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_AVERAGE":
+    "Average is not available across an interface; use Sum and Count.",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_LINKS":
+    "Links are followed from an object type, not from the interface '{interface}'.",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_PAGES":
+    "An interface query has no pages; narrow it with filters.",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_PROPERTY_UNKNOWN":
+    "'{property}' is not a property of the interface '{interface}'. Properties: {properties}.",
+  "errors.code.ONTOLOGY_QUERY_IN_VALUES_INVALID":
+    "In needs a list of 1 to {max} values.",
+  "errors.code.ONTOLOGY_QUERY_LINK_NO_FOREIGN_KEY":
+    "The link '{link}' has no foreign key property, so it cannot be followed.",
+  "errors.code.ONTOLOGY_QUERY_LINK_NO_JOIN_TYPE":
+    "The many-to-many link '{link}' has no join type, so it cannot be followed.",
+  "errors.code.ONTOLOGY_QUERY_LINK_UNKNOWN":
+    "'{link}' is not a link of '{objectType}'. Links: {links}.",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_NOT_APPLICABLE":
+    "{operator} does not apply to '{property}' ({valueKind}).",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_UNKNOWN": "Unknown operator.",
+  "errors.code.ONTOLOGY_QUERY_PROPERTY_UNKNOWN":
+    "'{property}' is not a property of '{objectType}'. Properties: {properties}.",
+  "errors.code.ONTOLOGY_QUERY_SORT_LIST":
+    "'{property}' is a list and cannot be sorted.",
+  "errors.code.ONTOLOGY_QUERY_TYPE_UNKNOWN":
+    "'{objectType}' is not an object type of this pack. Types: {objectTypes}.",
+  "errors.code.ONTOLOGY_SHARED_DATABASE_NO_TENANT_COLUMN":
+    "'{objectType}' reads a shared database but names no tenant column.",
+  "errors.code.ONTOLOGY_SHARE_DEPARTMENT_INVALID":
+    "Only departments of this organization can be added.",
+  "errors.code.ONTOLOGY_SHARE_NOT_MEMBER":
+    "Only active members of this organization can be added.",
+  "errors.code.ONTOLOGY_SHARE_OWNER_FIXED":
+    "The owner has every permission and cannot be changed.",
+  "errors.code.ONTOLOGY_SHARE_PERMISSION_UNKNOWN":
+    "Unknown permission. Use {permissions}.",
+  "errors.code.ONTOLOGY_SHARE_SELF": "You cannot change your own access.",
+  "errors.code.ONTOLOGY_SOURCE_FILE_NAME_INVALID":
+    "Upload an .xlsx or .csv file with a name of at most 300 characters.",
+  "errors.code.ONTOLOGY_SOURCE_FILE_SIZE_INVALID":
+    "Source files must be between 1 byte and 10 MiB.",
+  "errors.code.ONTOLOGY_SOURCE_FILE_TYPE_MISMATCH":
+    "The file content does not match its type.",
+  "errors.code.ONTOLOGY_SOURCE_KIND_NOT_CONNECTED":
+    "{sourceKind} sources are not connected yet.",
+  "errors.code.ONTOLOGY_SPEC_TOO_LONG":
+    "The operational spec is longer than {max} characters.",
+  "errors.code.ONTOLOGY_SYSTEM_SOURCE_UNAVAILABLE":
+    "The system source '{source}' is not available.",
+  "errors.code.ONTOLOGY_THREAD_TITLE_ONLY":
+    "Only a thread's title can be changed.",
+  "errors.code.ONTOLOGY_TOO_MANY_IMPORTS":
+    "A pack imports at most {max} packs.",
+  "errors.code.ONTOLOGY_TTL_INVALID":
+    "The Turtle file could not be read: {detail}",
+  "errors.code.ONTOLOGY_TTL_NAME_INVALID":
+    "Upload a Turtle file (.ttl) with a name of at most 300 characters.",
+  "errors.code.ONTOLOGY_TTL_NOT_UTF8": "The file is not UTF-8 text.",
+  "errors.code.ONTOLOGY_TTL_SIZE_INVALID":
+    "Ontology files must be between 1 byte and 2 MiB.",
+  "errors.code.ONTOLOGY_TYPE_NOT_BOUND":
+    "'{objectType}' has no data source, so its objects cannot be read.",
+  "errors.code.OUTBOUND_HOST_NOT_ALLOWED":
+    "'{host}' is not on the tenant's list of allowed hosts.",
+  "errors.code.OUTBOUND_URL_HAS_CREDENTIALS":
+    "Put credentials in the connector's credential reference, not in the URL.",
+  "errors.code.OUTBOUND_URL_NOT_ABSOLUTE": "Enter an absolute URL.",
+  "errors.code.OUTBOUND_URL_NOT_HTTPS":
+    "Use HTTPS (HTTP is allowed only for a local loopback host).",
+  "errors.code.SESSION_INPUT_NOT_DATE": "{label}: enter a date (YYYY-MM-DD).",
+  "errors.code.SESSION_INPUT_NOT_NUMBER": "{label}: enter a number.",
+  "errors.code.SESSION_INPUT_NOT_YES_NO": "{label}: choose yes or no.",
+  "errors.code.SESSION_INPUT_REQUIRED": "Enter {label}.",
+  "errors.code.SESSION_INPUT_TEXT_INVALID":
+    "{label}: enter at most {max} characters on one line.",
+  "errors.code.SESSION_INPUT_UNKNOWN": "The agent has no input '{input}'.",
+  "errors.code.SKILL_GITHUB_ADDRESS_INVALID":
+    "Use a GitHub address such as https://github.com/owner/repository/tree/main/skills/name.",
+  "errors.code.SKILL_GITHUB_BAD_RESPONSE":
+    "GitHub answered with something other than JSON.",
+  "errors.code.SKILL_GITHUB_FILE_TOO_LARGE": "A file is too large.",
+  "errors.code.SKILL_GITHUB_LIST_FAILED":
+    "The repository's files could not be listed.",
+  "errors.code.SKILL_GITHUB_NOTHING_FOUND":
+    "No folder with a SKILL.md was found there.",
+  "errors.code.SKILL_GITHUB_NOT_FOUND":
+    "That repository, branch or folder was not found (or it is private).",
+  "errors.code.SKILL_GITHUB_RATE_LIMITED":
+    "GitHub limits how often it can be read without signing in. Try again in an hour, or upload a .zip.",
+  "errors.code.SKILL_GITHUB_REFUSED": "GitHub refused the request ({status}).",
+  "errors.code.SKILL_GITHUB_TIMEOUT": "GitHub did not answer in time.",
+  "errors.code.SKILL_GITHUB_TOO_MANY_FILES":
+    "The folder has too many files; choose one skill's folder.",
+  "errors.code.SKILL_GITHUB_UNREACHABLE": "GitHub could not be reached.",
+  "errors.code.SKILL_PACKAGE_DAMAGED":
+    "The archive is damaged: a file unpacks larger than it says.",
+  "errors.code.SKILL_PACKAGE_NOT_ZIP": "The file is not a zip archive.",
+  "errors.code.SKILL_PACKAGE_TOO_LARGE":
+    "The archive unpacks to more than 40 MB.",
+  "errors.code.SKILL_PACKAGE_TOO_MANY_FILES": "The archive has too many files.",
+  "errors.code.SUPPORT_ASSIGNEE_NOT_HANDLER":
+    "This person does not handle support in this workspace.",
+  "errors.code.SUPPORT_ASSIGN_ONE_HANDLER":
+    "Choose a person or a department, not both.",
+  "errors.code.SUPPORT_BODY_REQUIRED": "Describe what you need help with.",
+  "errors.code.SUPPORT_DEPARTMENT_NOT_FOUND":
+    "This department is not in this workspace.",
+  "errors.code.SUPPORT_MESSAGE_REQUIRED": "Write a message.",
+  "errors.code.SUPPORT_ROUTING_DUPLICATE_TOPIC":
+    "Each topic can have one rule.",
+  "errors.code.SUPPORT_ROUTING_HANDLER_REQUIRED":
+    "A rule needs a person or a department.",
+  "errors.code.SUPPORT_ROUTING_UNKNOWN_TOPIC": "Unknown topic.",
+  "errors.code.SUPPORT_SUBJECT_REQUIRED": "Add a subject.",
+  "errors.code.TENANT_COLOR_INVALID":
+    "Enter the colour as six hexadecimal digits, such as #35695F.",
+  "errors.code.TENANT_DOMAIN_HOST_INVALID":
+    "Enter a valid domain or host name.",
+  "errors.code.TENANT_DOMAIN_PRIMARY_INACTIVE":
+    "An inactive host cannot be the primary domain.",
+  "errors.code.TENANT_HOST_DUPLICATE": "Each host name can be listed once.",
+  "errors.code.TENANT_HOST_INVALID":
+    "Each host name must be a valid domain or host.",
+  "errors.code.TENANT_LANGUAGE_INVALID":
+    "Choose one of the supported languages.",
+  "errors.code.TENANT_MEMBER_DEFAULT_INACTIVE":
+    "Only an active membership can be the default tenant.",
+  "errors.code.TENANT_MEMBER_STATUS_INVALID":
+    "Membership status must be Invited, Active or Suspended.",
+  "errors.code.TENANT_SLUG_INVALID":
+    "The identifier can use letters, digits and single hyphens.",
+  "errors.code.TENANT_TOO_MANY_HOSTS":
+    "A tenant can start with at most {max} host names.",
+  "errors.code.AI_TRANSLATION_FAILED":
+    "The translation could not be finished. Try again in a moment.",
+  "errors.code.AI_TRANSLATOR_NOT_ASSIGNED":
+    'No agent translates content yet. Assign one to "Content translator" in Settings › Agents.',
+  "errors.code.BILLING_CARD_DISABLED":
+    "Card payments are turned off in this workspace. Choose another way to pay.",
+  "errors.code.BILLING_CHANGE_NEEDS_TRANSFER":
+    "This plan was paid by bank transfer. Pay the upgrade by bank transfer.",
+  "errors.code.BILLING_CHANGE_PAYMENT_FAILED":
+    "The card was not charged, so your plan was not changed. Update the card and try again.",
+  "errors.code.BILLING_CHECKOUT_EXPIRED":
+    "This checkout has expired. Start a new checkout.",
+  "errors.code.BILLING_COUPON_CODE_TAKEN":
+    "Another promotion already uses this code.",
+  "errors.code.BILLING_COUPON_REJECTED":
+    "The coupon cannot be used for this plan. Check it or remove it.",
+  "errors.code.BILLING_GRANT_NOT_MEMBER":
+    "This account is not a member of the current tenant, so it has no plan here.",
+  "errors.code.BILLING_GRANT_STRIPE_ACTIVE":
+    "This account pays through a live Stripe subscription. Cancel it in Stripe before setting the plan by hand.",
+  "errors.code.BILLING_NOT_CONFIGURED":
+    "Card payments are not set up on this server yet. Contact the administrator.",
+  "errors.code.BILLING_NO_ACTIVE_PLAN":
+    "There is no paid plan to change. Choose a plan instead.",
+  "errors.code.BILLING_PERIOD_CHANGE_UNSUPPORTED":
+    "A lower plan keeps your billing period. To pay for a shorter period, cancel and subscribe again when this one ends.",
+  "errors.code.BILLING_PLAN_UNAVAILABLE": "This plan is not offered right now.",
+  "errors.code.BILLING_PLAN_UNCHANGED": "This is already your plan.",
+  "errors.code.BILLING_PROMOTION_IN_USE":
+    "This promotion has been used at checkout; deactivate it instead of deleting it.",
+  "errors.code.BILLING_PROVIDER_UNAVAILABLE":
+    "The payment service is unavailable right now. Try again shortly.",
+  "errors.code.BILLING_SUBSCRIPTION_EXISTS":
+    "Manage the existing subscription before starting another.",
+  "errors.code.BILLING_TENANT_SETTINGS_MISSING":
+    "This tenant uses the platform's billing settings. Customise them for this tenant first.",
+  "errors.code.BILLING_TRANSFER_CLOSED": "This transfer is no longer pending.",
+  "errors.code.BILLING_TRANSFER_UNAVAILABLE":
+    "Bank transfer is not available right now. Pay by card or try again later.",
+  "errors.code.CHANNEL_ALREADY_CONNECTED":
+    "This bot or Page is already connected to an agent.",
+  "errors.code.CHANNEL_DEPARTMENT_NOT_FOUND": "The department was not found.",
+  "errors.code.CHANNEL_EMPTY_TEXT": "Write a message.",
+  "errors.code.CHANNEL_INVALID_KIND": "Choose Telegram or Messenger.",
+  "errors.code.CHANNEL_INVALID_QUERY": "The filters are not valid.",
+  "errors.code.CHANNEL_NOT_CONFIGURED":
+    "This channel is not set up on the server yet. Contact the administrator.",
+  "errors.code.CHANNEL_PAGE_REQUIRED": "Enter the Page id.",
+  "errors.code.CHANNEL_REPLY_WINDOW_CLOSED":
+    "Messenger allows replies only for 24 hours after the customer's last message.",
+  "errors.code.CHANNEL_SEND_FAILED":
+    "The message could not be delivered. Try again.",
+  "errors.code.CHANNEL_TEXT_TOO_LONG": "The message is too long.",
+  "errors.code.CHANNEL_TOKEN_REJECTED":
+    "The app did not accept this token. Check it and try again.",
+  "errors.code.CHANNEL_TOKEN_REQUIRED": "Enter the token.",
+  "errors.code.CHANNEL_WEBHOOK_FAILED":
+    "The app did not accept the webhook. Try again in a moment.",
+  "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":
+    "Some of these people are already in another department. Transfer them instead.",
+  "errors.code.DEPARTMENT_SELF_JOIN":
+    "Ask another administrator to add you to a department.",
+  "errors.code.EMAIL_ALREADY_SUPPRESSED":
+    "This address is already on the list.",
+  "errors.code.EMAIL_DELIVERY_NOT_CONFIGURED":
+    "Email sending is not set up on this server, so the test cannot be sent.",
+  "errors.code.EMAIL_RATE_LIMITED":
+    "This workspace reached its emails-per-minute limit. Try again in a minute.",
+  "errors.code.HELP_ARTICLE_INCOMPLETE":
+    "Fill the English and Vietnamese title, summary and body before publishing.",
+  "errors.code.HELP_ARTICLE_SLUG_TAKEN":
+    "Another article already uses this address.",
+  "errors.code.JOB_ALREADY_ASSIGNED": "This job is already assigned.",
+  "errors.code.JOB_ALREADY_RUNNING":
+    "This job is running now. Wait until it finishes.",
+  "errors.code.JOB_RUN_NOW_PENDING": "A run of this job starts in a moment.",
+  "errors.code.LEGAL_NO_DRAFT": "There is no draft to publish.",
+  "errors.code.LEGAL_NO_TENANT": "Choose a tenant to edit its own documents.",
+  "errors.code.ROLE_HIGHER_AUTHORITY":
+    "You cannot change a role or a person that has permissions you do not have.",
+  "errors.code.SUPPORT_TICKET_CLOSED": "This request is closed.",
+  "errors.code.SUPPORT_TOO_MANY_OPEN":
+    "You have many open requests. Close the ones that are solved before sending another.",
 } as const
 export type MessageKey = keyof typeof en
 export default en

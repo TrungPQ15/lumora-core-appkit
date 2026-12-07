@@ -75,6 +75,10 @@ export enum PermissionCode {
   EmailCampaignSend = "CAN_SEND_EMAIL_CAMPAIGNS",
   /** Translate multi-language content with the workspace's translation agent (2026-11-28). */
   TranslationUse = "CAN_USE_AI_TRANSLATION",
+  /** Connect an agent to Telegram or Messenger (2026-12-07). */
+  AgentManageChannels = "CAN_MANAGE_AGENT_CHANNELS",
+  /** The customer inbox: read channel conversations, take them over and reply (2026-12-07). */
+  InboxUse = "CAN_USE_CUSTOMER_INBOX",
   EmailTemplateManageDefaults = "CAN_MANAGE_EMAIL_TEMPLATE_DEFAULTS",
   LegalManage = "CAN_MANAGE_LEGAL_DOCUMENTS",
   NavigationManage = "CAN_MANAGE_NAVIGATION",

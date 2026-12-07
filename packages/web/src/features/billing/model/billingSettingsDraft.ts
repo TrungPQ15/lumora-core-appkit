@@ -36,6 +36,7 @@ export type SettingsDraft = {
   trialEnabled: boolean
   trialDays: string
   bankTransferEnabled: boolean
+  cardPaymentsEnabled: boolean
   vndPerUsd: string
 }
 
@@ -88,6 +89,7 @@ export function toSettingsDraft(settings: BillingSettings): SettingsDraft {
     trialEnabled: settings.trialEnabled,
     trialDays: String(settings.trialDays),
     bankTransferEnabled: settings.bankTransferEnabled,
+    cardPaymentsEnabled: settings.cardPaymentsEnabled,
     vndPerUsd: String(settings.vndPerUsd || 26_000),
   }
 }
@@ -253,6 +255,7 @@ export function toSettingsRequest(
     trialEnabled: draft.trialEnabled,
     trialDays: Number(draft.trialDays),
     bankTransferEnabled: draft.bankTransferEnabled,
+    cardPaymentsEnabled: draft.cardPaymentsEnabled,
     vndPerUsd: Number(draft.vndPerUsd),
     version,
   }

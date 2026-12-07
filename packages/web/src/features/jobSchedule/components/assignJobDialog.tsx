@@ -223,7 +223,8 @@ export function AssignJobDialog({
                               <span className="block text-xs leading-5 text-muted-foreground">
                                 {labels.jobDescription(
                                   definition.key,
-                                  definition.description
+                                  definition.description,
+                                  definition.descriptionValues
                                 )}
                               </span>
                               <span className="block text-xs text-muted-foreground">

@@ -45,7 +45,11 @@ export type DashboardWidgetContribution = Readonly<{
   Widget: ComponentType<DashboardItemProps>
 }>
 
-/** A shortcut in the view's quick actions. */
+/**
+ * A shortcut in the view's quick actions.
+ * @deprecated Not shown since 2026-12-07: the dashboard has no quick actions (the menu holds the same links).
+ * Kept so products that still list them keep building.
+ */
 export type DashboardQuickActionContribution = Readonly<{
   id: string
   view: DashboardViewId
@@ -61,5 +65,6 @@ export type DashboardContributions = Readonly<{
   statBlocks?: readonly DashboardStatBlock[]
   stats?: readonly DashboardStatContribution[]
   widgets?: readonly DashboardWidgetContribution[]
+  /** @deprecated Ignored since 2026-12-07; see {@link DashboardQuickActionContribution}. */
   quickActions?: readonly DashboardQuickActionContribution[]
 }>

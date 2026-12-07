@@ -52,15 +52,28 @@ export function AgentMappingPanel() {
       className="overflow-hidden rounded-lg border border-border bg-card"
       data-agent-mapping="true"
     >
-      <header className="flex items-center gap-3 border-b border-border/70 px-4 py-3 sm:px-5">
-        <div>
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border/70 px-4 py-3 sm:px-5">
+        <div className="min-w-0">
           <h2 className="text-sm font-semibold" id="agent-mapping-title">
             {t("settings.agentMapping.title")}
           </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="mt-0.5 text-xs leading-5 text-muted-foreground">
             {t("settings.agentMapping.scope")}
           </p>
         </div>
+        {/* 2026-12-07: the add action sits in the header like every other agent settings panel. */}
+        {data && !adding && available.length && data.candidates.length ? (
+          <Button
+            data-agent-mapping-add
+            onClick={() => setAdding(true)}
+            size="sm"
+            type="button"
+            variant="outline"
+          >
+            <Plus />
+            {t("settings.agentMapping.add")}
+          </Button>
+        ) : null}
       </header>
       <div className="space-y-4 p-4 sm:p-5">
         {query.isLoading ? (
@@ -108,8 +121,11 @@ export function AgentMappingPanel() {
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-muted-foreground">
-                {t("settings.agentMapping.empty")}
+              // One empty message: with no agent yet, the next step is to create one, not to add a mapping.
+              <p className="text-sm text-muted-foreground">
+                {data.candidates.length === 0
+                  ? t("settings.agentMapping.noAgents")
+                  : t("settings.agentMapping.empty")}
               </p>
             )}
             {adding && available.length ? (
@@ -119,29 +135,9 @@ export function AgentMappingPanel() {
                 onDone={() => setAdding(false)}
               />
             ) : null}
-            {!adding ? (
-              <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-4">
-                <Button
-                  data-agent-mapping-add
-                  disabled={!available.length || !data.candidates.length}
-                  onClick={() => setAdding(true)}
-                  size="sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <Plus />
-                  {t("settings.agentMapping.add")}
-                </Button>
-                {!available.length ? (
-                  <p className="text-xs text-muted-foreground">
-                    {t("settings.agentMapping.allMapped")}
-                  </p>
-                ) : null}
-              </div>
-            ) : null}
-            {data.candidates.length === 0 ? (
+            {mapped.length && !available.length ? (
               <p className="text-xs text-muted-foreground">
-                {t("settings.agentMapping.noAgents")}
+                {t("settings.agentMapping.allMapped")}
               </p>
             ) : null}
           </>

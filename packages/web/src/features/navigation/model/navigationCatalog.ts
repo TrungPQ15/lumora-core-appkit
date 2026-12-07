@@ -9,10 +9,12 @@ import {
   BrainCircuit,
   Building2,
   CalendarClock,
+  ChartColumn,
   ClipboardList,
   CreditCard,
   FolderTree,
   Headset,
+  Inbox,
   LayoutDashboard,
   LifeBuoy,
   Mail,
@@ -51,6 +53,25 @@ const coreLinks: readonly NavigationLink[] = [
     icon: LayoutDashboard,
     section: "workspace",
     requiredPermissions: [PermissionCode.OverviewView],
+  },
+  // 2026-12-07: the workspace's activity charts sit right under the dashboard (same readers as the audit log, so
+  // members without that permission never see the entry).
+  {
+    href: "/statistics",
+    order: 15,
+    label: "nav.statistics",
+    icon: ChartColumn,
+    section: "workspace",
+    requiredPermissions: [PermissionCode.AuditView],
+  },
+  // 2026-12-07: customer conversations from Telegram and Messenger, for the people who answer them.
+  {
+    href: "/inbox",
+    order: 18,
+    label: "nav.inbox",
+    icon: Inbox,
+    section: "workspace",
+    requiredPermissions: [PermissionCode.InboxUse],
   },
   {
     href: "/notifications",

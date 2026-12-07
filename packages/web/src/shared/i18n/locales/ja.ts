@@ -275,10 +275,10 @@ export const ja: Record<MessageKey, string> = {
   "helpAdmin.deleteHint": "このガイドを完全に削除しますか？",
   "devices.title": "デバイスと信頼済みセッション",
   "devices.description":
-    "信頼したブラウザーでは2段階認証が有効でもログインが維持されます。30日間利用がないと期限切れになります。Cookieの削除や別のブラウザーでは再ログインが必要です。",
+    "信頼したブラウザーでは2段階認証が有効でもログインが維持されます。{days}日間利用がないと期限切れになります。Cookieの削除や別のブラウザーでは再ログインが必要です。",
   "devices.confirmTitle": "このデバイスを信頼しますか？",
   "devices.confirmDescription":
-    "このブラウザーではパスワードや認証コードを再入力せずに利用できます。セッション更新のたびに有効期限が30日延長されます。",
+    "このブラウザーではパスワードや認証コードを再入力せずに利用できます。セッション更新のたびに有効期限が{days}日延長されます。",
   "devices.sharedWarning":
     "個人用デバイスでのみ許可してください。共用端末では許可しないでください。ログアウトまたは取り消しにより信頼は終了します。",
   "devices.trust": "このデバイスを信頼する",
@@ -632,6 +632,8 @@ export const ja: Record<MessageKey, string> = {
   "auth.passwordMismatch": "パスワードが一致しません。",
   "auth.passwordLength": "8文字以上で入力してください。",
   "auth.signingIn": "サインイン中…",
+  "auth.signInTooManyAttempts":
+    "サインインの試行回数が多すぎます。数分待ってからもう一度お試しいただくか、パスワードを再設定してください。",
   "auth.signInFailed":
     "サインインできませんでした。情報を確認してもう一度お試しください。",
   "auth.signOutFailed":
@@ -1221,6 +1223,7 @@ export const ja: Record<MessageKey, string> = {
   "chat.messages": "メッセージ",
   "chat.loadingOlder": "以前のメッセージを読み込み中...",
   "chat.scrollToBottom": "最新のメッセージへ",
+  "chat.loadingChat": "チャットを読み込み中…",
   "chat.loadingHistory": "会話を読み込み中…",
   "chat.historyFailed": "会話履歴を読み込めませんでした。",
   "chat.noHistory": "会話はまだありません。",
@@ -1261,7 +1264,8 @@ export const ja: Record<MessageKey, string> = {
   "chat.plugins.mine": "自分のプラグイン",
   "chat.loadingAgents": "エージェントを読み込み中…",
   "chat.loadFailed": "エージェントを読み込めませんでした。",
-  "chat.noReadyAgents": "利用可能な Prompt エージェントがありません。",
+  "chat.noReadyAgents":
+    "チャットできるエージェントはまだありません。管理者が「AI とエージェント」でエージェントを作成して有効にします。",
   "chat.sendFailed":
     "メッセージを送信できませんでした。もう一度お試しください。",
   "chat.codeRunFailed":
@@ -1441,6 +1445,149 @@ export const ja: Record<MessageKey, string> = {
   "shell.expandNavigation": "ナビゲーションを展開",
   "nav.tenants": "テナント",
   "nav.notifications": "通知",
+  "nav.statistics": "統計",
+  "statistics.title": "統計",
+  "statistics.period": "期間",
+  "statistics.days": "{days} 日間",
+  "statistics.kpi.aiRequests": "AI 利用回数",
+  "statistics.kpi.activeUsers": "AI を使った人",
+  "statistics.kpi.cost": "推定モデル費用",
+  "statistics.kpi.newMembers": "新しいメンバー",
+  "statistics.costHint": "各モデルの料金から推定（税抜）。",
+  "statistics.change": "前の {days} 日間比 {change}",
+  "statistics.noPrevious": "前の期間のデータはありません",
+  "statistics.daily.title": "1 日あたりの AI 利用回数",
+  "statistics.daily.description":
+    "エージェントによるモデル呼び出し（チャットの返信、音声、評価、製品機能）ごとに 1 回。",
+  "statistics.daily.empty": "この期間の AI 利用はありません。",
+  "statistics.topAgents": "よく使われたエージェント",
+  "statistics.topPeople": "AI をよく使った人",
+  "statistics.requestsShort": "{count} 回",
+  "statistics.deletedAgent": "削除されたエージェント",
+  "statistics.unknownPerson": "削除されたユーザー",
+  "statistics.noTop": "データはまだありません。",
+  "statistics.members.title": "プラン別メンバー",
+  "statistics.members.description": "有効なメンバー {count} 人",
+  "statistics.plan.free": "Free",
+  "statistics.support.title": "サポートリクエスト",
+  "statistics.support.waiting": "対応待ち",
+  "statistics.support.opened": "期間内の新規",
+  "statistics.support.closed": "期間内のクローズ",
+  "statistics.support.open": "サポート管理を開く",
+  "statistics.loadFailed": "統計を読み込めませんでした。",
+  "dashboard.aiActivity.title": "AI の利用状況",
+  "dashboard.aiActivity.description":
+    "過去 {days} 日間のこのワークスペースでのモデル利用。",
+  "dashboard.aiActivity.open": "統計を見る",
+  "agents.page.channels": "チャネル",
+  "nav.inbox": "顧客受信箱",
+  "notifications.customerHandoffTitle": "{customer} さんが担当者を待っています",
+  "channels.title": "メッセージチャネル",
+  "channels.description":
+    "エージェントが Telegram と Facebook Messenger で顧客に返信します。担当者が必要になると、会話は顧客受信箱に移ります。",
+  "channels.connect": "チャネルを接続",
+  "channels.empty":
+    "チャネルはまだありません。Telegram ボットか Facebook ページを接続すると、エージェントが顧客に返信します。",
+  "channels.kind.Telegram": "Telegram",
+  "channels.kind.Messenger": "Messenger",
+  "channels.enabled": "オン",
+  "channels.paused": "一時停止",
+  "channels.lastEvent": "最後のメッセージ {time}",
+  "channels.noEvents": "まだメッセージはありません",
+  "channels.owner": "接続した人: {name}",
+  "channels.lastError": "最後の送信エラー: {error}",
+  "channels.handoff": "引き継ぎ先",
+  "channels.handoffEveryone": "受信箱を使う全員",
+  "channels.pause": "一時停止",
+  "channels.resume": "再開",
+  "channels.remove": "チャネルを削除",
+  "channels.actions": "チャネルの操作",
+  "channels.saved": "保存しました",
+  "channels.saveFailed": "チャネルを保存できませんでした。",
+  "channels.removed": "チャネルを削除しました",
+  "channels.loadFailed": "チャネルを読み込めませんでした。",
+  "channels.safety":
+    "チャネルではエージェントは自身のナレッジと Web 検索だけを使います。オントロジーのデータを読んだり、アクションやプラグインを実行したり、顧客を記憶したりはしません。チャネルを接続した人の権限と AI 利用枠で動作します。",
+  "channels.removeTitle": "{name} を削除しますか？",
+  "channels.removeDescription":
+    "エージェントはこのチャネルでの返信を止め、チャネルの会話は削除されます。",
+  "channels.connected": "{name} を接続しました",
+  "channels.dialog.title": "チャネルを接続",
+  "channels.dialog.description":
+    "アプリを選び、トークンを貼り付けます。トークンは暗号化され、再表示されません。",
+  "channels.dialog.app": "アプリ",
+  "channels.unavailable.telegram":
+    "サーバーにはまだ Telegram のメッセージを受け取る公開アドレスがありません。",
+  "channels.unavailable.messenger":
+    "サーバーで Messenger がまだ設定されていません（Meta アプリのシークレットと検証トークン）。",
+  "channels.telegram.step1":
+    "Telegram で @BotFather を開き、/newbot を送ります。",
+  "channels.telegram.step2":
+    "ボットの名前と「bot」で終わるユーザー名を付けます。",
+  "channels.telegram.step3":
+    "BotFather が送るトークン（123456789:AA… の形）をコピーして下に貼り付けます。",
+  "channels.messenger.step1":
+    "Meta for Developers で、サーバー管理者がアプリの Messenger Webhook を下のアドレスに設定し、messages を購読します。",
+  "channels.messenger.step2":
+    "アプリの Messenger 設定で、ページのアクセストークンを生成します。",
+  "channels.messenger.step3":
+    "ページ ID（ページの基本データにあります）とトークンを下に入力します。",
+  "channels.messenger.webhook": "Webhook のアドレス:",
+  "channels.messenger.pageId": "ページ ID",
+  "channels.telegram.token": "ボットのトークン",
+  "channels.messenger.token": "ページのアクセストークン",
+  "channels.invalidPageId": "ページ ID は数字だけです。",
+  "channels.invalidToken": "このアプリのトークンの形ではありません。",
+  "channels.tokenHint": "接続時にアプリで確認されます。",
+  "inbox.title": "顧客受信箱",
+  "inbox.filters": "会話",
+  "inbox.filter.needsPerson": "担当者が必要",
+  "inbox.filter.agent": "エージェント対応中",
+  "inbox.filter.closed": "クローズ",
+  "inbox.filter.all": "すべて",
+  "inbox.search": "顧客やメッセージを検索",
+  "inbox.loadFailed": "受信箱を読み込めませんでした。",
+  "inbox.emptyNeedsPerson": "担当者を待っている顧客はいません。",
+  "inbox.empty": "会話はありません。",
+  "inbox.pick": "会話を選ぶと表示されます。",
+  "inbox.waiting": "返信待ち",
+  "inbox.back": "会話一覧",
+  "inbox.sendFailed": "メッセージを送信できませんでした。",
+  "inbox.status.Agent": "エージェント対応中",
+  "inbox.status.Human": "担当者が対応中",
+  "inbox.status.Closed": "クローズ",
+  "inbox.assignee": "担当: {name}",
+  "inbox.reason": "引き継ぎ理由: {reason}",
+  "inbox.takeOver": "引き継ぐ",
+  "inbox.returnToAgent": "エージェントに戻す",
+  "inbox.close": "クローズ",
+  "inbox.windowClosed":
+    "Messenger では顧客の最後のメッセージから 24 時間以内しか返信できません。",
+  "inbox.reply": "返信",
+  "inbox.replyPlaceholder": "返信を入力…",
+  "inbox.replyHint": "返信すると、この会話のエージェントは一時停止します。",
+  "inbox.lastCustomerMessage": "顧客の最後のメッセージ {time}",
+  "inbox.send": "送信",
+  "inbox.author.customer": "顧客",
+  "inbox.author.agent": "エージェント",
+  "inbox.author.staff": "スタッフ",
+  "inbox.failed": "未送信",
+  "inbox.attachment": "[顧客がファイルかスタンプを送りました]",
+  "inbox.handoff.agentAsked": "エージェントが担当者に引き継ぎました",
+  "inbox.handoff.empty": "エージェントが回答しませんでした",
+  "inbox.handoff.noModel": "エージェントに回答用のモデルがありません",
+  "inbox.handoff.allowance": "チャネルを接続した人の AI 利用枠を使い切りました",
+  "inbox.handoff.ownerAccess":
+    "チャネルを接続した人はもうエージェントを使えません",
+  "inbox.handoff.agentUnavailable": "エージェントは利用できなくなりました",
+  "inbox.handoff.retries": "何度か試してもエージェントが回答できませんでした",
+  "inbox.handoff.failed": "エージェントが回答できませんでした（{code}）",
+  "inbox.note.tookOver": "{name} が引き継ぎました",
+  "inbox.note.returned": "{name} がエージェントに戻しました",
+  "inbox.note.closed": "{name} が会話をクローズしました",
+  "inbox.handoff.pageReply": "ページの受信箱から返信がありました",
+  "inbox.author.page": "ページの受信箱",
+  "inbox.customerFallback": "{app} の顧客 …{ref}",
   "nav.auditLogs": "監査ログ",
   "profile.title": "プロフィール",
   "profile.fullName": "氏名",
@@ -1630,7 +1777,7 @@ export const ja: Record<MessageKey, string> = {
   "departments.deleted": "部署を削除しました。",
   "departments.deleteFailed": "部署を削除できませんでした。",
   "departments.deleteHint":
-    "{count} 件の所属が解除されます。メンバーはワークスペースに残ります。",
+    "{count} 件の所属が解除されます。メンバーはワークスペースに残ります。この部署に共有されているエージェント、オントロジー、サポートのルールは共有されなくなります。",
   "departments.deleteHasChildren": "先に下位部署を移動または削除してください",
   "departments.edit": "編集",
   "departments.addChild": "下位部署を追加",
@@ -3236,6 +3383,11 @@ export const ja: Record<MessageKey, string> = {
   "emailSettings.layout.slot.privacyUrl":
     "プライバシーポリシーのアドレス（なければ空）",
   "emailSettings.layout.slot.termsUrl": "利用規約のアドレス（なければ空）",
+  "settings.agents.tabs": "エージェント設定",
+  "settings.agents.tab.categories": "カテゴリ",
+  "settings.agents.tab.tools": "ツール",
+  "settings.agents.tab.plugins": "プラグイン",
+  "settings.agents.tab.functions": "機能の担当",
   "settings.agents.title": "カテゴリと関数ツール",
   "settings.agents.description":
     "このワークスペースでエージェントを分類するカテゴリと、呼び出せる関数ツールです。",
@@ -3471,7 +3623,10 @@ export const ja: Record<MessageKey, string> = {
   "billingAdmin.grantSetPlan": "プランを設定",
   "billingAdmin.grantDescription":
     "現金など別の方法での支払い用です。理由は支払履歴と監査ログに残ります。",
-  "billingAdmin.grantEmail": "アカウントのメール",
+  "billingAdmin.grantAccountPlaceholder": "名前またはメールでメンバーを検索",
+  "billingAdmin.grantAccountNone": "一致する有効なメンバーはいません。",
+  "billingAdmin.grantAccountLoadFailed": "メンバーを読み込めませんでした。",
+  "billingAdmin.grantEmail": "アカウント",
   "billingAdmin.grantPlan": "プラン",
   "billingAdmin.grantUntil": "支払済み期限",
   "billingAdmin.grantAmount": "受領額（任意）",
@@ -3596,6 +3751,8 @@ export const ja: Record<MessageKey, string> = {
   "audit.subject.agentFunctionMapping": "エージェントの割り当て",
   "audit.subject.agentMember": "エージェントのメンバー",
   "audit.subject.agentDepartment": "エージェントの部署",
+  "audit.subject.department": "部署",
+  "audit.subject.departmentMember": "部署のメンバー",
   "audit.subject.ingestionJob": "処理ジョブ",
   "audit.subject.chatSession": "チャット",
   "audit.subject.learningUnit": "学習ユニット",
@@ -3669,6 +3826,7 @@ export const ja: Record<MessageKey, string> = {
   "audit.verb.accessDenied": "アクセス拒否",
   "audit.verb.queued": "キューに追加",
   "audit.verb.upserted": "保存",
+  "audit.verb.moved": "移動",
   "audit.whole.platformSystemEvent": "システムイベント",
   "audit.whole.manualGrant": "プランを手動で付与",
   "agents.inUse": "使用中",
@@ -3839,7 +3997,7 @@ export const ja: Record<MessageKey, string> = {
     "ワークスペースの保持期間を超えてアーカイブされたエージェントのファイルを解放します。",
   "jobs.name.purgeRunHistory": "ジョブ履歴の整理",
   "jobs.description.purgeRunHistory":
-    "90 日より古いジョブ実行を削除します。スケジュール変更は残ります。",
+    "{days} 日より古いジョブ実行を削除します。スケジュール変更は残ります。",
   "jobs.name.resumeBackgroundWork": "バックグラウンド処理の再開",
   "jobs.description.resumeBackgroundWork":
     "各バックグラウンド処理キューに一度ずつ通知し、再起動やメッセージ消失で残った処理を続けます。",
@@ -4537,5 +4695,1230 @@ export const ja: Record<MessageKey, string> = {
   "aiTranslation.formReplaceHint": "オフ: 空の言語だけを入力します。",
   "aiTranslation.formDone":
     "{languages} に翻訳しました。確認してから保存してください。",
+  "emailTemplates.event.billingPlanActivated": "プランの開始",
+  "emailTemplates.event.billingPlanRenewed": "プランの更新",
+  "emailTemplates.event.billingPlanUpgraded": "プランのアップグレード",
+  "emailTemplates.event.billingPlanChangeScheduled": "プラン変更の予約",
+  "emailTemplates.event.billingPlanCanceled": "自動更新の停止",
+  "emailTemplates.event.billingPaymentFailed": "更新料金の支払い失敗",
+  "emailTemplates.event.billingPlanGranted": "管理者によるプラン設定",
+  "emailTemplates.event.billingExpiringSoon": "プランの期限が近い",
+  "emailTemplates.event.billingPlanExpired": "プランの終了",
+  "jobs.feature.billing": "お支払い",
+  "jobs.name.billingReminders": "プランのお知らせを送信",
+  "jobs.description.billingReminders":
+    "{days} 日以内に終了し自動更新されないプランの利用者と、プランが終了したばかりの利用者にメールを送ります。",
+  "jobs.output.sent": "{count} 件送信",
+  "billingAdmin.cardTitle": "カード (Stripe)",
+  "billingAdmin.cardHint":
+    "Stripe の決済ページでカード払いし、プランは期間ごとに自動更新されます。",
+  "billingAdmin.cardEnabled": "カード払いを受け付ける",
+  "billingAdmin.cardNotConfigured":
+    "サーバーに Stripe のキーがまだないため、この方法は表示されません。",
+  "billingAdmin.cardOffNote":
+    "カードをオフにすると新しいカード購入だけが止まります。カード払い中のプランは自動更新され、管理もできます。",
+  "billingAdmin.noPaymentMethod":
+    "カードと銀行振込が両方オフです。プランを購入できません。管理者は手動でプランを設定できます。",
+  "billing.noPaymentMethod":
+    "このワークスペースはまだオンライン決済を受け付けていません。管理者に連絡してください。",
+  "errors.api.unauthorized":
+    "セッションが終了しました。もう一度サインインしてください。",
+  "errors.api.forbidden": "この操作を行う権限がありません。",
+  "errors.api.notFound":
+    "この項目は見つかりません。削除された可能性があります。",
+  "errors.api.concurrency":
+    "他の人が同時に変更しました。再読み込みしてもう一度お試しください。",
+  "errors.api.rateLimited":
+    "リクエストが多すぎます。少し待ってからもう一度お試しください。",
+  "errors.api.timeout":
+    "サーバーの応答に時間がかかりすぎました。もう一度お試しください。",
+  "errors.api.maintenance":
+    "システムはメンテナンス中です。後でもう一度お試しください。",
+  "errors.api.network":
+    "サーバーに接続できません。接続を確認してもう一度お試しください。",
+  "errors.api.withReference": "{message}（参照 ID: {id}）",
+  "errors.code.AUTH_REAUTHENTICATION_REQUIRED":
+    "このデバイスを信頼する前に、もう一度サインインしてください。",
+  "errors.code.AUTH_INVALID_CREDENTIALS":
+    "メールアドレスまたはパスワードが正しくありません。",
+  "errors.code.AUTH_EMAIL_TAKEN":
+    "このメールアドレスのアカウントはすでにあります。サインインしてください。",
+  "errors.code.AUTH_CODE_INVALID": "確認コードが正しくないか、期限切れです。",
+  "errors.code.AUTH_CODE_COOLDOWN":
+    "新しいコードを請求する前に少しお待ちください。",
+  "errors.code.AUTH_EMAIL_NOT_VERIFIED":
+    "サインインする前にメールアドレスを確認してください。",
+  "errors.code.AUTH_ACCOUNT_INACTIVE":
+    "このアカウントは無効になっています。管理者にお問い合わせください。",
+  "errors.code.AUTH_TWO_FACTOR_INVALID":
+    "2 段階認証コードが正しくないか、期限切れです。",
+  "errors.code.AUTH_TWO_FACTOR_ENABLED": "2 段階認証はすでに有効です。",
+  "errors.code.TENANT_SCOPE_TENANT_REQUIRED":
+    "先にワークスペースを選んでください。",
+  "errors.code.TENANT_SCOPE_USER_REQUIRED": "サインインが必要です。",
+  "errors.code.TENANT_SCOPE_MEMBERSHIP_REQUIRED":
+    "このワークスペースのメンバーではありません。",
+  "errors.code.ROLE_LAST_ADMINISTRATOR":
+    "この変更をすると、ここでロールとユーザーを管理できる人がいなくなります。",
+  "errors.code.ROLE_BUILT_IN": "組み込みロールは削除できません。",
+  "errors.code.ROLE_NAME_REQUIRED": "ロール名を入力してください。",
+  "errors.code.ROLE_NOT_FOUND": "ロールが見つかりません。",
+  "errors.code.ROLE_DUPLICATE": "同じ名前のロールがすでにあります。",
+  "errors.code.ROLE_INVALID_PERMISSION": "無効な権限が含まれています。",
+  "errors.code.ROLE_READ_ONLY":
+    "組み込みロールとプラットフォームロールは、プラットフォームロールの管理権限がある人だけが変更できます。",
+  "errors.code.ROLE_OWNER_FIXED":
+    "オーナーロールは常にテナントのすべての権限を持ち、有効なままです。",
+  "errors.code.ROLE_PERMISSION_NOT_HELD":
+    "自分が持っている権限だけを付与できます。",
+  "errors.code.ROLE_WRONG_SCOPE":
+    "プラットフォームロールにはプラットフォーム権限だけ、テナントロールにはテナント権限だけを付与できます。",
+  "errors.code.ROLE_TENANT_REQUIRED":
+    "先にテナントを選んでください。ロールはテナント内で作成します。",
+  "errors.code.ROLE_HAS_ASSIGNMENTS":
+    "割り当てられた人がいる間はロールを削除できません。",
+  "errors.code.USER_ROLE_NOT_FOUND": "このロールの割り当てが見つかりません。",
+  "errors.code.USER_ROLE_USER_NOT_FOUND": "ユーザーが見つかりません。",
+  "errors.code.USER_ROLE_ROLE_NOT_FOUND": "ロールが見つかりません。",
+  "errors.code.USER_ROLE_USER_ID_MISMATCH":
+    "リクエストのユーザーが一致しません。",
+  "errors.code.USER_ROLE_INVALID_METADATA": "付随データが正しくありません。",
+  "errors.code.USER_ROLE_DUPLICATE": "この人はすでにこのロールを持っています。",
+  "errors.code.USER_ROLE_NOT_MEMBER":
+    "この人はテナントのメンバーではありません。",
+  "errors.code.USER_ROLE_PLATFORM_ROLE_FORBIDDEN":
+    "プラットフォームロールの付与・取り消しには、プラットフォームロールの管理権限が必要です。",
+  "errors.code.AGENT_ACCESS_DENIED":
+    "このエージェントで必要なロールがありません。",
+  "errors.code.AGENT_ACCESS_MEMBER_NOT_FOUND":
+    "この人はエージェントのメンバーではありません。",
+  "errors.code.AGENT_ACCESS_MEMBER_ALREADY_EXISTS":
+    "この人はすでにエージェントにアクセスできます。",
+  "errors.code.AGENT_ACCESS_CREATOR_IS_IMPLICIT_OWNER":
+    "エージェントの作成者は常にオーナーで、変更や削除はできません。",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_NOT_FOUND":
+    "このワークスペースに部署が見つかりません。",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_ALREADY_INVITED":
+    "この部署はすでにエージェントにアクセスできます。",
+  "errors.code.AGENT_ACCESS_DEPARTMENT_NOT_INVITED":
+    "この部署はエージェントにアクセスできません。",
+  "errors.code.AGENT_ACCESS_INVALID_ROLE":
+    "利用、管理、オーナーのいずれかを選んでください。",
+  "errors.code.AGENT_ACCESS_INVITEE_NOT_TENANT_MEMBER":
+    "エージェントに招待できるのは、このワークスペースの有効なメンバーだけです。",
+  "errors.code.AGENT_CHAT_SESSION_COMPLETED":
+    "このセッションは結果を返したため、これ以上メッセージを受け付けません。新しいセッションを始めてください。",
+  "errors.code.AGENT_CHAT_ANSWER_WITHOUT_FILES":
+    "まずエージェントの質問に答えてください。ファイルは次のメッセージで添付してください。",
+  "errors.code.AGENT_CHAT_APPROVALS_REQUIRED":
+    "エージェントが待っている各ツール呼び出しを許可または拒否してください。",
+  "errors.code.AGENT_CHAT_NO_APPROVAL_WAITING":
+    "エージェントは判断を待っていません。",
+  "errors.code.AGENT_CHAT_EVENT_WHILE_WAITING":
+    "セッションは人の回答を待っているため、今はイベントを受け付けられません。",
+  "errors.code.AGENT_CHAT_PROPOSAL_NOT_DECIDED":
+    "この会話の提案が決定されてからでないとセッションを続けられません。",
+  "errors.code.AGENT_CHAT_INVALID_ATTACHMENT":
+    "添付ファイルが利用できないか、未確認か、制限を超えています。",
+  "errors.code.AGENT_CHAT_ATTACHMENT_NOT_FOUND":
+    "添付ファイルが見つかりません。",
+  "errors.code.AGENT_CHAT_INVALID_SESSION_UPDATE":
+    "タイトルは 1〜200 文字、状態は有効またはアーカイブにしてください。",
+  "errors.code.AGENT_CHAT_SESSION_READ_ONLY":
+    "この会話はアーカイブ済みか、変更できません。",
+  "errors.code.AGENT_CHAT_MODEL_UNAVAILABLE":
+    "このエージェントで有効なチャットモデルを選んでください。",
+  "errors.code.AGENT_CHAT_INVALID_PAGINATION":
+    "ページ位置またはページサイズが正しくありません。",
+  "errors.code.AGENT_CHAT_SESSION_NOT_FOUND": "会話が見つかりません。",
+  "errors.code.AGENT_CHAT_RUN_NOT_FOUND":
+    "エージェントの実行が見つかりません。",
+  "errors.code.AGENT_CHAT_AGENT_NOT_READY":
+    "エージェントはまだチャットの準備ができていません。",
+  "errors.code.AGENT_CHAT_UNSUPPORTED_AGENT_MODE":
+    "現在チャットできるのはテキストのエージェントだけです。",
+  "errors.code.AGENT_CHAT_PROVIDER_UNAVAILABLE":
+    "AI サービスが応答できませんでした。もう一度お試しください。",
+  "errors.code.AGENT_CHAT_GENERATED_FILE_UNAVAILABLE":
+    "分析で作成されたファイルを読めませんでした。",
+  "errors.code.AGENT_CHAT_FILE_STAGING_UNAVAILABLE":
+    "添付ファイルを分析用に準備できませんでした。",
+  "errors.code.AGENT_CHAT_KNOWLEDGE_SEARCH_UNAVAILABLE":
+    "エージェントのナレッジを検索できませんでした。",
+  "errors.code.AGENT_CONNECTOR_NOT_FOUND": "コネクタが見つかりません。",
+  "errors.code.AGENT_CONNECTOR_NAME_REQUIRED":
+    "コネクタ名を {max} 文字以内で入力してください。",
+  "errors.code.AGENT_CONNECTOR_INVALID_LABEL":
+    "ラベルは小文字で始め、小文字・数字・'_' だけを使ってください（40 文字以内）。",
+  "errors.code.AGENT_CONNECTOR_LABEL_TAKEN":
+    "このラベルはワークスペースの別のコネクタで使われています。",
+  "errors.code.AGENT_CONNECTOR_INVALID_URL":
+    "サーバーアドレスは 500 文字以内の公開 https URL にしてください。",
+  "errors.code.AGENT_CONNECTOR_DESCRIPTION_TOO_LONG":
+    "説明は {max} 文字以内にしてください。",
+  "errors.code.AGENT_CONNECTOR_TOKEN_TOO_LONG":
+    "アクセストークンは {max} 文字以内にしてください。",
+  "errors.code.AGENT_CONNECTOR_TOOLS_REQUIRED":
+    "ツール名は空白なしで 50 個まで指定してください。",
+  "errors.code.AGENT_CONNECTOR_INVALID_APPROVAL_MODE":
+    "アシスト、毎回確認、すべて許可のいずれかを選んでください。",
+  "errors.code.AGENT_CONNECTOR_INVALID_DETAILS":
+    "発行元は 100 文字、カテゴリは 40 文字まで、アイコンは公開 https アドレスにしてください。",
+  "errors.code.AGENT_CONNECTOR_INVALID_SIGN_IN":
+    "サインイン方法を選んでください。個人ごとのサインインにはサーバーアドレスが必要です。",
+  "errors.code.AGENT_CONNECTOR_SIGN_IN_UNAVAILABLE":
+    "個人ごとのサインインには API の公開アドレス（AgentPlugins:PublicApiBaseUrl または Email:PublicApiBaseUrl）が必要です。",
+  "errors.code.AGENT_CONNECTOR_NO_SIGN_IN":
+    "このサーバーには Lumora が使える OAuth サインイン（PKCE 付き MCP 認可）がありません。共有を選んでください。",
+  "errors.code.AGENT_CONNECTOR_NEEDS_REGISTERED_APP":
+    "このサーバーは Lumora の自動登録を許可していません。リダイレクトアドレス {redirectUri} でサービスにアプリを登録し、クライアント ID とシークレットをサーバー設定（AgentPlugins:Apps:<名前>）に入れてから、そのサインインアプリを選んでください。",
+  "errors.code.AGENT_CONNECTOR_APP_NOT_CONFIGURED":
+    "サインインアプリ '{name}' はこのサーバーで設定されていません。AgentPlugins:Apps:{name}:ClientId と ClientSecret を設定してください（Key Vault、ユーザーシークレット、環境変数）。",
+  "errors.code.AGENT_CONNECTOR_TOO_MANY":
+    "ワークスペースのコネクタは最大 {max} 個です。",
+  "errors.code.AGENT_DELETION_STARTED":
+    "エージェントのリソース削除が始まっています。もう一度削除してください。このエージェントは復元できません。",
+  "errors.code.AGENT_RETAINED_HISTORY":
+    "このエージェントにはチャットまたは利用の履歴があります。削除せずにアーカイブしてください。",
+  "errors.code.AGENT_NOT_FOUND": "エージェントが見つかりません。",
+  "errors.code.AGENT_NAME_REQUIRED": "エージェント名を入力してください。",
+  "errors.code.AGENT_CATEGORY_NOT_FOUND":
+    "このワークスペースのエージェントカテゴリから選んでください。",
+  "errors.code.AGENT_FUNCTION_NOT_ALLOWED":
+    "選んだ関数ツールの 1 つは、このワークスペースのエージェントには提供されていません。",
+  "errors.code.AGENT_NAME_ALREADY_EXISTS":
+    "同じ名前のエージェントがすでにあります。",
+  "errors.code.AGENT_INVALID_STATE":
+    "現在の状態ではエージェントを変更できません。",
+  "errors.code.AGENT_DEFAULT_MODEL_REQUIRED":
+    "有効なチャットモデルを 1 つ以上選び、既定のモデルを 1 つだけ選んでください。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND":
+    "選んだモデルが見つかりません。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
+    "選んだモデルは無効になっています。",
+  "errors.code.AGENT_CHAT_MODEL_REQUIRED":
+    "選んだモデルはチャットに対応している必要があります。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
+    "選んだモデルはエージェントの設定に使えません。",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":
+    "選んだモデルにはデプロイ名がありません。",
+  "errors.code.AGENT_TEMPERATURE_NOT_SUPPORTED":
+    "選んだモデルは温度の変更に対応していません。",
+  "errors.code.AGENT_UNSUPPORTED_MODEL_PROVIDER":
+    "Microsoft Foundry のモデルデプロイだけが使えます。",
+  "errors.code.AGENT_TENANT_CONTEXT_REQUIRED":
+    "先にワークスペースを選んでください。",
+  "errors.code.AGENT_USER_CONTEXT_REQUIRED": "サインインが必要です。",
+  "errors.code.AGENT_TENANT_MEMBERSHIP_REQUIRED":
+    "このワークスペースのメンバーではありません。",
+  "errors.code.AGENT_DELETION_CLEANUP_FAILED":
+    "エージェントの一部のファイルまたは会話を削除できませんでした。エージェントはアーカイブ済みです。もう一度削除してください。",
+  "errors.code.AGENT_PICKED_PLUGIN_NOT_READY":
+    "選んだプラグインがまだ使えません。先に 設定 › プラグイン で接続するか有効にしてください。",
+  "errors.code.AGENT_GROUP_NOT_FOUND": "エージェントグループが見つかりません。",
+  "errors.code.AGENT_GROUP_CONVERSATION_NOT_FOUND":
+    "グループの会話が見つかりません。",
+  "errors.code.AGENT_GROUP_RUN_NOT_FOUND": "グループの実行が見つかりません。",
+  "errors.code.AGENT_GROUP_COORDINATOR_NOT_MEMBER":
+    "コーディネーターはグループのメンバーである必要があります。",
+  "errors.code.AGENT_GROUP_CONVERSATION_READ_ONLY":
+    "このグループの会話はアーカイブ済みです。",
+  "errors.code.AGENT_GROUP_INVALID_CONVERSATION_UPDATE":
+    "タイトルは 1〜200 文字、状態は有効またはアーカイブにしてください。",
+  "errors.code.AGENT_GROUP_INVALID_PAGINATION":
+    "ページ位置、ページサイズ、または順序が正しくありません。",
+  "errors.code.AGENT_GROUP_TARGET_NOT_MEMBER":
+    "メンションしたエージェントはこのグループのメンバーではありません。",
+  "errors.code.AGENT_GROUP_RUN_NOT_STOPPABLE":
+    "停止できるのは待機中または実行中の実行だけです。",
+  "errors.code.AGENT_GROUP_RUN_NOT_RETRYABLE":
+    "再試行できるのは、他の実行がないときの最新の失敗または停止した実行だけです。",
+  "errors.code.AGENT_GROUP_MEMBER_UNAVAILABLE":
+    "エージェント「{agentName}」は利用できません。有効で、あなたがチャットでき、既定のチャットモデルがある必要があります。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_FOUND":
+    "エージェントが見つかりません。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_READY":
+    "ナレッジファイルを追加する前に、エージェントを Microsoft Foundry で用意する必要があります。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_TENANT_MEMBERSHIP_REQUIRED":
+    "ナレッジファイルをアップロードするには、ワークスペースの有効なメンバーである必要があります。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_INVALID_UPLOAD":
+    "アップロードしたナレッジファイルが正しくありません。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_ALREADY_ADDED":
+    "このファイルはすでにエージェントのナレッジにあります。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_UNSUPPORTED_TYPE":
+    "この種類のファイルはエージェントのナレッジに追加できません。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_QUEUE_PUBLISH_FAILED":
+    "ファイルは保存しましたが、処理キューに入れられませんでした。もう一度お試しください。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_NOT_FOUND":
+    "このエージェントのナレッジファイルが見つかりません。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_INDEXING_IN_PROGRESS":
+    "ナレッジファイルはインデックス作成中です。完了後にもう一度お試しください。",
+  "errors.code.AGENT_KNOWLEDGE_FILE_PROVIDER_CLEANUP_FAILED":
+    "ファイルをエージェントの検索インデックスから削除できませんでした。何も削除されていません。もう一度お試しください。",
+  "errors.code.AGENT_PROVISIONING_UNSUPPORTED_PROVIDER":
+    "このエージェントプロバイダーには対応していません。",
+  "errors.code.AGENT_PROVISIONING_FAILED":
+    "プロバイダーでエージェントを用意できませんでした。もう一度お試しください。",
+  "errors.code.AGENT_PROVISIONING_INVALID_CONFIGURATION":
+    "サーバーの Microsoft Foundry 設定が正しくありません。",
+  "errors.code.AI_MODEL_DEPLOYMENT_DISABLE_BEFORE_DELETE":
+    "削除する前にモデルの登録を無効にしてください。",
+  "errors.code.AI_MODEL_DEPLOYMENT_IN_USE":
+    "このモデルはエージェントに割り当てられているか、チャット・利用履歴に残っています。削除せず無効のままにしてください。",
+  "errors.code.AI_MODEL_DEPLOYMENT_NOT_FOUND": "モデルが見つかりません。",
+  "errors.code.AI_MODEL_DEPLOYMENT_DUPLICATE_DEPLOYMENT_NAME":
+    "このデプロイ名の登録はすでにあります。",
+  "errors.code.TENANT_AGENT_SETTINGS_TENANT_NOT_FOUND":
+    "テナントが見つかりません。",
+  "errors.code.TENANT_AGENT_SETTINGS_CATEGORIES_REQUIRED":
+    "カテゴリの一覧をすべて送ってください。",
+  "errors.code.TENANT_AGENT_SETTINGS_TOO_MANY_CATEGORIES":
+    "ワークスペースのエージェントカテゴリは最大 50 個です。",
+  "errors.code.TENANT_AGENT_SETTINGS_INVALID_CATEGORY_NAME":
+    "カテゴリ名は 1〜60 文字にしてください。",
+  "errors.code.TENANT_AGENT_SETTINGS_DUPLICATE_CATEGORY_NAME":
+    "カテゴリ名はそれぞれ 1 回だけ使えます。",
+  "errors.code.TENANT_AGENT_SETTINGS_UNKNOWN_CATEGORY":
+    "このテナントに属さないカテゴリが含まれています。",
+  "errors.code.TENANT_AGENT_SETTINGS_UNKNOWN_FUNCTION":
+    "関数ツールはカタログから 1 回ずつ選んでください。",
+  "errors.code.TENANT_AGENT_SETTINGS_INVALID_PERSONAL_PLUGIN_LIMIT":
+    "個人プラグインの上限は 0〜{max} の数値です。",
+  "errors.code.AGENT_EVALUATION_SUITE_NOT_FOUND":
+    "評価スイートが見つかりません。",
+  "errors.code.AGENT_EVALUATION_CASE_NOT_FOUND": "評価ケースが見つかりません。",
+  "errors.code.AGENT_EVALUATION_RUN_NOT_FOUND": "評価の実行が見つかりません。",
+  "errors.code.AGENT_EVALUATION_SOURCE_RUN_NOT_FOUND":
+    "ケースにできるのは、このエージェントとのあなた自身の直接チャットだけです。",
+  "errors.code.AGENT_FEEDBACK_ANSWER_NOT_FOUND": "回答が見つかりません。",
+  "errors.code.AGENT_FEEDBACK_INVALID_RATING":
+    "回答を「役に立った」または「役に立たなかった」で評価してください。",
+  "errors.code.AGENT_FUNCTION_MAPPING_UNKNOWN_FUNCTION":
+    "このエージェント機能は存在しません。",
+  "errors.code.AGENT_FUNCTION_MAPPING_AGENT_NOT_USABLE":
+    "エージェントはこの機能の準備ができていないか、対話方式が違います。",
+  "errors.code.AGENT_FUNCTION_MAPPING_MODEL_NOT_AVAILABLE":
+    "エージェントの有効なモデルから選んでください。",
+  "errors.code.AGENT_FUNCTION_MAPPING_CONFLICT":
+    "割り当てが変わりました。再読み込みしてもう一度お試しください。",
+  "errors.code.AGENT_PERSONAL_PLUGIN_NOT_SUPPORTED":
+    "このワークスペースではそのプラグインは提供されていません。",
+  "errors.code.AGENT_PERSONAL_PLUGIN_TURNED_OFF":
+    "このワークスペースでは個人プラグインが無効です。",
+  "errors.code.AGENT_PERSONAL_PLUGIN_LIMIT_REACHED":
+    "オンにできるプラグインは最大 {limit} 個です。先に 1 つオフにしてください。",
+  "errors.code.AGENT_PLUGIN_CATALOG_NOT_FOUND":
+    "カタログの項目が見つかりません。",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_KEY":
+    "キーは小文字で始め、小文字・数字・'_' だけを使ってください（40 文字以内）。",
+  "errors.code.AGENT_PLUGIN_CATALOG_KEY_TAKEN":
+    "このキーは別の項目で使われています。",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_DETAILS":
+    "内容を確認してください：名前は 100 文字以内、サーバーは公開 https アドレス、発行元は 100 文字以内、カテゴリとアイコンが正しいこと。",
+  "errors.code.AGENT_PLUGIN_CATALOG_INVALID_SIGN_IN":
+    "サインイン方法を選んでください。スコープは 1,000 文字まで、サインインアプリ名は小文字・数字・'_'・'-' だけです。",
+  "errors.code.AGENT_PLUGIN_NOT_FOUND": "プラグインが見つかりません。",
+  "errors.code.AGENT_PLUGIN_NOT_PERSONAL":
+    "このプラグインは個人ごとのサインインを必要としません。",
+  "errors.code.AGENT_PLUGIN_NOT_READY":
+    "このプラグインのサインインはまだ設定されていません。管理者に問い合わせてください。",
+  "errors.code.SKILL_IMPORT_SOURCE_REQUIRED":
+    "GitHub のフォルダーアドレスを入力するか、.zip または .skill ファイルをアップロードしてください。",
+  "errors.code.SKILL_IMPORT_NOTHING_FOUND":
+    "SKILL.md を含むフォルダーが見つかりませんでした。",
+  "errors.code.SKILL_IMPORT_NOTHING_SELECTED":
+    "インポートできるスキルを 1 つ以上選んでください。",
+  "errors.code.AGENT_FILE_RETENTION_INVALID_DAYS":
+    "0（オフ）または 1〜{max} 日を選んでください。",
+  "errors.code.AI_USAGE_INVALID_RANGE":
+    "利用レポートの期間が正しくありません。",
+  "errors.code.AUDIT_LOG_INVALID_FILTERS":
+    "監査ログのフィルターが正しくありません。",
+  "errors.code.EXTERNAL_LOGIN_PROVIDER_UNAVAILABLE":
+    "このサインイン方法は利用できません。",
+  "errors.code.EXTERNAL_LOGIN_NOT_LINKED":
+    "このサインイン方法はアカウントに連携されていません。",
+  "errors.code.USER_INVITATION_INVALID":
+    "招待が無効か、期限切れか、すでに承諾されています。",
+  "errors.code.USER_INVITATION_UNAVAILABLE":
+    "このアカウントまたはメンバーシップは利用できません。管理者にお問い合わせください。",
+  "errors.code.USER_INVITATION_FORBIDDEN":
+    "招待元テナントの有効なメンバーである必要があります。",
+  "errors.code.USER_INVITATION_INVALID_ORIGIN":
+    "このテナントの有効な登録済みポータルドメインを使ってください。",
+  "errors.code.USER_INVITATION_ALREADY_MEMBER":
+    "この人はすでにテナントのメンバーです。",
+  "errors.code.USER_INVITATION_COOLDOWN":
+    "このメールアドレスに再度招待を送るには 60 秒お待ちください。",
+  "errors.code.USER_INVITATION_NOT_FOUND": "招待が見つかりません。",
+  "errors.code.USER_INVITATION_ALREADY_ACCEPTED":
+    "この招待はすでに承諾されています。",
+  "errors.code.USER_INVITATION_SIGN_IN_REQUIRED":
+    "承諾する前に、招待されたメールアドレスでサインインしてください。既存のパスワードは招待で変更できません。",
+  "errors.code.BANK_TRANSFER_INVALID_WEBHOOK_KEY":
+    "銀行フィードの Webhook キーがないか、間違っています。",
+  "errors.code.BANK_TRANSFER_INVALID_WEBHOOK_PAYLOAD":
+    "銀行の取引データの形式が正しくありません。",
+  "errors.code.BANK_TRANSFER_INVALID_RECEIPT_QUERY":
+    "一覧の表示を選び、検索は 100 文字以内にしてください。",
+  "errors.code.BILLING_CATALOG_ACCESS_DENIED":
+    "現在のワークスペースの有効なメンバーである必要があります。",
+  "errors.code.BILLING_CATALOG_VERSION_CONFLICT":
+    "料金が変更されました。再読み込みしてもう一度お試しください。",
+  "errors.code.BILLING_CATALOG_PROMOTION_NOT_FOUND":
+    "プロモーションが見つかりません。",
+  "errors.code.SUBSCRIPTION_TIER_GRANT_ACCESS_DENIED":
+    "プランを手動で設定する権限がありません。",
+  "errors.code.BRANDING_IMAGE_NOT_FOUND": "画像が見つかりません。",
+  "errors.code.BRANDING_IMAGE_EMPTY": "画像ファイルを選んでください。",
+  "errors.code.BRANDING_IMAGE_TOO_LARGE": "画像は 1 MB までです。",
+  "errors.code.BRANDING_IMAGE_UNSUPPORTED_FORMAT":
+    "PNG、JPEG、WebP の画像を使ってください。",
+  "errors.code.CHANNEL_NOT_FOUND": "チャネルが見つかりません。",
+  "errors.code.CHANNEL_CONVERSATION_NOT_FOUND": "会話が見つかりません。",
+  "errors.code.CHANNEL_AGENT_NOT_FOUND": "エージェントが見つかりません。",
+  "errors.code.DATA_LIFECYCLE_UNKNOWN_KIND":
+    "この種類のオブジェクトはここでは削除できません。",
+  "errors.code.DATA_LIFECYCLE_NOT_FOUND": "オブジェクトが見つかりません。",
+  "errors.code.DATA_LIFECYCLE_FORBIDDEN":
+    "この種類のオブジェクトは削除できません。",
+  "errors.code.DATA_LIFECYCLE_NOT_IN_TRASH": "先にゴミ箱に移動してください。",
+  "errors.code.DATA_LIFECYCLE_NAME_MISMATCH":
+    "確認のため名前を正確に入力してください。",
+  "errors.code.DATA_LIFECYCLE_INVALID_PAGE":
+    "ページは 1 以上、ページサイズは 1〜100 にしてください。",
+  "errors.code.DATA_LIFECYCLE_INVALID_DAYS":
+    "0（削除まで保持）または 1〜3650 日を選んでください。",
+  "errors.code.DEPARTMENT_NOT_FOUND": "部署が見つかりません。",
+  "errors.code.DEPARTMENT_PARENT_NOT_FOUND": "上位部署が見つかりません。",
+  "errors.code.DEPARTMENT_INVALID_NAME": "部署名は 1〜120 文字にしてください。",
+  "errors.code.DEPARTMENT_DESCRIPTION_TOO_LONG":
+    "説明は 500 文字以内にしてください。",
+  "errors.code.DEPARTMENT_DUPLICATE_NAME":
+    "同じ上位部署に同じ名前の部署がすでにあります。",
+  "errors.code.DEPARTMENT_CYCLE":
+    "部署を自分自身やその下位部署の下に移すことはできません。",
+  "errors.code.DEPARTMENT_HAS_CHILDREN":
+    "先に下位部署を移動または削除してください。",
+  "errors.code.DEPARTMENT_INVALID_MEMBERS":
+    "ワークスペースの有効なメンバーを 1〜100 人選んでください。",
+  "errors.code.DEPARTMENT_MEMBER_NOT_FOUND": "この人は部署に所属していません。",
+  "errors.code.DEPARTMENT_SAME_DEPARTMENT":
+    "異動先には別の部署を選んでください。",
+  "errors.code.DEPARTMENT_TOO_MANY_USERS":
+    "一度に指定できるのは 200 人までです。",
+  "errors.code.DEPARTMENT_INVALID_QUERY": "検索は 100 文字以内にしてください。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_FOUND": "キャンペーンが見つかりません。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_EDITABLE":
+    "変更できるのは下書きと予約済みのキャンペーンだけです。再送するには複製してください。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_CANCELLABLE":
+    "キャンセルできるのは予約済みまたは送信中のキャンペーンだけです。",
+  "errors.code.EMAIL_CAMPAIGN_NOT_SENDABLE":
+    "このキャンペーンは送信済みかキャンセル済みです。",
+  "errors.code.EMAIL_CAMPAIGN_SENDING":
+    "削除する前にキャンペーンをキャンセルしてください。",
+  "errors.code.EMAIL_CAMPAIGN_NO_RECIPIENTS": "対象者がまだ誰もいません。",
+  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_IN_PAST": "未来の日時を選んでください。",
+  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_TOO_FAR":
+    "1 年以内の日時を選んでください。",
+  "errors.code.EMAIL_CAMPAIGN_NO_TENANT":
+    "先にワークスペースを選んでください。",
+  "errors.code.EMAIL_CAMPAIGN_INVALID_LINK": "このリンクは無効です。",
+  "errors.code.EMAIL_CAMPAIGN_NO_EMAIL":
+    "アカウントにメールアドレスがありません。",
+  "errors.code.EMAIL_CAMPAIGN_TEST_FAILED":
+    "テストメールを送信できませんでした。",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_FOUND":
+    "ワークスペースのテンプレートから選んでください（メール › テンプレート）。",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_PUBLISHED":
+    "送信する前に、少なくとも 1 つの言語でテンプレートを公開してください。",
+  "errors.code.EMAIL_CAMPAIGN_TEMPLATE_IN_USE":
+    "予約済みまたは送信中のキャンペーンがこのテンプレートを使っています。先にキャンセルしてください。",
+  "errors.code.EMAIL_SETTINGS_TENANT_REQUIRED":
+    "先にワークスペースを選んでください。",
+  "errors.code.EMAIL_SETTINGS_FORBIDDEN": "メール設定を変更できません。",
+  "errors.code.EMAIL_SETTINGS_NOT_FOUND": "この項目は存在しません。",
+  "errors.code.EMAIL_TEMPLATE_NOT_FOUND":
+    "このメールまたは言語は存在しません。",
+  "errors.code.EMAIL_TEMPLATE_FORBIDDEN":
+    "これらのテンプレートは変更できません。",
+  "errors.code.EMAIL_TEMPLATE_TENANT_REQUIRED":
+    "先にワークスペースを選んでください。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_SUBJECT":
+    "件名は 1〜200 文字にしてください。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_PREHEADER":
+    "プリヘッダーは 200 文字以内にしてください。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_BODY":
+    "本文は 1〜100,000 文字にしてください。",
+  "errors.code.EMAIL_TEMPLATE_NO_DRAFT": "公開する下書きがありません。",
+  "errors.code.EMAIL_TEMPLATE_NO_OVERRIDE":
+    "このワークスペースはこの言語で既定のテンプレートを使っています。",
+  "errors.code.EMAIL_TEMPLATE_INVALID_RECIPIENTS":
+    "有効なメールアドレスを 1〜5 件入力してください。",
+  "errors.code.EMAIL_TEMPLATE_MISSING_VALUES":
+    "送信する前に {names} を入力してください。",
+  "errors.code.HELP_CENTER_ACCESS_DENIED":
+    "現在のワークスペースの有効なメンバーである必要があります。",
+  "errors.code.HELP_CENTER_ARTICLE_NOT_FOUND": "ヘルプ記事が見つかりません。",
+  "errors.code.HELP_CENTER_VERSION_CONFLICT":
+    "記事が変更されました。再読み込みしてもう一度お試しください。",
+  "errors.code.HELP_CENTER_TICKET_NOT_FOUND":
+    "サポートリクエストが見つかりません。",
+  "errors.code.JOB_FORBIDDEN": "バックグラウンドジョブを管理できません。",
+  "errors.code.JOB_NOT_FOUND":
+    "このジョブは存在しないか、割り当てられていません。",
+  "errors.code.JOB_UNKNOWN_JOB": "このジョブは宣言されていません。",
+  "errors.code.JOB_INVALID_MAX_DURATION":
+    "最大実行時間は {min}〜{max} 分にしてください。",
+  "errors.code.JOB_INVALID_TIME_ZONE": "一覧からタイムゾーンを選んでください。",
+  "errors.code.JOB_INVALID_RANGE": "開始日は終了日より前にしてください。",
+  "errors.code.LEGAL_NOT_FOUND": "この文書またはバージョンは存在しません。",
+  "errors.code.LEGAL_FORBIDDEN": "法的文書を変更できません。",
+  "errors.code.LEGAL_INVALID_TITLE": "タイトルは 1〜200 文字にしてください。",
+  "errors.code.LEGAL_INVALID_BODY": "本文は 1〜200,000 文字にしてください。",
+  "errors.code.LEGAL_INVALID_NOTE": "メモは 500 文字以内にしてください。",
+  "errors.code.NAVIGATION_LAYOUT_TENANT_REQUIRED":
+    "先にワークスペースを選んでください。",
+  "errors.code.NOTIFICATION_INVALID_PREFERENCES":
+    "通知設定の値を指定してください。",
+  "errors.code.NOTIFICATION_NOT_FOUND": "通知が見つかりません。",
+  "errors.code.ONTOLOGY_ACTION_NOT_FOUND":
+    "このパックのバージョンにアクションタイプが見つかりません。",
+  "errors.code.ONTOLOGY_ACTION_PROPOSAL_NOT_FOUND":
+    "アクションの提案が見つかりません。",
+  "errors.code.ONTOLOGY_ACTION_LOG_ENTRY_NOT_FOUND":
+    "アクションログの項目が見つかりません。",
+  "errors.code.ONTOLOGY_ACTION_EDITOR_REQUIRED":
+    "このアクションを実行するには、パックのワークスペースで編集者ロールが必要です。",
+  "errors.code.ONTOLOGY_ACTION_OWNER_REQUIRED":
+    "このアクションを承認できるのは、依頼者以外のワークスペースオーナーだけです。",
+  "errors.code.ONTOLOGY_ACTION_NOT_REQUESTER":
+    "確認できるのは提案の対象者だけです。",
+  "errors.code.ONTOLOGY_ACTION_NOT_PENDING":
+    "この提案はすでに決定されています。",
+  "errors.code.ONTOLOGY_ACTION_EXPIRED":
+    "提案は期限切れです。もう一度アクションを提案してください。",
+  "errors.code.ONTOLOGY_ACTION_CONFLICT":
+    "アクションの実行中にオブジェクトが変わったため、何も適用されていません。もう一度お試しください。",
+  "errors.code.ONTOLOGY_ACTION_NOT_REVERTIBLE":
+    "このアクションは元に戻せません。",
+  "errors.code.ONTOLOGY_ACTION_ALREADY_REVERTED":
+    "このアクションはすでに元に戻されています。",
+  "errors.code.ONTOLOGY_ACTION_CHANGED_SINCE":
+    "このアクションの後にオブジェクトが変わったため、その変更を失わずに元に戻すことはできません。",
+  "errors.code.ONTOLOGY_ACTION_APPROVAL_NEEDED":
+    "このアクションにはワークスペースオーナーの承認が必要です。承認を依頼してください。",
+  "errors.code.ONTOLOGY_ENGINE_DATA_ACCESS_DENIED":
+    "このパックのデータにアクセスできません。ワークスペースオーナーに閲覧者として追加してもらってください。",
+  "errors.code.ONTOLOGY_ENGINE_OBJECT_NOT_FOUND":
+    "オブジェクトが見つかりません。",
+  "errors.code.ONTOLOGY_ENGINE_NO_PUBLISHED_VERSION":
+    "パックにはオブジェクトを読むための公開バージョンがありません。",
+  "errors.code.ONTOLOGY_ENGINE_PROPERTY_RESTRICTED":
+    "'{objectType}' の '{property}' はあなたのロールでは制限されているため、絞り込み・並べ替え・グループ化・たどる・返すことはできません。",
+  "errors.code.ONTOLOGY_INTEGRATION_NOT_FOUND": "連携が見つかりません。",
+  "errors.code.ONTOLOGY_INTEGRATION_DUPLICATE":
+    "同じ名前またはホストの連携がすでにあります。",
+  "errors.code.ONTOLOGY_PACK_NOT_FOUND": "オントロジーパックが見つかりません。",
+  "errors.code.ONTOLOGY_VERSION_NOT_FOUND":
+    "オントロジーパックのバージョンが見つかりません。",
+  "errors.code.ONTOLOGY_DEFINITION_NOT_FOUND":
+    "このバージョンに定義が見つかりません。",
+  "errors.code.ONTOLOGY_PACK_API_NAME_EXISTS":
+    "この API 名のパックはすでにあります。",
+  "errors.code.ONTOLOGY_ACCESS_DENIED":
+    "このオントロジーで必要な権限がありません。",
+  "errors.code.ONTOLOGY_CREATE_DENIED":
+    "オントロジーを作成またはインポートする権限がありません。",
+  "errors.code.ONTOLOGY_DEFINITION_EXISTS":
+    "このバージョンに同じ API 名の定義がすでにあります。",
+  "errors.code.ONTOLOGY_DRAFT_EXISTS":
+    "パックにはすでに下書きがあります。先に公開するか破棄してください。",
+  "errors.code.ONTOLOGY_VERSION_NOT_DRAFT":
+    "変更できるのは下書きのバージョンだけです。",
+  "errors.code.ONTOLOGY_PACK_ARCHIVED": "パックはアーカイブされています。",
+  "errors.code.ONTOLOGY_TOO_MANY_DEFINITIONS":
+    "1 つのバージョンに入れられる定義は 300 個までです。",
+  "errors.code.ONTOLOGY_NO_PUBLISHED_VERSION":
+    "パックには公開バージョンがありません。",
+  "errors.code.ONTOLOGY_VERSION_NOT_PUBLISHED":
+    "選べるのはパックの公開バージョンだけです。",
+  "errors.code.ONTOLOGY_PACK_NOT_ARCHIVED":
+    "データを削除する前にパックをアーカイブしてください。",
+  "errors.code.ONTOLOGY_PACK_IN_USE":
+    "{agents} 個のエージェントがまだこのパックを使っています。先に別のパックを選んでください。",
+  "errors.code.ONTOLOGY_PUBLISH_BLOCKED":
+    "このバージョンには検証エラーが {errorCount} 件あります。公開する前に修正してください。",
+  "errors.code.AUTH_DEVICE_SESSION_INVALID":
+    "このデバイスのセッションは無効か期限切れです。もう一度サインインしてください。",
+  "errors.code.AUTH_FIELDS_REQUIRED": "必須項目を入力してください。",
+  "errors.code.SUBSCRIPTION_CHECKOUT_NOT_FOUND":
+    "チェックアウトが見つかりません。",
+  "errors.code.SUBSCRIPTION_NO_BILLING_ACCOUNT":
+    "管理できる Stripe サブスクリプションがありません。",
+  "errors.code.SUBSCRIPTION_USER_NOT_FOUND": "ユーザーが見つかりません。",
+  "errors.code.SUBSCRIPTION_PAYMENT_NOT_FOUND": "支払いが見つかりません。",
+  "errors.code.SUBSCRIPTION_INVALID_PAYMENT_COMPLETION":
+    "支払い完了の状態が必要です。",
+  "errors.code.USER_SELF_LIFECYCLE_CHANGE":
+    "自分自身を無効化、削除することはできません。",
+  "errors.code.USER_ACCOUNT_INACTIVE":
+    "アカウント自体が無効になっているため、テナントで再有効化できません。",
+  "errors.code.USER_VERIFICATION_REQUIRED":
+    "状態を変更するには、アカウントの確認が必要です。",
+  "errors.code.USER_DEACTIVATE_BEFORE_DELETE":
+    "削除する前にアカウントを無効にしてください。",
+  "errors.code.USER_HAS_RELATED_DATA":
+    "アカウントにはメンバーシップまたは保持データがあります。不要なメンバーシップを外すか、無効のままにしてください。",
+  "errors.code.USER_NOT_FOUND": "ユーザーが見つかりません。",
+  "errors.code.USER_CURRENT_PASSWORD_INVALID":
+    "現在のパスワードが正しくありません。",
+  "errors.code.USER_PASSWORD_REQUIRED": "パスワードを入力してください。",
+  "errors.code.STATISTICS_INVALID_PERIOD":
+    "期間は 7、30、90 日から選んでください。",
+  "errors.code.TENANT_STATUS_ACTION_REQUIRED":
+    "テナントの状態は、専用の有効化・無効化操作で変更してください。",
+  "errors.code.TENANT_NOT_FOUND": "このアドレスに有効なテナントはありません。",
+  "errors.code.TENANT_INVALID_HOST": "ホストが正しくありません。",
+  "errors.code.TENANT_INVALID_TENANT_CONTEXT":
+    "指定されたワークスペースが正しくありません。",
+  "errors.code.TENANT_MEMBERSHIP_REQUIRED":
+    "このワークスペースのメンバーではありません。",
+  "errors.code.TENANT_REGISTRATION_DISABLED":
+    "このプライベートワークスペースでは自己登録が無効です。",
+  "errors.code.TENANT_MANAGEMENT_NOT_FOUND": "テナントが見つかりません。",
+  "errors.code.TENANT_INACTIVE": "テナントは無効になっています。",
+  "errors.code.TENANT_SLUG_ALREADY_EXISTS":
+    "この識別子のテナントはすでにあります。",
+  "errors.code.TENANT_DOMAIN_ALREADY_EXISTS":
+    "このホストはすでにテナントに割り当てられています。",
+  "errors.code.TENANT_DOMAIN_NOT_FOUND": "テナントのドメインが見つかりません。",
+  "errors.code.TENANT_MEMBER_NOT_FOUND": "メンバーシップが見つかりません。",
+  "errors.code.TENANT_MEMBER_ALREADY_EXISTS":
+    "この人はすでにテナントのメンバーです。",
+  "errors.code.TENANT_USER_NOT_FOUND":
+    "このメールアドレスのアカウントはありません。",
+  "errors.code.TENANT_USER_INACTIVE":
+    "メンバーシップを有効にする前に、アカウントが確認済みで有効である必要があります。",
+  "errors.code.AGENT_ACTIONS_INVALID":
+    "アクションタイプは、空でない異なる名前を 100 個までにしてください。",
+  "errors.code.AGENT_ACTION_TYPES_TOO_MANY":
+    "許可できるアクションタイプは最大 {max} 個です。",
+  "errors.code.AGENT_ACTION_TYPE_UNKNOWN":
+    "'{actionType}' は {ontology} v{version} のアクションタイプではありません。",
+  "errors.code.AGENT_AUTOMATION_EVENT_MESSAGE_REQUIRED":
+    "イベントにはメッセージが必要です。",
+  "errors.code.AGENT_AUTOMATION_INITIAL_MESSAGE_REQUIRED":
+    "自動化から実行するには、エージェントに最初のメッセージが必要です。",
+  "errors.code.AGENT_CHAT_ANSWERS_INVALID":
+    "回答は {maxFields} 問まで、各 {maxLength} 文字以内にしてください。",
+  "errors.code.AGENT_CHAT_APPROVALS_DUPLICATE":
+    "待機中の各ツール呼び出しは 1 回だけ判断してください。",
+  "errors.code.AGENT_DEFAULT_MODEL_ONE":
+    "選んだモデルのうち、ちょうど 1 つを既定にしてください。",
+  "errors.code.AGENT_EVALUATION_FUNCTIONS_INVALID":
+    "期待する関数は {functions} のいずれかです。",
+  "errors.code.AGENT_EVALUATION_MODEL_COUNT_INVALID":
+    "エージェントのモデルを 1〜{max} 個選んでください。",
+  "errors.code.AGENT_EVALUATION_MODEL_NOT_OFFERED":
+    "エージェントが提供するモデルを選んでください。",
+  "errors.code.AGENT_EVALUATION_NO_CASES":
+    "スイートを実行する前にケースを追加してください。",
+  "errors.code.AGENT_EVALUATION_PASS_SCORE_INVALID":
+    "合格スコアは 0.1〜1 で、小数点以下 2 桁までです。",
+  "errors.code.AGENT_EVALUATION_PHRASES_INVALID":
+    "期待するフレーズは 20 個まで、各 200 文字以内です。",
+  "errors.code.AGENT_EVALUATION_QUESTION_INVALID":
+    "ケースには 4,000 文字以内の質問が必要です。",
+  "errors.code.AGENT_EVALUATION_RUBRIC_TOO_LONG":
+    "評価基準は 2,000 文字までです。",
+  "errors.code.AGENT_EVALUATION_SUITE_NAME_INVALID":
+    "スイートには 200 文字以内の名前が必要です。",
+  "errors.code.AGENT_EVALUATION_TOO_MANY_CASES":
+    "スイートに入れられるケースは最大 {max} 件です。",
+  "errors.code.AGENT_FUNCTIONS_INVALID":
+    "関数は既知の異なる名前にしてください。",
+  "errors.code.AGENT_GROUP_MEMBER_COUNT_INVALID":
+    "グループには {min}〜{max} 個のエージェントが必要です。",
+  "errors.code.AGENT_GROUP_MEMBER_DUPLICATE":
+    "各エージェントはグループに 1 回だけ参加できます。",
+  "errors.code.AGENT_GROUP_MESSAGE_INVALID":
+    "メッセージは 1〜10,000 文字にしてください。",
+  "errors.code.AGENT_GROUP_NAME_INVALID":
+    "グループ名は 1〜120 文字にしてください。",
+  "errors.code.AGENT_GROUP_TOO_MANY_ATTACHMENTS":
+    "添付できる異なるファイルは最大 {max} 個です。",
+  "errors.code.AGENT_KNOWLEDGE_CONTENT_TYPE_UNSUPPORTED":
+    "この種類のファイルには対応していません。",
+  "errors.code.AGENT_MAX_TOKENS_INVALID":
+    "トークン上限を指定する場合は 0 より大きくしてください。",
+  "errors.code.AGENT_MEMBER_PERMISSIONS_REQUIRED":
+    "権限（またはロール）を指定してください。",
+  "errors.code.AGENT_MEMBER_PERMISSION_UNKNOWN": "不明なエージェント権限です。",
+  "errors.code.AGENT_MODEL_DUPLICATE": "各モデルは 1 回だけ選べます。",
+  "errors.code.AGENT_ONTOLOGIES_REQUIRED":
+    "エージェントのオントロジーを指定してください。空の一覧ですべて外れます。",
+  "errors.code.AGENT_ONTOLOGIES_TOO_MANY":
+    "エージェントが読めるオントロジーは最大 {max} 個です。",
+  "errors.code.AGENT_ONTOLOGY_DUPLICATE": "各オントロジーは 1 回だけ選べます。",
+  "errors.code.AGENT_ONTOLOGY_ID_REQUIRED":
+    "各オントロジーには ID が必要です。",
+  "errors.code.AGENT_PROVIDER_NAME_VOICE_ONLY":
+    "プロバイダーのエージェント名は音声の場合だけ設定できます。",
+  "errors.code.AGENT_PROVIDER_UNSUPPORTED":
+    "このプロバイダーには対応していません。",
+  "errors.code.AGENT_PROVIDER_VERSION_VOICE_ONLY":
+    "プロバイダーのエージェントバージョンは音声の場合だけ設定できます。",
+  "errors.code.AGENT_TEMPERATURE_INVALID": "温度は 0〜2 にしてください。",
+  "errors.code.AGENT_VOICE_CACHED_PRICE_TOO_HIGH":
+    "キャッシュ入力の価格はテキスト入力の価格より高くできません。",
+  "errors.code.AGENT_VOICE_PRICES_INVALID":
+    "音声の価格は 100 万トークンあたり 0〜10,000 USD、小数点以下 8 桁までです。",
+  "errors.code.AGENT_VOICE_PRICES_VOICE_ONLY":
+    "音声の価格は音声の場合だけ設定できます。",
+  "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
+    "キャッシュ入力の価格は入力価格より高くできません。",
+  "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
+    "既存の Microsoft Foundry デプロイの正確な名前を入力してください。",
+  "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":
+    "100 万トークンあたりの入力価格を設定してください。",
+  "errors.code.AI_MODEL_METADATA_SECRET":
+    "メタデータに秘密情報を含めないでください。",
+  "errors.code.AI_MODEL_OUTPUT_PRICE_REQUIRED":
+    "100 万トークンあたりの出力価格を設定してください。",
+  "errors.code.AI_MODEL_PRICE_INVALID":
+    "価格は 100 万トークンあたり 0〜{max} USD にしてください。",
+  "errors.code.AI_MODEL_REASONING_CHAT_ONLY":
+    "推論の強さはチャットモデルにだけ適用されます。",
+  "errors.code.AI_USAGE_RANGE_INVALID":
+    "利用レポートの期間は 367 日以内で、開始日を終了日より前にしてください。",
+  "errors.code.AUDIT_LOG_DATE_RANGE_INVALID":
+    "終了日を開始日より前にしないでください。",
+  "errors.code.BILLING_BUDGET_INVALID":
+    "利用枠は 0.01〜10,000 USD、小数点以下 4 桁までです。",
+  "errors.code.BILLING_CAMPAIGN_END_REQUIRED":
+    "キャンペーンには終了日が必要です。",
+  "errors.code.BILLING_CAMPAIGN_NO_CODE":
+    "キャンペーンは自動的に適用され、コードはありません。",
+  "errors.code.BILLING_COUPON_CODE_INVALID":
+    "クーポンコードは英数字・'-'・'_' の 3〜32 文字で、英字か数字で始めてください。",
+  "errors.code.BILLING_GRANT_ACCOUNT_REQUIRED":
+    "ユーザー ID またはメールアドレスでアカウントを選んでください。",
+  "errors.code.BILLING_GRANT_AMOUNT_INVALID":
+    "受領額は 0 以上、小数点以下 2 桁までです。",
+  "errors.code.BILLING_GRANT_CURRENCY_INVALID":
+    "USD または VND を使ってください。",
+  "errors.code.BILLING_GRANT_EXPIRY_INVALID":
+    "支払い済み期限は未来の日付で、{years} 年以内にしてください。",
+  "errors.code.BILLING_GRANT_EXPIRY_REQUIRED":
+    "プランの支払い済み期限を選んでください。",
+  "errors.code.BILLING_GRANT_REASON_INVALID":
+    "手動でプランを設定する理由を書いてください（3〜{max} 文字）。",
+  "errors.code.BILLING_LIMITS_REQUIRED": "利用上限を入力してください。",
+  "errors.code.BILLING_LONG_PRICE_TOO_HIGH":
+    "6 か月・12 か月の価格はすべて {max} USD 以下にしてください。",
+  "errors.code.BILLING_MONTHLY_PRICE_INVALID":
+    "月額料金は {min}〜{max} USD、小数点以下 2 桁までです。",
+  "errors.code.BILLING_MULTIPLIERS_INCOMPLETE":
+    "Free・Max・Ultra の倍率をそれぞれ 1 回ずつ指定してください。Pro を送る場合は 1 のままです。",
+  "errors.code.BILLING_MULTIPLIER_INVALID":
+    "倍率は {min}〜{max}、小数点以下 2 桁までです。",
+  "errors.code.BILLING_PLANS_INCOMPLETE":
+    "3 つのプランをそれぞれ 1 回ずつ指定してください。",
+  "errors.code.BILLING_PLAN_ONE_ENABLED":
+    "少なくとも 1 つのプランを有効にしてください。",
+  "errors.code.BILLING_PROMOTION_END_BEFORE_START":
+    "終了は開始より後にしてください。",
+  "errors.code.BILLING_PROMOTION_PLANS_REQUIRED":
+    "少なくとも 1 つのプランを選んでください。",
+  "errors.code.BILLING_TAX_REQUIRED": "税の設定を入力してください。",
+  "errors.code.BILLING_TIERS_INCOMPLETE":
+    "Pro・Max・Ultra をそれぞれ 1 回ずつ指定してください。",
+  "errors.code.BILLING_TIER_ONE_ON_SALE":
+    "少なくとも 1 つの有料プランを販売中にしてください。",
+  "errors.code.BILLING_VAT_INVALID": "VAT は 0〜{max}% にしてください。",
+  "errors.code.BILLING_VND_RATE_INVALID":
+    "VND レートは {min}〜{max}、小数点以下 2 桁までです。",
+  "errors.code.BILLING_WEEKLY_BELOW_SESSION":
+    "週の利用枠はセッションの利用枠以上にしてください。",
+  "errors.code.CONTENT_TRANSLATION_KEYS_DUPLICATE":
+    "キーは重複しないようにしてください。",
+  "errors.code.CONTENT_TRANSLATION_KEY_REQUIRED":
+    "各テキストにはキーが必要です。",
+  "errors.code.CONTENT_TRANSLATION_NOTHING": "翻訳するものがありません。",
+  "errors.code.CONTENT_TRANSLATION_SOURCE_REQUIRED":
+    "翻訳元の言語を選んでください。",
+  "errors.code.CONTENT_TRANSLATION_TARGETS_REQUIRED":
+    "翻訳先の言語を選んでください。",
+  "errors.code.CONTENT_TRANSLATION_TOO_LONG":
+    "内容が長すぎて一度に翻訳できません。",
+  "errors.code.CONTENT_TRANSLATION_TOO_MANY":
+    "一度に翻訳できるテキストは {max} 件までです。",
+  "errors.code.CRON_DAY_OF_MONTH_OUT_OF_RANGE":
+    "日は {min}〜{max} にしてください。",
+  "errors.code.CRON_DAY_OF_MONTH_STEP_INVALID":
+    "日の間隔 '{step}' は正の数ではありません。",
+  "errors.code.CRON_DAY_OF_MONTH_VALUE_INVALID":
+    "日の値 '{value}' が正しくありません。",
+  "errors.code.CRON_DAY_OF_WEEK_OUT_OF_RANGE":
+    "曜日は {min}〜{max} にしてください。",
+  "errors.code.CRON_DAY_OF_WEEK_STEP_INVALID":
+    "曜日の間隔 '{step}' は正の数ではありません。",
+  "errors.code.CRON_DAY_OF_WEEK_VALUE_INVALID":
+    "曜日の値 '{value}' が正しくありません。",
+  "errors.code.CRON_FIELD_COUNT":
+    "スケジュールは 5 つの項目（分 時 日 月 曜日）で指定します（{timeZone}）。",
+  "errors.code.CRON_HOUR_OUT_OF_RANGE": "時は {min}〜{max} にしてください。",
+  "errors.code.CRON_HOUR_STEP_INVALID":
+    "時の間隔 '{step}' は正の数ではありません。",
+  "errors.code.CRON_HOUR_VALUE_INVALID":
+    "時の値 '{value}' が正しくありません。",
+  "errors.code.CRON_MINUTE_OUT_OF_RANGE": "分は {min}〜{max} にしてください。",
+  "errors.code.CRON_MINUTE_STEP_INVALID":
+    "分の間隔 '{step}' は正の数ではありません。",
+  "errors.code.CRON_MINUTE_VALUE_INVALID":
+    "分の値 '{value}' が正しくありません。",
+  "errors.code.CRON_MONTH_OUT_OF_RANGE": "月は {min}〜{max} にしてください。",
+  "errors.code.CRON_MONTH_STEP_INVALID":
+    "月の間隔 '{step}' は正の数ではありません。",
+  "errors.code.CRON_MONTH_VALUE_INVALID":
+    "月の値 '{value}' が正しくありません。",
+  "errors.code.CRON_TOO_FREQUENT":
+    "スケジュールの実行間隔は最短 {minutes} 分です。",
+  "errors.code.EMAIL_CAMPAIGN_AUDIENCE_TOO_LARGE":
+    "部署は 500、人は 500 までです。それ以上は「全員」を使ってください。",
+  "errors.code.EMAIL_CAMPAIGN_DEPARTMENT_NOT_FOUND":
+    "選んだ部署がこのワークスペースにありません。",
+  "errors.code.EMAIL_CAMPAIGN_KIND_INVALID":
+    "プロモーションかお知らせを選んでください。",
+  "errors.code.EMAIL_CAMPAIGN_NAME_REQUIRED":
+    "キャンペーンに名前を付けてください。",
+  "errors.code.EMAIL_CAMPAIGN_NAME_TOO_LONG":
+    "名前は 200 文字以内にしてください。",
+  "errors.code.EMAIL_CAMPAIGN_PERSON_NOT_MEMBER":
+    "選んだ人がこのワークスペースのメンバーではありません。",
+  "errors.code.EMAIL_CAMPAIGN_TEST_NOT_SENT":
+    "テストメールは送信されませんでした（{reason}）。",
+  "errors.code.EMAIL_CAMPAIGN_TEST_RATE_LIMITED":
+    "ワークスペースが 1 分あたりのメール上限に達しました。1 分後にもう一度お試しください。",
+  "errors.code.EMAIL_CODE_EXPIRED": "確認コードの期限が切れています。",
+  "errors.code.EMAIL_CODE_TEMPLATE_UNKNOWN":
+    "ワンタイムコード用のメールテンプレートが不明です。",
+  "errors.code.EMAIL_LAYOUT_BODY_ONCE":
+    "レイアウトには {slot} をちょうど 1 回入れてください。",
+  "errors.code.EMAIL_LAYOUT_EMPTY": "レイアウトが空です。",
+  "errors.code.EMAIL_LAYOUT_NOTE_TOO_LONG":
+    "メモは 200 文字以内にしてください。",
+  "errors.code.EMAIL_LAYOUT_TOO_LONG":
+    "レイアウトは 100,000 文字以内にしてください。",
+  "errors.code.EMAIL_LAYOUT_UNKNOWN_SLOT":
+    "{slot} はレイアウトの差し込み位置ではありません。",
+  "errors.code.EMAIL_SETTINGS_ACCENT_COLOR_INVALID":
+    "アクセントカラーは #rrggbb の形式で入力してください。",
+  "errors.code.EMAIL_SETTINGS_EMAIL_INVALID":
+    "有効なメールアドレスを入力してください。",
+  "errors.code.EMAIL_SETTINGS_FOOTER_TOO_LONG":
+    "フッターは 500 文字以内にしてください。",
+  "errors.code.EMAIL_SETTINGS_LOCAL_PART_INVALID":
+    "@ の前は英字・数字・ドット・- _ + だけ使えます。",
+  "errors.code.EMAIL_SETTINGS_RATE_INVALID":
+    "1 分あたり 1〜1,000 通にしてください。",
+  "errors.code.EMAIL_SETTINGS_REPLY_TO_INVALID":
+    "有効な返信先アドレスを入力してください。",
+  "errors.code.EMAIL_SETTINGS_RETENTION_INVALID":
+    "ログの保存期間は 7〜730 日にしてください。",
+  "errors.code.EMAIL_SETTINGS_SENDER_ADDRESS_INCOMPLETE":
+    "送信元アドレスは両方の部分を入力するか、どちらも空にしてください。",
+  "errors.code.EMAIL_SETTINGS_SENDER_DOMAIN_INVALID":
+    "このサーバーで使える送信ドメインを選んでください。",
+  "errors.code.EMAIL_SETTINGS_SENDER_NAME_TOO_LONG":
+    "送信者名は 100 文字以内にしてください。",
+  "errors.code.EMAIL_SETTINGS_SUPPORT_EMAIL_INVALID":
+    "有効なサポートアドレスを入力してください。",
+  "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_INVALID":
+    "有効なテスト用アドレスを入力してください。",
+  "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_REQUIRED":
+    "テストモードには、すべてのメールの送信先アドレスが必要です。",
+  "errors.code.EMAIL_SUPPRESSION_NOTE_TOO_LONG":
+    "メモは 500 文字以内にしてください。",
+  "errors.code.EMAIL_TEMPLATE_LANGUAGES_REQUIRED":
+    "翻訳先の言語を選んでください。",
+  "errors.code.EMAIL_TEMPLATE_MISSING_VARIABLE":
+    "メールには {variable} を含めてください。",
+  "errors.code.EMAIL_TEMPLATE_NAME_INVALID":
+    "テンプレート名は 1〜200 文字にしてください。",
+  "errors.code.EMAIL_TEMPLATE_UNKNOWN_VARIABLE":
+    "{variable} はこのメールの変数ではありません。",
+  "errors.code.HELP_ARTICLE_BODY_TOO_LONG":
+    "本文は言語ごとに {max} 文字までです。",
+  "errors.code.HELP_ARTICLE_CONTENT_REQUIRED":
+    "少なくとも英語かベトナム語のタイトルと本文を書いてください。",
+  "errors.code.HELP_ARTICLE_SLUG_INVALID":
+    "アドレスには小文字・数字・単独のハイフンを使ってください。",
+  "errors.code.HELP_ARTICLE_SUMMARY_TOO_LONG":
+    "概要は言語ごとに {max} 文字までです。",
+  "errors.code.HELP_ARTICLE_TITLE_TOO_LONG":
+    "タイトルは言語ごとに {max} 文字までです。",
+  "errors.code.JOB_INVALID_CRON": "スケジュールが正しくありません。",
+  "errors.code.NAVIGATION_GROUP_EMPTY":
+    "各グループには少なくとも 1 ページが必要です。",
+  "errors.code.NAVIGATION_GROUP_ID_INVALID":
+    "各グループには固有の ID（英字・数字・ハイフン）が必要です。",
+  "errors.code.NAVIGATION_GROUP_NAME_REQUIRED":
+    "各グループには名前が必要です。",
+  "errors.code.NAVIGATION_GROUP_NAME_TOO_LONG":
+    "グループ名は {max} 文字以内にしてください。",
+  "errors.code.NAVIGATION_GROUP_NAME_UNKNOWN": "不明なグループ名です。",
+  "errors.code.NAVIGATION_GROUP_TOO_MANY_PAGES":
+    "グループに入れられるページは最大 {max} 個です。",
+  "errors.code.NAVIGATION_PAGE_ADDRESS_INVALID":
+    'ページのアドレスは 1 つの "/" で始めてください。',
+  "errors.code.NAVIGATION_PAGE_IN_TWO_GROUPS":
+    "各ページは 1 つのグループにしか入れられません。",
+  "errors.code.NAVIGATION_TOO_MANY_GROUPS":
+    "メニューのグループは最大 {max} 個です。",
+  "errors.code.ONTOLOGY_ACTION_CRITERION_FAILED": "{message}",
+  "errors.code.ONTOLOGY_ACTION_NEEDS_CONFIRMATION":
+    "'{action}' は確認が必要なため、自動化では実行できません。",
+  "errors.code.ONTOLOGY_ACTION_NOT_ALLOWED_FOR_AGENT":
+    "'{actionType}' はこのエージェントが提案できるアクションではありません。アクション: {allowed}。",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_AMBIGUOUS":
+    "'{key}' は {objectTypes} です。'{parameter}' は 1 つのオブジェクトを指定してください。",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_EXISTS":
+    "{objectType} '{key}' はすでにあります。",
+  "errors.code.ONTOLOGY_ACTION_OBJECT_NOT_FOUND":
+    "'{parameter}' の {objectType} '{key}' が見つかりません。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETERS_NOT_OBJECT":
+    "パラメーターは、名前と値の JSON オブジェクトにしてください。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_INVALID": "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_NOT_ALLOWED":
+    "'{parameter}' は {allowed} のいずれかにしてください。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_REQUIRED":
+    "'{parameter}'（{apiName}）は必須です。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_TAKES_KEY":
+    "'{parameter}'（{apiName}）は {objectType} のキーを文字列で受け取ります。オブジェクトではありません。",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_VIOLATION": "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_EMPTY":
+    "'{property}' は空にできません。",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_INVALID": "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_VIOLATION": "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_SYSTEM_SOURCE_READ_ONLY":
+    "システムソース '{source}' は編集できません。",
+  "errors.code.ONTOLOGY_ACTION_UNKNOWN_PARAMETER":
+    "不明なパラメーター '{parameter}' です。パラメーター: {parameters}。",
+  "errors.code.ONTOLOGY_AUTOMATION_NOT_FOUND":
+    "'{automation}' は公開バージョンの自動化ではありません。",
+  "errors.code.ONTOLOGY_AUTOMATION_NOT_SCHEDULED":
+    "今すぐ実行できるのはスケジュールの自動化だけです。その他はオブジェクトやアクションから始まります。",
+  "errors.code.ONTOLOGY_BINDING_COLUMNS_FAILED":
+    "{objectType}（{source}）: {problem}",
+  "errors.code.ONTOLOGY_BINDING_COLUMN_MISSING":
+    "{objectType}（{source}）: データベースに列 '{column}' がありません。列: {columns}。",
+  "errors.code.ONTOLOGY_CREDENTIAL_HEADER_INVALID":
+    "認証ヘッダーは HTTP ヘッダー名にしてください。",
+  "errors.code.ONTOLOGY_CREDENTIAL_NAME_INVALID":
+    "名前は camelCase の API 名にしてください（例: erp）。",
+  "errors.code.ONTOLOGY_CREDENTIAL_REFERENCE_INVALID":
+    "認証情報の参照は Connectors:Erp:ApiKey のような設定キー（Key Vault に保存）で、秘密情報そのものではありません。",
+  "errors.code.ONTOLOGY_DATABASE_ERROR":
+    "データベース '{database}' の応答: {detail}",
+  "errors.code.ONTOLOGY_DATABASE_NOT_CONFIGURED":
+    "このサーバーではデータベースソースが設定されていません。",
+  "errors.code.ONTOLOGY_DATABASE_READ_ONLY":
+    "データベースが変更を拒否しました。オントロジーの読み取りは読み取り専用です。",
+  "errors.code.ONTOLOGY_DATABASE_TABLE_COUNT_INVALID":
+    "テーブルを 1〜{max} 個選んでください。",
+  "errors.code.ONTOLOGY_DATABASE_TABLE_UNKNOWN":
+    "データベースにテーブル '{table}' がありません。",
+  "errors.code.ONTOLOGY_DATABASE_TIMEOUT":
+    "データベースの処理が {seconds} 秒を超えました。フィルターで条件を絞ってください。",
+  "errors.code.ONTOLOGY_DATABASE_UNAVAILABLE":
+    "データベース '{database}' はこの組織では使えません。管理者に設定を依頼してください。",
+  "errors.code.ONTOLOGY_DATABASE_UNREACHABLE":
+    "データベース '{database}' に接続できませんでした。",
+  "errors.code.ONTOLOGY_DATA_FILE_INVALID":
+    "10 MiB 以下の .xlsx または .csv ファイルを選んでください。",
+  "errors.code.ONTOLOGY_DEFINITION_KIND_UNKNOWN": "不明な定義の種類です。",
+  "errors.code.ONTOLOGY_FILES_TOO_LARGE":
+    "オントロジーファイルが 2 MiB を超えています。",
+  "errors.code.ONTOLOGY_FILE_NOT_OBJECT":
+    "オントロジーファイルは JSON オブジェクトにしてください。",
+  "errors.code.ONTOLOGY_FILE_UNREADABLE":
+    "オントロジーファイルを読めませんでした: {detail}",
+  "errors.code.ONTOLOGY_IMPORTS_ITSELF":
+    "パックは自分自身をインポートできません。",
+  "errors.code.ONTOLOGY_IMPORT_NAME_INVALID":
+    "'{name}' はパックの API 名ではありません。",
+  "errors.code.ONTOLOGY_INTEGRATION_DESCRIPTION_TOO_LONG": "説明が長すぎます。",
+  "errors.code.ONTOLOGY_INTEGRATION_HOST_INVALID":
+    "api.example.com のようなホスト名を、スキームやパスなしで入力してください。",
+  "errors.code.ONTOLOGY_INTEGRATION_NAME_INVALID":
+    "名前は camelCase の API 名にしてください（例: erpOrders）。",
+  "errors.code.ONTOLOGY_MAPPING_INVALID":
+    "データのマッピングが正しくありません: {detail}",
+  "errors.code.ONTOLOGY_MODEL_BEFORE_MAPPING":
+    "マッピングの前にオントロジーモデル（.ttl）をアップロードしてください。",
+  "errors.code.ONTOLOGY_MODEL_FILE_INVALID":
+    "2 MiB 以下の .ttl ファイルを選んでください。",
+  "errors.code.ONTOLOGY_MODEL_FIRST":
+    "先にオントロジーモデル（.ttl）をアップロードしてください。",
+  "errors.code.ONTOLOGY_MODEL_INVALID":
+    "モデルにエラーが {count} 件あります: {issues}",
+  "errors.code.ONTOLOGY_MODEL_MISSING": "オントロジーモデルがありません。",
+  "errors.code.ONTOLOGY_MODEL_UNREADABLE":
+    "保存されたオントロジーモデルを読めませんでした。もう一度アップロードしてください。",
+  "errors.code.ONTOLOGY_NOTES_TOO_LONG": "メモが 2,000 文字を超えています。",
+  "errors.code.ONTOLOGY_NO_LUMORA_DEFAULT":
+    "このオントロジーには Lumora の既定がありません。",
+  "errors.code.ONTOLOGY_PLAN_ALREADY_LINKED":
+    "{from} と {to} はすでにリンクされています。",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_FAILED": "{function}: {problem}",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_VALUE_INVALID":
+    "{function}: '{property}': {problem}",
+  "errors.code.ONTOLOGY_PLAN_LINK_OBJECTS_REQUIRED":
+    "リンクの両方のオブジェクトが必要です。",
+  "errors.code.ONTOLOGY_PLAN_LINK_PROPERTY_REQUIRED":
+    "{from} と {to} をリンクするには '{property}' が必要です。",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED":
+    "{from} と {to} はリンクされていません。",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED_TO":
+    "{to} は {from} にリンクされていません。",
+  "errors.code.ONTOLOGY_PLAN_PARAMETER_REQUIRED":
+    "このアクションには '{parameter}' が必要です。",
+  "errors.code.ONTOLOGY_PLAN_PROPERTY_REQUIRED":
+    "{objectType} を作成するには '{property}' が必要です。",
+  "errors.code.ONTOLOGY_PLAN_RULE_KIND_UNKNOWN": "不明なルールの種類です。",
+  "errors.code.ONTOLOGY_QUERY_AGGREGATE_NEEDS_NUMBER":
+    "{function} には '{objectType}' の数値プロパティが必要です。",
+  "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_INVALID":
+    "'{value}' は '{property}' の有効な {valueKind} 値ではありません。",
+  "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_REQUIRED":
+    "'{property}' のフィルターには値が必要です。",
+  "errors.code.ONTOLOGY_QUERY_GROUP_BY_INVALID":
+    "'{property}' は '{objectType}' の単一値プロパティではありません。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_AVERAGE":
+    "インターフェース全体では平均を使えません。合計と件数を使ってください。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_LINKS":
+    "リンクはインターフェース '{interface}' ではなく、オブジェクトタイプからたどります。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_NO_PAGES":
+    "インターフェースのクエリにはページがありません。フィルターで絞ってください。",
+  "errors.code.ONTOLOGY_QUERY_INTERFACE_PROPERTY_UNKNOWN":
+    "'{property}' はインターフェース '{interface}' のプロパティではありません。プロパティ: {properties}。",
+  "errors.code.ONTOLOGY_QUERY_IN_VALUES_INVALID":
+    "In には 1〜{max} 個の値の一覧が必要です。",
+  "errors.code.ONTOLOGY_QUERY_LINK_NO_FOREIGN_KEY":
+    "リンク '{link}' には外部キーのプロパティがないため、たどれません。",
+  "errors.code.ONTOLOGY_QUERY_LINK_NO_JOIN_TYPE":
+    "多対多リンク '{link}' には結合タイプがないため、たどれません。",
+  "errors.code.ONTOLOGY_QUERY_LINK_UNKNOWN":
+    "'{link}' は '{objectType}' のリンクではありません。リンク: {links}。",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_NOT_APPLICABLE":
+    "{operator} は '{property}'（{valueKind}）には使えません。",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_UNKNOWN": "不明な演算子です。",
+  "errors.code.ONTOLOGY_QUERY_PROPERTY_UNKNOWN":
+    "'{property}' は '{objectType}' のプロパティではありません。プロパティ: {properties}。",
+  "errors.code.ONTOLOGY_QUERY_SORT_LIST":
+    "'{property}' は一覧のため並べ替えできません。",
+  "errors.code.ONTOLOGY_QUERY_TYPE_UNKNOWN":
+    "'{objectType}' はこのパックのオブジェクトタイプではありません。タイプ: {objectTypes}。",
+  "errors.code.ONTOLOGY_SHARED_DATABASE_NO_TENANT_COLUMN":
+    "'{objectType}' は共有データベースを読みますが、テナント列が指定されていません。",
+  "errors.code.ONTOLOGY_SHARE_DEPARTMENT_INVALID":
+    "追加できるのはこの組織の部署だけです。",
+  "errors.code.ONTOLOGY_SHARE_NOT_MEMBER":
+    "追加できるのはこの組織の有効なメンバーだけです。",
+  "errors.code.ONTOLOGY_SHARE_OWNER_FIXED":
+    "オーナーはすべての権限を持ち、変更できません。",
+  "errors.code.ONTOLOGY_SHARE_PERMISSION_UNKNOWN":
+    "不明な権限です。{permissions} を使ってください。",
+  "errors.code.ONTOLOGY_SHARE_SELF": "自分のアクセス権は変更できません。",
+  "errors.code.ONTOLOGY_SOURCE_FILE_NAME_INVALID":
+    "名前が 300 文字以内の .xlsx または .csv ファイルをアップロードしてください。",
+  "errors.code.ONTOLOGY_SOURCE_FILE_SIZE_INVALID":
+    "ソースファイルは 1 バイト〜10 MiB にしてください。",
+  "errors.code.ONTOLOGY_SOURCE_FILE_TYPE_MISMATCH":
+    "ファイルの内容が種類と一致しません。",
+  "errors.code.ONTOLOGY_SOURCE_KIND_NOT_CONNECTED":
+    "{sourceKind} ソースはまだ接続されていません。",
+  "errors.code.ONTOLOGY_SPEC_TOO_LONG": "運用仕様が {max} 文字を超えています。",
+  "errors.code.ONTOLOGY_SYSTEM_SOURCE_UNAVAILABLE":
+    "システムソース '{source}' は利用できません。",
+  "errors.code.ONTOLOGY_THREAD_TITLE_ONLY":
+    "変更できるのはスレッドのタイトルだけです。",
+  "errors.code.ONTOLOGY_TOO_MANY_IMPORTS":
+    "パックがインポートできるのは最大 {max} 個です。",
+  "errors.code.ONTOLOGY_TTL_INVALID":
+    "Turtle ファイルを読めませんでした: {detail}",
+  "errors.code.ONTOLOGY_TTL_NAME_INVALID":
+    "名前が 300 文字以内の Turtle ファイル（.ttl）をアップロードしてください。",
+  "errors.code.ONTOLOGY_TTL_NOT_UTF8":
+    "ファイルが UTF-8 テキストではありません。",
+  "errors.code.ONTOLOGY_TTL_SIZE_INVALID":
+    "オントロジーファイルは 1 バイト〜2 MiB にしてください。",
+  "errors.code.ONTOLOGY_TYPE_NOT_BOUND":
+    "'{objectType}' にはデータソースがないため、オブジェクトを読めません。",
+  "errors.code.OUTBOUND_HOST_NOT_ALLOWED":
+    "'{host}' はテナントの許可ホスト一覧にありません。",
+  "errors.code.OUTBOUND_URL_HAS_CREDENTIALS":
+    "認証情報は URL ではなく、コネクタの認証情報の参照に入れてください。",
+  "errors.code.OUTBOUND_URL_NOT_ABSOLUTE": "絶対 URL を入力してください。",
+  "errors.code.OUTBOUND_URL_NOT_HTTPS":
+    "HTTPS を使ってください（HTTP はローカルのループバックホストのみ）。",
+  "errors.code.SESSION_INPUT_NOT_DATE":
+    "{label}: 日付（YYYY-MM-DD）を入力してください。",
+  "errors.code.SESSION_INPUT_NOT_NUMBER": "{label}: 数値を入力してください。",
+  "errors.code.SESSION_INPUT_NOT_YES_NO":
+    "{label}: はい か いいえ を選んでください。",
+  "errors.code.SESSION_INPUT_REQUIRED": "{label} を入力してください。",
+  "errors.code.SESSION_INPUT_TEXT_INVALID":
+    "{label}: 1 行で {max} 文字以内にしてください。",
+  "errors.code.SESSION_INPUT_UNKNOWN":
+    "エージェントに入力 '{input}' はありません。",
+  "errors.code.SKILL_GITHUB_ADDRESS_INVALID":
+    "https://github.com/owner/repository/tree/main/skills/name のような GitHub アドレスを使ってください。",
+  "errors.code.SKILL_GITHUB_BAD_RESPONSE":
+    "GitHub が JSON 以外の応答を返しました。",
+  "errors.code.SKILL_GITHUB_FILE_TOO_LARGE": "ファイルが大きすぎます。",
+  "errors.code.SKILL_GITHUB_LIST_FAILED":
+    "リポジトリのファイル一覧を取得できませんでした。",
+  "errors.code.SKILL_GITHUB_NOTHING_FOUND":
+    "SKILL.md を含むフォルダーが見つかりませんでした。",
+  "errors.code.SKILL_GITHUB_NOT_FOUND":
+    "そのリポジトリ、ブランチ、フォルダーが見つかりません（非公開の可能性があります）。",
+  "errors.code.SKILL_GITHUB_RATE_LIMITED":
+    "GitHub はサインインなしの読み取り回数を制限しています。1 時間後にもう一度試すか、.zip をアップロードしてください。",
+  "errors.code.SKILL_GITHUB_REFUSED":
+    "GitHub がリクエストを拒否しました（{status}）。",
+  "errors.code.SKILL_GITHUB_TIMEOUT": "GitHub が時間内に応答しませんでした。",
+  "errors.code.SKILL_GITHUB_TOO_MANY_FILES":
+    "フォルダーのファイルが多すぎます。1 つのスキルのフォルダーを選んでください。",
+  "errors.code.SKILL_GITHUB_UNREACHABLE": "GitHub に接続できませんでした。",
+  "errors.code.SKILL_PACKAGE_DAMAGED":
+    "アーカイブが壊れています。展開すると申告より大きくなるファイルがあります。",
+  "errors.code.SKILL_PACKAGE_NOT_ZIP":
+    "ファイルが zip アーカイブではありません。",
+  "errors.code.SKILL_PACKAGE_TOO_LARGE":
+    "アーカイブを展開すると 40 MB を超えます。",
+  "errors.code.SKILL_PACKAGE_TOO_MANY_FILES":
+    "アーカイブのファイルが多すぎます。",
+  "errors.code.SUPPORT_ASSIGNEE_NOT_HANDLER":
+    "この人はこのワークスペースのサポート担当ではありません。",
+  "errors.code.SUPPORT_ASSIGN_ONE_HANDLER":
+    "人か部署のどちらか一方を選んでください。",
+  "errors.code.SUPPORT_BODY_REQUIRED": "サポートが必要な内容を書いてください。",
+  "errors.code.SUPPORT_DEPARTMENT_NOT_FOUND":
+    "この部署はこのワークスペースにありません。",
+  "errors.code.SUPPORT_MESSAGE_REQUIRED": "メッセージを入力してください。",
+  "errors.code.SUPPORT_ROUTING_DUPLICATE_TOPIC":
+    "各トピックに設定できるルールは 1 つです。",
+  "errors.code.SUPPORT_ROUTING_HANDLER_REQUIRED":
+    "ルールには人か部署が必要です。",
+  "errors.code.SUPPORT_ROUTING_UNKNOWN_TOPIC": "不明なトピックです。",
+  "errors.code.SUPPORT_SUBJECT_REQUIRED": "件名を入力してください。",
+  "errors.code.TENANT_COLOR_INVALID":
+    "色は #35695F のような 6 桁の 16 進数で入力してください。",
+  "errors.code.TENANT_DOMAIN_HOST_INVALID":
+    "有効なドメインまたはホスト名を入力してください。",
+  "errors.code.TENANT_DOMAIN_PRIMARY_INACTIVE":
+    "無効なホストはメインドメインにできません。",
+  "errors.code.TENANT_HOST_DUPLICATE": "各ホスト名は 1 回だけ指定できます。",
+  "errors.code.TENANT_HOST_INVALID":
+    "各ホスト名は有効なドメインまたはホストにしてください。",
+  "errors.code.TENANT_LANGUAGE_INVALID": "対応している言語から選んでください。",
+  "errors.code.TENANT_MEMBER_DEFAULT_INACTIVE":
+    "既定のテナントにできるのは有効なメンバーシップだけです。",
+  "errors.code.TENANT_MEMBER_STATUS_INVALID":
+    "メンバーシップの状態は「招待済み」「有効」「停止」のいずれかです。",
+  "errors.code.TENANT_SLUG_INVALID":
+    "識別子には英字・数字・単独のハイフンを使えます。",
+  "errors.code.TENANT_TOO_MANY_HOSTS":
+    "テナントは最大 {max} 個のホスト名で開始できます。",
+  "errors.code.AI_TRANSLATION_FAILED":
+    "翻訳を完了できませんでした。少し待ってからもう一度お試しください。",
+  "errors.code.AI_TRANSLATOR_NOT_ASSIGNED":
+    "コンテンツを翻訳するエージェントがまだありません。設定 › エージェントで「コンテンツ翻訳」に割り当ててください。",
+  "errors.code.BILLING_CARD_DISABLED":
+    "このワークスペースではカード払いが無効です。別の支払い方法を選んでください。",
+  "errors.code.BILLING_CHANGE_NEEDS_TRANSFER":
+    "このプランは銀行振込で支払われました。アップグレードも銀行振込でお支払いください。",
+  "errors.code.BILLING_CHANGE_PAYMENT_FAILED":
+    "カードに請求できなかったため、プランは変更されていません。カードを更新してもう一度お試しください。",
+  "errors.code.BILLING_CHECKOUT_EXPIRED":
+    "このチェックアウトは期限切れです。新しく始めてください。",
+  "errors.code.BILLING_COUPON_CODE_TAKEN":
+    "このコードは別のプロモーションで使われています。",
+  "errors.code.BILLING_COUPON_REJECTED":
+    "このクーポンはこのプランには使えません。確認するか削除してください。",
+  "errors.code.BILLING_GRANT_NOT_MEMBER":
+    "このアカウントは現在のテナントのメンバーではないため、ここにはプランがありません。",
+  "errors.code.BILLING_GRANT_STRIPE_ACTIVE":
+    "このアカウントは有効な Stripe サブスクリプションで支払っています。手動でプランを設定する前に Stripe で解約してください。",
+  "errors.code.BILLING_NOT_CONFIGURED":
+    "このサーバーではカード払いがまだ設定されていません。管理者にお問い合わせください。",
+  "errors.code.BILLING_NO_ACTIVE_PLAN":
+    "変更できる有料プランがありません。プランを選んでください。",
+  "errors.code.BILLING_PERIOD_CHANGE_UNSUPPORTED":
+    "下位プランでも請求期間は変わりません。短い期間で支払うには、今の期間が終わったら解約して再登録してください。",
+  "errors.code.BILLING_PLAN_UNAVAILABLE":
+    "このプランは現在提供されていません。",
+  "errors.code.BILLING_PLAN_UNCHANGED": "これはすでに現在のプランです。",
+  "errors.code.BILLING_PROMOTION_IN_USE":
+    "このプロモーションは支払いで使われています。削除せずに無効にしてください。",
+  "errors.code.BILLING_PROVIDER_UNAVAILABLE":
+    "決済サービスは現在利用できません。しばらくしてからお試しください。",
+  "errors.code.BILLING_SUBSCRIPTION_EXISTS":
+    "別のサブスクリプションを始める前に、既存のものを管理してください。",
+  "errors.code.BILLING_TENANT_SETTINGS_MISSING":
+    "このテナントはプラットフォームの請求設定を使っています。先にこのテナント用に設定してください。",
+  "errors.code.BILLING_TRANSFER_CLOSED": "この振込はもう保留中ではありません。",
+  "errors.code.BILLING_TRANSFER_UNAVAILABLE":
+    "現在、銀行振込は利用できません。カードで支払うか、後でもう一度お試しください。",
+  "errors.code.CHANNEL_ALREADY_CONNECTED":
+    "このボットまたはページはすでにエージェントに接続されています。",
+  "errors.code.CHANNEL_DEPARTMENT_NOT_FOUND": "部署が見つかりません。",
+  "errors.code.CHANNEL_EMPTY_TEXT": "メッセージを入力してください。",
+  "errors.code.CHANNEL_INVALID_KIND":
+    "Telegram または Messenger を選んでください。",
+  "errors.code.CHANNEL_INVALID_QUERY": "フィルターが正しくありません。",
+  "errors.code.CHANNEL_NOT_CONFIGURED":
+    "このチャネルはサーバーでまだ設定されていません。管理者にお問い合わせください。",
+  "errors.code.CHANNEL_PAGE_REQUIRED": "ページ ID を入力してください。",
+  "errors.code.CHANNEL_REPLY_WINDOW_CLOSED":
+    "Messenger では、お客様の最後のメッセージから 24 時間以内しか返信できません。",
+  "errors.code.CHANNEL_SEND_FAILED":
+    "メッセージを送信できませんでした。もう一度お試しください。",
+  "errors.code.CHANNEL_TEXT_TOO_LONG": "メッセージが長すぎます。",
+  "errors.code.CHANNEL_TOKEN_REJECTED":
+    "アプリがこのトークンを受け付けませんでした。確認してもう一度お試しください。",
+  "errors.code.CHANNEL_TOKEN_REQUIRED": "トークンを入力してください。",
+  "errors.code.CHANNEL_WEBHOOK_FAILED":
+    "アプリが Webhook を受け付けませんでした。少し待ってからもう一度お試しください。",
+  "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":
+    "一部の人はすでに別の部署に所属しています。異動させてください。",
+  "errors.code.DEPARTMENT_SELF_JOIN":
+    "部署への追加は別の管理者に依頼してください。",
+  "errors.code.EMAIL_ALREADY_SUPPRESSED":
+    "このアドレスはすでにリストにあります。",
+  "errors.code.EMAIL_DELIVERY_NOT_CONFIGURED":
+    "このサーバーではメール送信が設定されていないため、テストを送れません。",
+  "errors.code.EMAIL_RATE_LIMITED":
+    "このワークスペースは 1 分あたりのメール上限に達しました。1 分後にもう一度お試しください。",
+  "errors.code.HELP_ARTICLE_INCOMPLETE":
+    "公開する前に、英語とベトナム語のタイトル・概要・本文を入力してください。",
+  "errors.code.HELP_ARTICLE_SLUG_TAKEN":
+    "このアドレスは別の記事で使われています。",
+  "errors.code.JOB_ALREADY_ASSIGNED":
+    "このジョブはすでに割り当てられています。",
+  "errors.code.JOB_ALREADY_RUNNING":
+    "このジョブは実行中です。終わるまでお待ちください。",
+  "errors.code.JOB_RUN_NOW_PENDING": "このジョブの実行がまもなく始まります。",
+  "errors.code.LEGAL_NO_DRAFT": "公開する下書きがありません。",
+  "errors.code.LEGAL_NO_TENANT":
+    "独自の文書を編集するテナントを選んでください。",
+  "errors.code.ROLE_HIGHER_AUTHORITY":
+    "自分にない権限を持つロールや人は変更できません。",
+  "errors.code.SUPPORT_TICKET_CLOSED": "このリクエストはクローズされています。",
+  "errors.code.SUPPORT_TOO_MANY_OPEN":
+    "未解決のリクエストが多すぎます。解決したものを閉じてから送信してください。",
 }
 export default ja

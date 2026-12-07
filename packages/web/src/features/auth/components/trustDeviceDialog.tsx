@@ -9,7 +9,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@trungpq15/lumora-core-web/components/controls"
+import { useDeviceTrustSettingsQuery } from "@trungpq15/lumora-core-web/features/auth/api/deviceApi"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
+import { fillMessage } from "@trungpq15/lumora-core-web/shared/lib/displayFormat"
 
 type TrustDeviceDialogProps = {
   open: boolean
@@ -27,6 +29,7 @@ export function TrustDeviceDialog({
   onSkip,
 }: TrustDeviceDialogProps) {
   const { t } = useLocale()
+  const trust = useDeviceTrustSettingsQuery(undefined, { skip: !open })
   return (
     <Dialog
       open={open}
@@ -38,7 +41,11 @@ export function TrustDeviceDialog({
         <DialogHeader>
           <DialogTitle>{t("devices.confirmTitle")}</DialogTitle>
           <DialogDescription>
-            {t("devices.confirmDescription")}
+            {trust.data
+              ? fillMessage(t("devices.confirmDescription"), {
+                  days: trust.data.idleDays,
+                })
+              : null}
           </DialogDescription>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">

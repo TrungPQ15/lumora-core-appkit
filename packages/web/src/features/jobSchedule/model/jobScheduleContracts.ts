@@ -64,6 +64,9 @@ export const jobRunSchema = z.object({
   maxDurationMinutes: z.number(),
   output: z.string().nullable(),
   errorType: z.string().nullable(),
+  /** What the run reports as a code (JobOutputs on the server), worded by the web; null for free text. */
+  outputKind: z.string().nullish(),
+  outputCount: z.number().int().nullish(),
 })
 export type JobRun = z.infer<typeof jobRunSchema>
 
@@ -85,6 +88,8 @@ export const jobSchema = z.object({
   lastRunStatus: z.enum(JobRunStatus).nullable(),
   updatedAt: z.string(),
   updatedBy: jobPersonSchema.nullable(),
+  /** The settings the description mentions (for example days), from the server's configuration. */
+  descriptionValues: z.record(z.string(), z.string()).nullish(),
 })
 export type Job = z.infer<typeof jobSchema>
 
@@ -108,6 +113,7 @@ export const jobDefinitionSchema = z.object({
   defaultCron: z.string(),
   defaultMaxDurationMinutes: z.number(),
   isAssigned: z.boolean(),
+  descriptionValues: z.record(z.string(), z.string()).nullish(),
 })
 export type JobDefinition = z.infer<typeof jobDefinitionSchema>
 
@@ -123,6 +129,9 @@ export const jobSchedulePreviewSchema = z.object({
   isValid: z.boolean(),
   error: z.string().nullable(),
   nextRuns: z.array(z.string()),
+  /** What is wrong (CRON_*), worded by the web; `error` is the server's English text. */
+  errorCode: z.string().nullish(),
+  errorValues: z.record(z.string(), z.string()).nullish(),
 })
 export type JobSchedulePreview = z.infer<typeof jobSchedulePreviewSchema>
 
@@ -148,6 +157,9 @@ export const jobRunHistorySchema = z.object({
   durationMs: z.number().nullable(),
   output: z.string().nullable(),
   errorType: z.string().nullable(),
+  /** What the run reports as a code (JobOutputs on the server), worded by the web; null for free text. */
+  outputKind: z.string().nullish(),
+  outputCount: z.number().int().nullish(),
 })
 export type JobRunHistory = z.infer<typeof jobRunHistorySchema>
 export const jobRunHistoryPageSchema = pagedResultSchema(jobRunHistorySchema)

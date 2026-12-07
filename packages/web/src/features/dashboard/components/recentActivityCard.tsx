@@ -84,7 +84,7 @@ function ActivityRow({ record }: Readonly<{ record: AuditRecord }>) {
   }).format(new Date(record.createdAt))
 
   return (
-    <Item className="px-2 hover:bg-muted/50" role="listitem" size="sm">
+    <Item className="px-2 py-2 hover:bg-muted/50" role="listitem" size="sm">
       <ItemMedia
         className={cn(
           "size-6 border-0 bg-transparent",
@@ -97,11 +97,13 @@ function ActivityRow({ record }: Readonly<{ record: AuditRecord }>) {
           <span className="sr-only">{t(style.labelKey)}</span>
         ) : null}
       </ItemMedia>
-      <ItemContent className="min-w-0">
+      <ItemContent className="min-w-0 gap-0.5">
         <ItemTitle className="max-w-full">
           <span className="truncate">{title}</span>
         </ItemTitle>
-        <ItemDescription className="line-clamp-1">{subtitle}</ItemDescription>
+        <ItemDescription className="line-clamp-1 text-xs">
+          {subtitle}
+        </ItemDescription>
       </ItemContent>
       <ItemActions className="shrink-0">
         <time

@@ -21,6 +21,8 @@ const subjects = {
   AgentFunctionMapping: "audit.subject.agentFunctionMapping",
   AgentMember: "audit.subject.agentMember",
   AgentDepartment: "audit.subject.agentDepartment",
+  Department: "audit.subject.department",
+  DepartmentMember: "audit.subject.departmentMember",
   IngestionJob: "audit.subject.ingestionJob",
   ChatSession: "audit.subject.chatSession",
   LearningUnit: "audit.subject.learningUnit",
@@ -97,6 +99,7 @@ const verbs = {
   AccessDenied: "audit.verb.accessDenied",
   Queued: "audit.verb.queued",
   Upserted: "audit.verb.upserted",
+  Moved: "audit.verb.moved",
 } as const satisfies Record<string, MessageKey>
 
 const wholes = {
@@ -157,4 +160,27 @@ export function auditActionText(action: string, t: Translate): string {
     subject: t(subjects[subject]),
     verb: t(verbs[verb]),
   })
+}
+
+const nameKeys = ["name", "title", "displayName"] as const
+const maxNameLength = 60
+
+/**
+ * A readable name for the audited object from the entry's metadata ("Repairs North" for a department), or undefined.
+ * Long names are cut so the table column stays one line.
+ */
+export function auditEntityName(
+  metadata: Record<string, unknown> | null | undefined
+): string | undefined {
+  if (!metadata) return undefined
+  for (const key of nameKeys) {
+    const value = metadata[key]
+    if (typeof value === "string" && value.trim()) {
+      const name = value.trim()
+      return name.length > maxNameLength
+        ? `${name.slice(0, maxNameLength - 1)}…`
+        : name
+    }
+  }
+  return undefined
 }

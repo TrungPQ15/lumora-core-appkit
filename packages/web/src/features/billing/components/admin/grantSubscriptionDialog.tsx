@@ -41,14 +41,18 @@ import {
 } from "@trungpq15/lumora-core-web/features/billing/model/grantForm"
 import { periodLabels } from "@trungpq15/lumora-core-web/features/billing/model/tierPresentation"
 import { tierNames } from "@trungpq15/lumora-core-web/features/billing/model/usagePresentation"
+import {
+  PersonSelect,
+  personOption,
+  type PeoplePickerOption,
+} from "@trungpq15/lumora-core-web/features/people/components/peoplePicker"
+import { useListUsersQuery } from "@trungpq15/lumora-core-web/features/userManagement/api/userManagementApi"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import { notify } from "@trungpq15/lumora-core-web/shared/lib/notify"
 
-const completeEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
-
 type GrantSubscriptionDialogProps = Readonly<{
-  /** Opens for this account, or for an email typed in when null; closed when undefined. */
+  /** Opens for this account, or for a member chosen in the dialog when null; closed when undefined. */
   subscriber: Subscriber | null | undefined
   onClose: () => void
 }>
@@ -67,7 +71,9 @@ export function GrantSubscriptionDialog({
   const [openedFor, setOpenedFor] = useState<Subscriber | null | undefined>(
     undefined
   )
-  const [email, setEmail] = useState("")
+  // 2026-12-07: the account is chosen from the workspace's active members, never typed.
+  const [person, setPerson] = useState<PeoplePickerOption | null>(null)
+  const [personSearch, setPersonSearch] = useState("")
   const [form, setForm] = useState<GrantForm>(() => initialGrantForm(null))
   const [amount, setAmount] = useState("")
   const [currency, setCurrency] = useState<"USD" | "VND">("VND")
@@ -77,16 +83,40 @@ export function GrantSubscriptionDialog({
   if (subscriber !== openedFor) {
     setOpenedFor(subscriber)
     if (subscriber !== undefined) {
-      setEmail("")
+      setPerson(null)
+      setPersonSearch("")
       setForm(initialGrantForm(subscriber))
       setAmount("")
       setReason("")
       setError(null)
     }
   }
-  // A typed email may belong to an account that already has a plan, which saving would replace.
-  const typed = useDeferredValue(email.trim().toLowerCase())
-  const searching = subscriber === null && completeEmail.test(typed)
+  const memberSearch = useDeferredValue(personSearch.trim())
+  const members = useListUsersQuery(
+    {
+      page: 1,
+      pageSize: 10,
+      // The label of a chosen person is in the box; search again only when it is edited.
+      searchTerm:
+        person && memberSearch === personLabel(person)
+          ? person.detail
+          : memberSearch || undefined,
+    },
+    { skip: subscriber !== null }
+  )
+  const memberOptions = (members.currentData?.data ?? [])
+    .filter((user) => user.isActive && user.membershipStatus !== "Invited")
+    .map((user) =>
+      personOption({
+        userId: user.id,
+        email: user.email,
+        fullName: [user.firstName, user.lastName].filter(Boolean).join(" "),
+        avatarUrl: user.avatarUrl,
+      })
+    )
+  // The chosen account may already have a plan, which saving would replace.
+  const typed = (person?.detail ?? "").toLowerCase()
+  const searching = subscriber === null && person !== null
   const lookup = useSubscribersQuery(
     { search: typed, page: 1, pageSize: 100 },
     { skip: !searching }
@@ -102,7 +132,7 @@ export function GrantSubscriptionDialog({
   const unchanged =
     adjusting && keepsPlan(form, subscriber!) && amount.trim() === ""
   const valid =
-    (subscriber || email.trim().includes("@")) &&
+    (subscriber || person) &&
     reason.trim().length >= 3 &&
     until > localDate(new Date()) &&
     (amount.trim() === "" || Number(amount) >= 0) &&
@@ -113,8 +143,7 @@ export function GrantSubscriptionDialog({
     setError(null)
     try {
       await grant({
-        userId: subscriber?.userId,
-        email: subscriber ? undefined : email.trim(),
+        userId: subscriber?.userId ?? person?.id,
         tier,
         plan,
         expiresAt: expiryOf(until, current),
@@ -162,13 +191,28 @@ export function GrantSubscriptionDialog({
               <Label htmlFor="grant-email">
                 {t("billingAdmin.grantEmail")}
               </Label>
-              <Input
-                autoComplete="off"
+              <PersonSelect
+                emptyLabel={
+                  members.isFetching
+                    ? t("common.loading")
+                    : t("billingAdmin.grantAccountNone")
+                }
                 id="grant-email"
-                onChange={(event) => setEmail(event.target.value)}
-                type="email"
-                value={email}
+                onSearchChange={setPersonSearch}
+                onSelectedChange={setPerson}
+                options={memberOptions}
+                placeholder={t("billingAdmin.grantAccountPlaceholder")}
+                search={personSearch}
+                selected={person}
               />
+              {members.isError ? (
+                <p className="text-xs text-destructive" role="alert">
+                  {getApiErrorMessage(
+                    members.error,
+                    t("billingAdmin.grantAccountLoadFailed")
+                  )}
+                </p>
+              ) : null}
             </div>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
@@ -323,3 +367,8 @@ export function GrantSubscriptionDialog({
     </Dialog>
   )
 }
+
+const personLabel = (person: PeoplePickerOption) =>
+  person.label === person.detail
+    ? person.label
+    : `${person.label} (${person.detail})`

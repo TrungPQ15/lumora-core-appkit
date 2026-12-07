@@ -12,6 +12,16 @@ const eventNames: Readonly<Record<string, MessageKey>> = {
   "support.request_created": "emailTemplates.event.supportRequestCreated",
   "support.request_replied": "emailTemplates.event.supportRequestReplied",
   "support.request_assigned": "emailTemplates.event.supportRequestAssigned",
+  "billing.plan_activated": "emailTemplates.event.billingPlanActivated",
+  "billing.plan_renewed": "emailTemplates.event.billingPlanRenewed",
+  "billing.plan_upgraded": "emailTemplates.event.billingPlanUpgraded",
+  "billing.plan_change_scheduled":
+    "emailTemplates.event.billingPlanChangeScheduled",
+  "billing.plan_canceled": "emailTemplates.event.billingPlanCanceled",
+  "billing.payment_failed": "emailTemplates.event.billingPaymentFailed",
+  "billing.plan_granted": "emailTemplates.event.billingPlanGranted",
+  "billing.expiring_soon": "emailTemplates.event.billingExpiringSoon",
+  "billing.plan_expired": "emailTemplates.event.billingPlanExpired",
 }
 
 /** The email's name in the reader's language; unknown (product) emails keep the name the API gives. */

@@ -7,10 +7,12 @@ import {
   type MessageKey,
 } from "@trungpq15/lumora-core-web/shared/i18n"
 import { useProductMessages } from "@trungpq15/lumora-core-web/shared/i18n/productMessages"
-
-const localeStorageKey = "lumora-locale"
-const localeChangeEvent = "lumora-locale-change"
-const locales = new Set<Locale>(["en", "vi", "ja", "zh", "ko"])
+import {
+  currentLocale,
+  defaultLocale,
+  localeChangeEvent,
+  localeStorageKey,
+} from "@trungpq15/lumora-core-web/shared/i18n/currentLocale"
 
 function subscribe(onLocaleChange: () => void) {
   window.addEventListener(localeChangeEvent, onLocaleChange)
@@ -22,15 +24,8 @@ function subscribe(onLocaleChange: () => void) {
   }
 }
 
-function getSnapshot(): Locale {
-  const storedLocale = window.localStorage.getItem(localeStorageKey)
-  return storedLocale && locales.has(storedLocale as Locale)
-    ? (storedLocale as Locale)
-    : "vi"
-}
-
 function getServerSnapshot(): Locale {
-  return "vi"
+  return defaultLocale
 }
 
 export function setLocale(locale: Locale) {
@@ -39,7 +34,11 @@ export function setLocale(locale: Locale) {
 }
 
 export function useLocale() {
-  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  const locale = useSyncExternalStore(
+    subscribe,
+    currentLocale,
+    getServerSnapshot
+  )
   const productMessages = useProductMessages()
 
   useEffect(() => {

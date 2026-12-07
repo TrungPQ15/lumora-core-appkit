@@ -100,11 +100,14 @@ export function AgentSettingsEditors({
   canManage,
   saveCategories,
   saveFunctions,
+  only,
 }: Readonly<{
   settings: TenantAgentSettings
   canManage: boolean
   saveCategories: (body: UpdateTenantAgentCategories) => Promise<unknown>
   saveFunctions: (body: UpdateTenantAgentFunctions) => Promise<unknown>
+  /** One editor alone, for a tab that shows only categories or only tools. */
+  only?: "categories" | "functions"
 }>) {
   const categoriesKey = settings.categories
     .map((category) => `${category.id}:${category.name}`)
@@ -115,41 +118,40 @@ export function AgentSettingsEditors({
       : settings.allowedFunctions.join("|")
   return (
     <div className="space-y-4">
-      <CategoriesEditor
-        canManage={canManage}
-        key={categoriesKey}
-        onSave={saveCategories}
-        settings={settings}
-      />
-      <FunctionsEditor
-        canManage={canManage}
-        key={functionsKey}
-        onSave={saveFunctions}
-        settings={settings}
-      />
+      {only !== "functions" ? (
+        <CategoriesEditor
+          canManage={canManage}
+          key={categoriesKey}
+          onSave={saveCategories}
+          settings={settings}
+        />
+      ) : null}
+      {only !== "categories" ? (
+        <FunctionsEditor
+          canManage={canManage}
+          key={functionsKey}
+          onSave={saveFunctions}
+          settings={settings}
+        />
+      ) : null}
     </div>
   )
 }
 
 function SectionHeader({
-  icon,
   title,
   description,
   meta,
 }: Readonly<{
-  icon: React.ReactNode
+  icon?: React.ReactNode
   title: string
   description: string
   meta?: React.ReactNode
 }>) {
   return (
+    // 2026-12-07: no icon tile; every agent settings panel has the same plain header (the icon stays in the
+    // signature for callers and is not drawn).
     <div className="flex items-start gap-3 border-b border-border/70 px-4 py-3 sm:px-5">
-      <span
-        aria-hidden="true"
-        className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-md bg-muted text-muted-foreground [&_svg]:size-4"
-      >
-        {icon}
-      </span>
       <div className="min-w-0 flex-1">
         <h3 className="text-sm font-medium text-foreground">{title}</h3>
         <p className="mt-0.5 text-xs leading-5 text-muted-foreground">

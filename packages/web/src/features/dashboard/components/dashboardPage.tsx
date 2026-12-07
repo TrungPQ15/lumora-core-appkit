@@ -7,10 +7,8 @@ import {
 } from "@trungpq15/lumora-core-web/components/controls"
 import { useAuthSession } from "@trungpq15/lumora-core-web/features/auth"
 import { productDashboardViews } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardBlocks"
-import { productQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/model/productQuickActions"
 import { useLumoraProduct } from "@trungpq15/lumora-core-web/features/product/lumoraProductContext"
 import { AdminDashboardView } from "@trungpq15/lumora-core-web/features/dashboard/components/adminDashboardView"
-import { DashboardQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardQuickActions"
 import { DashboardViewTabs } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardViewTabs"
 import { DashboardWelcome } from "@trungpq15/lumora-core-web/features/dashboard/components/dashboardWelcome"
 import { MemberDashboardView } from "@trungpq15/lumora-core-web/features/dashboard/components/memberDashboardView"
@@ -19,7 +17,6 @@ import {
   resolveDashboardViews,
   type DashboardViewId,
 } from "@trungpq15/lumora-core-web/features/dashboard/model/dashboardAccess"
-import { resolveQuickActions } from "@trungpq15/lumora-core-web/features/dashboard/model/dashboardActions"
 import {
   nameInitials,
   personDisplayName,
@@ -92,15 +89,6 @@ export function DashboardPage() {
           ) : null}
           {activeView === "member" ? (
             <MemberDashboardView access={access} tenantId={session.tenantId} />
-          ) : null}
-          {activeView === null ? (
-            <DashboardQuickActions
-              actions={resolveQuickActions(
-                access,
-                undefined,
-                productQuickActions(product, session)
-              )}
-            />
           ) : null}
         </>
       )}

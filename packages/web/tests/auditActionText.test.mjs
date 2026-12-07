@@ -21,7 +21,7 @@ const compiled = ts
     /from "([^"]+)"/g,
     (_match, specifier) => `from "${import.meta.resolve(specifier)}"`
   )
-const { auditActionText, auditSubjectText } = await import(
+const { auditActionText, auditEntityName, auditSubjectText } = await import(
   inlineModule(compiled)
 )
 const t = (key) => vi[key] ?? key
@@ -48,6 +48,13 @@ test("Core and product audit actions read as Vietnamese phrases", () => {
     "Đã lưu câu hỏi học tích hợp"
   )
   assert.equal(auditActionText("ManualGrant", t), "Cấp gói thủ công")
+  // 2026-12-07 department audit
+  assert.equal(auditActionText("DepartmentCreated", t), "Đã tạo phòng ban")
+  assert.equal(
+    auditActionText("DepartmentMemberMoved", t),
+    "Đã chuyển thành viên phòng ban"
+  )
+  assert.equal(auditSubjectText("DepartmentMember", t), "Thành viên phòng ban")
 })
 
 test("unknown actions stay readable and entity types start with a capital", () => {
@@ -57,4 +64,12 @@ test("unknown actions stay readable and entity types start with a capital", () =
   )
   assert.equal(auditSubjectText("SupportTicket", t), "Yêu cầu hỗ trợ")
   assert.equal(auditSubjectText("AgentEntity", t), "Agent")
+})
+
+test("the audited object is named from its metadata when it has a name", () => {
+  assert.equal(auditEntityName({ name: " Repairs North " }), "Repairs North")
+  assert.equal(auditEntityName({ title: "Bike rental FAQ" }), "Bike rental FAQ")
+  assert.equal(auditEntityName({ userId: "x", name: 4 }), undefined)
+  assert.equal(auditEntityName(null), undefined)
+  assert.equal(auditEntityName({ name: "x".repeat(80) }).length, 60)
 })

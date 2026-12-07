@@ -658,7 +658,7 @@ function RunRow({
             className="line-clamp-2 text-sm text-foreground [overflow-wrap:anywhere]"
             title={run.output}
           >
-            {labels.output(run.output)}
+            {labels.output(run)}
           </span>
         ) : null}
         {run.errorType ? (

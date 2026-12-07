@@ -6,6 +6,7 @@ import { Button, Input } from "@trungpq15/lumora-core-web/components/controls"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import {
+  BrandingImageError,
   brandingImageTypes,
   prepareBrandingImage,
   type BrandingImageKind,
@@ -43,7 +44,7 @@ export function BrandingImageField({
     } catch (problem: unknown) {
       setError(
         t(
-          problem instanceof Error && problem.message === "size"
+          problem instanceof BrandingImageError && problem.problem === "size"
             ? "branding.tooLarge"
             : "branding.unsupported"
         )

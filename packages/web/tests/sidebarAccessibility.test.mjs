@@ -11,5 +11,6 @@ test("sidebar labels avoid the observed low-contrast treatment and search has an
     "utf8"
   )
   assert.doesNotMatch(shell, /text-sidebar-foreground\/50/)
-  assert.match(shell, /<Input aria-label=\{t\("common.search"\)\}/)
+  // Whitespace-tolerant: the formatter puts each attribute on its own line.
+  assert.match(shell, /<Input\s+aria-label=\{t\("common.search"\)\}/)
 })

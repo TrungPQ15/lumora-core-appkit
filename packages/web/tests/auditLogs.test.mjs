@@ -150,7 +150,7 @@ const pageUrl = await loadModule(
     ),
     "@trungpq15/lumora-core-web/features/auditLogs/model/auditActionText":
       inlineModule(
-        "export const auditActionText = (action) => action; export const auditSubjectText = (type) => type;"
+        "export const auditActionText = (action) => action; export const auditSubjectText = (type) => type; export const auditEntityName = (metadata) => metadata?.name;"
       ),
     "@trungpq15/lumora-core-web/features/people/components/personIdentity":
       inlineModule(`

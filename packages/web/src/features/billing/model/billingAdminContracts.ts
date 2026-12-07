@@ -66,6 +66,10 @@ export const billingSettingsSchema = z.object({
   vndPerUsd: z.number().nonnegative().default(0),
   /** Whether the API has the transfer account and webhook key; the switch only matters when true. */
   bankTransferConfigured: z.boolean().default(false),
+  /** Card checkout (Stripe) offered in this workspace; on unless an admin turns it off (2026-12-06). */
+  cardPaymentsEnabled: z.boolean().default(true),
+  /** Whether the API has Stripe keys; the switch only matters when true. */
+  cardPaymentsConfigured: z.boolean().default(false),
   tiers: billingTierSettingSchema.array(),
   sixMonthsDiscountPercent: z.number().int().min(0).max(50),
   oneYearDiscountPercent: z.number().int().min(0).max(50),
@@ -95,6 +99,7 @@ export const updateBillingSettingsSchema = z.object({
   trialDays: z.number().int().min(1).max(90),
   version: z.number().int().positive(),
   bankTransferEnabled: z.boolean(),
+  cardPaymentsEnabled: z.boolean(),
   vndPerUsd: z.number().min(1_000).max(100_000),
 })
 

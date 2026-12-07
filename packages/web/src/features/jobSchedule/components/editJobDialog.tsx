@@ -102,7 +102,11 @@ export function EditJobDialog({
             {fillMessage(t("jobs.editTitle"), { job: name })}
           </DialogTitle>
           <DialogDescription>
-            {labels.jobDescription(job.key, job.description)}
+            {labels.jobDescription(
+              job.key,
+              job.description,
+              job.descriptionValues
+            )}
           </DialogDescription>
         </DialogHeader>
         <form

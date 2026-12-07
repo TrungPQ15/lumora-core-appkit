@@ -53,6 +53,24 @@ export function getNotificationText(
       body: fillMessage(t(messages.body), values),
     }
   }
+  // A messaging-channel customer handed to a person (2026-12-07); the body is the customer's own words.
+  if (
+    notification.type === NotificationType.Support &&
+    data?.kind === "customerHandoff"
+  ) {
+    return {
+      title: fillMessage(t("notifications.customerHandoffTitle"), {
+        customer:
+          data.customer ||
+          fillMessage(t("inbox.customerFallback"), {
+            app: data.app ?? "",
+            ref: data.customerRef ?? "",
+          }),
+        channel: data.channel ?? "",
+      }),
+      body: notification.body,
+    }
+  }
   // The body of a support notification is the learner's own request subject.
   if (notification.type === NotificationType.Support) {
     return { title: t("notifications.supportTitle"), body: notification.body }

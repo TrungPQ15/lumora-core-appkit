@@ -35,6 +35,7 @@ import {
 } from "@trungpq15/lumora-core-web/features/auditLogs/model/auditLog"
 import {
   auditActionText,
+  auditEntityName,
   auditSubjectText,
 } from "@trungpq15/lumora-core-web/features/auditLogs/model/auditActionText"
 import { PersonIdentity } from "@trungpq15/lumora-core-web/features/people/components/personIdentity"
@@ -159,7 +160,7 @@ export function AuditLogsPage() {
 
   function formatEntity(record: AuditRecord) {
     if (record.source === "system")
-      return `${auditSubjectText(record.entityType, t)} · ${record.entityId?.slice(0, 8) ?? "—"}`
+      return `${auditSubjectText(record.entityType, t)} · ${auditEntityName({ name: record.entityName }) ?? auditEntityName(record.metadata) ?? record.entityId?.slice(0, 8) ?? "—"}`
     return `${auditSubjectText("Payment", t)} · ${record.paymentId.slice(0, 8)}`
   }
 
@@ -514,8 +515,14 @@ export function AuditLogsPage() {
                         )}
                       </Badge>
                     </TableCell>
-                    <TableCell className="hidden text-xs text-muted-foreground sm:table-cell">
-                      {formatEntity(record)}
+                    <TableCell className="hidden max-w-56 text-xs text-muted-foreground sm:table-cell">
+                      {/* Object names can be long; the full text is in the tooltip and the details dialog. */}
+                      <span
+                        className="block truncate"
+                        title={formatEntity(record)}
+                      >
+                        {formatEntity(record)}
+                      </span>
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">
                       <Badge

@@ -54,8 +54,9 @@ const compiled = ts
                       import.meta.url
                     ).href
                   : specifier.endsWith("/apiError")
-                    ? new URL("../src/shared/api/apiError.ts", import.meta.url)
-                        .href
+                    ? inlineModule(
+                        "export const getApiErrorMessage = (_error, fallback) => fallback;"
+                      )
                     : specifier.endsWith("/chatImage")
                       ? inlineModule(
                           "export const ChatImage = () => null; export const ChatImageLightbox = () => null;"
