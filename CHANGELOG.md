@@ -1,3 +1,17 @@
+# [1.1.0](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.0.1...v1.1.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* pushlish packages ([3cf8252](https://github.com/TrungPQ15/lumora-core-appkit/commit/3cf8252ea66c2612d67a64326f8f18edbaaabd2f))
+
+
+### Features
+
+* **deps:** add new dependencies cn and react-is to yarn.lock ([c04bd23](https://github.com/TrungPQ15/lumora-core-appkit/commit/c04bd23d1ee892d759b5cadfcb9abbc30ae7b589))
+* **i18n:** introduce product message catalog and registration functions ([aae0f05](https://github.com/TrungPQ15/lumora-core-appkit/commit/aae0f0579ee489f47bebc87eb5f3246770555126))
+* **i18n:** update translations for authentication, chat, departments, and billing events ([662c790](https://github.com/TrungPQ15/lumora-core-appkit/commit/662c7909bd63f1665b6d51e844d8623e21491553))
+
 ## [1.0.1](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.0.0...v1.0.1) (2026-12-02)
 
 
