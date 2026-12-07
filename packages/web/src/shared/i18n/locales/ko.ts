@@ -1248,7 +1248,8 @@ export const ko: Record<MessageKey, string> = {
   "chat.plugins.mine": "내 플러그인",
   "chat.loadingAgents": "에이전트 불러오는 중…",
   "chat.loadFailed": "사용 가능한 에이전트를 불러올 수 없습니다.",
-  "chat.noReadyAgents": "아직 대화할 수 있는 에이전트가 없습니다. 관리자가 AI 및 에이전트에서 에이전트를 만들고 활성화합니다.",
+  "chat.noReadyAgents":
+    "아직 대화할 수 있는 에이전트가 없습니다. 관리자가 AI 및 에이전트에서 에이전트를 만들고 활성화합니다.",
   "chat.sendFailed": "메시지를 보낼 수 없습니다. 다시 시도하세요.",
   "chat.codeRunFailed":
     "코드 실행이 실패했거나 중간에 중단되었습니다. 다시 시도하거나 더 작은 단계로 나누어 요청하세요.",
@@ -1437,7 +1438,8 @@ export const ko: Record<MessageKey, string> = {
   "statistics.change": "이전 {days}일 대비 {change}",
   "statistics.noPrevious": "이전 기간 데이터 없음",
   "statistics.daily.title": "일별 AI 사용 횟수",
-  "statistics.daily.description": "에이전트의 모델 호출(채팅 답변, 음성, 평가, 제품 기능)마다 1회.",
+  "statistics.daily.description":
+    "에이전트의 모델 호출(채팅 답변, 음성, 평가, 제품 기능)마다 1회.",
   "statistics.daily.empty": "이 기간에 AI 사용이 없습니다.",
   "statistics.topAgents": "가장 많이 사용된 에이전트",
   "statistics.topPeople": "AI를 가장 많이 사용한 사람",
@@ -1455,15 +1457,18 @@ export const ko: Record<MessageKey, string> = {
   "statistics.support.open": "지원 관리 열기",
   "statistics.loadFailed": "통계를 불러올 수 없습니다.",
   "dashboard.aiActivity.title": "AI 활동",
-  "dashboard.aiActivity.description": "최근 {days}일 동안 이 워크스페이스의 모델 사용.",
+  "dashboard.aiActivity.description":
+    "최근 {days}일 동안 이 워크스페이스의 모델 사용.",
   "dashboard.aiActivity.open": "통계 보기",
   "agents.page.channels": "채널",
   "nav.inbox": "고객 받은편지함",
   "notifications.customerHandoffTitle": "{customer} 님이 상담원을 기다립니다",
   "channels.title": "메시징 채널",
-  "channels.description": "에이전트가 Telegram과 Facebook Messenger에서 고객에게 답합니다. 고객에게 상담원이 필요하면 대화가 고객 받은편지함으로 이동합니다.",
+  "channels.description":
+    "에이전트가 Telegram과 Facebook Messenger에서 고객에게 답합니다. 고객에게 상담원이 필요하면 대화가 고객 받은편지함으로 이동합니다.",
   "channels.connect": "채널 연결",
-  "channels.empty": "아직 채널이 없습니다. Telegram 봇이나 Facebook 페이지를 연결하면 에이전트가 고객에게 답합니다.",
+  "channels.empty":
+    "아직 채널이 없습니다. Telegram 봇이나 Facebook 페이지를 연결하면 에이전트가 고객에게 답합니다.",
   "channels.kind.Telegram": "Telegram",
   "channels.kind.Messenger": "Messenger",
   "channels.enabled": "켜짐",
@@ -1482,21 +1487,32 @@ export const ko: Record<MessageKey, string> = {
   "channels.saveFailed": "채널을 저장할 수 없습니다.",
   "channels.removed": "채널을 삭제했습니다",
   "channels.loadFailed": "채널을 불러올 수 없습니다.",
-  "channels.safety": "채널에서 에이전트는 자신의 지식과 웹 검색만 사용합니다. 온톨로지 데이터를 읽거나 작업·플러그인을 실행하거나 고객을 기억하지 않습니다. 채널을 연결한 사람의 권한과 AI 한도로 실행됩니다.",
+  "channels.safety":
+    "채널에서 에이전트는 자신의 지식과 웹 검색만 사용합니다. 온톨로지 데이터를 읽거나 작업·플러그인을 실행하거나 고객을 기억하지 않습니다. 채널을 연결한 사람의 권한과 AI 한도로 실행됩니다.",
   "channels.removeTitle": "{name}을(를) 삭제할까요?",
-  "channels.removeDescription": "에이전트가 이 채널에서 답변을 멈추고, 채널의 대화가 삭제됩니다.",
+  "channels.removeDescription":
+    "에이전트가 이 채널에서 답변을 멈추고, 채널의 대화가 삭제됩니다.",
   "channels.connected": "{name}을(를) 연결했습니다",
   "channels.dialog.title": "채널 연결",
-  "channels.dialog.description": "앱을 선택하고 토큰을 붙여 넣으세요. 토큰은 암호화되며 다시 표시되지 않습니다.",
+  "channels.dialog.description":
+    "앱을 선택하고 토큰을 붙여 넣으세요. 토큰은 암호화되며 다시 표시되지 않습니다.",
   "channels.dialog.app": "앱",
-  "channels.unavailable.telegram": "서버에 아직 Telegram 메시지를 받을 공개 주소가 없습니다.",
-  "channels.unavailable.messenger": "서버에 아직 Messenger가 설정되지 않았습니다(Meta 앱 시크릿과 확인 토큰).",
-  "channels.telegram.step1": "Telegram에서 @BotFather를 열고 /newbot을 보내세요.",
-  "channels.telegram.step2": "봇 이름과 ‘bot’으로 끝나는 사용자 이름을 정하세요.",
-  "channels.telegram.step3": "BotFather가 보낸 토큰(123456789:AA… 형태)을 복사해 아래에 붙여 넣으세요.",
-  "channels.messenger.step1": "서버 관리자가 Meta for Developers에서 앱의 Messenger 웹훅을 아래 주소로 설정하고 messages를 구독합니다.",
-  "channels.messenger.step2": "앱의 Messenger 설정에서 페이지 액세스 토큰을 생성하세요.",
-  "channels.messenger.step3": "페이지 ID(페이지 정보에 있음)와 토큰을 아래에 입력하세요.",
+  "channels.unavailable.telegram":
+    "서버에 아직 Telegram 메시지를 받을 공개 주소가 없습니다.",
+  "channels.unavailable.messenger":
+    "서버에 아직 Messenger가 설정되지 않았습니다(Meta 앱 시크릿과 확인 토큰).",
+  "channels.telegram.step1":
+    "Telegram에서 @BotFather를 열고 /newbot을 보내세요.",
+  "channels.telegram.step2":
+    "봇 이름과 ‘bot’으로 끝나는 사용자 이름을 정하세요.",
+  "channels.telegram.step3":
+    "BotFather가 보낸 토큰(123456789:AA… 형태)을 복사해 아래에 붙여 넣으세요.",
+  "channels.messenger.step1":
+    "서버 관리자가 Meta for Developers에서 앱의 Messenger 웹훅을 아래 주소로 설정하고 messages를 구독합니다.",
+  "channels.messenger.step2":
+    "앱의 Messenger 설정에서 페이지 액세스 토큰을 생성하세요.",
+  "channels.messenger.step3":
+    "페이지 ID(페이지 정보에 있음)와 토큰을 아래에 입력하세요.",
   "channels.messenger.webhook": "웹훅 주소:",
   "channels.messenger.pageId": "페이지 ID",
   "channels.telegram.token": "봇 토큰",
@@ -1526,7 +1542,8 @@ export const ko: Record<MessageKey, string> = {
   "inbox.takeOver": "인계받기",
   "inbox.returnToAgent": "에이전트에게 돌려주기",
   "inbox.close": "종료",
-  "inbox.windowClosed": "Messenger에서는 고객의 마지막 메시지 후 24시간 동안만 답할 수 있습니다.",
+  "inbox.windowClosed":
+    "Messenger에서는 고객의 마지막 메시지 후 24시간 동안만 답할 수 있습니다.",
   "inbox.reply": "답장",
   "inbox.replyPlaceholder": "답장을 입력하세요…",
   "inbox.replyHint": "답장하면 이 대화의 에이전트가 일시 중지됩니다.",
@@ -1541,7 +1558,8 @@ export const ko: Record<MessageKey, string> = {
   "inbox.handoff.empty": "에이전트가 답하지 않았습니다",
   "inbox.handoff.noModel": "에이전트에 답변할 모델이 없습니다",
   "inbox.handoff.allowance": "채널을 연결한 사람의 AI 한도를 모두 사용했습니다",
-  "inbox.handoff.ownerAccess": "채널을 연결한 사람이 더 이상 에이전트를 사용할 수 없습니다",
+  "inbox.handoff.ownerAccess":
+    "채널을 연결한 사람이 더 이상 에이전트를 사용할 수 없습니다",
   "inbox.handoff.agentUnavailable": "에이전트를 더 이상 사용할 수 없습니다",
   "inbox.handoff.retries": "여러 번 시도했지만 에이전트가 답하지 못했습니다",
   "inbox.handoff.failed": "에이전트가 답하지 못했습니다({code})",
@@ -4642,33 +4660,32 @@ export const ko: Record<MessageKey, string> = {
   "emailTemplates.event.billingPlanExpired": "요금제 종료",
   "jobs.feature.billing": "결제",
   "jobs.name.billingReminders": "요금제 알림 보내기",
-  "jobs.description.billingReminders": "{days}일 이내에 끝나고 자동 갱신되지 않는 요금제의 사용자와, 요금제가 막 끝난 사용자에게 이메일을 보냅니다.",
+  "jobs.description.billingReminders":
+    "{days}일 이내에 끝나고 자동 갱신되지 않는 요금제의 사용자와, 요금제가 막 끝난 사용자에게 이메일을 보냅니다.",
   "jobs.output.sent": "{count}건 보냄",
   "billingAdmin.cardTitle": "카드 (Stripe)",
-  "billingAdmin.cardHint": "Stripe 결제 페이지에서 카드로 결제하며, 요금제는 매 기간 자동 갱신됩니다.",
+  "billingAdmin.cardHint":
+    "Stripe 결제 페이지에서 카드로 결제하며, 요금제는 매 기간 자동 갱신됩니다.",
   "billingAdmin.cardEnabled": "카드 결제 허용",
-  "billingAdmin.cardNotConfigured": "서버에 Stripe 키가 아직 없어 이 결제 방법이 표시되지 않습니다.",
-  "billingAdmin.cardOffNote": "카드를 끄면 새 카드 구매만 막힙니다. 이미 카드로 결제 중인 요금제는 계속 갱신되고 관리할 수 있습니다.",
-  "billingAdmin.noPaymentMethod": "카드와 계좌이체가 모두 꺼져 있어 요금제를 구매할 수 없습니다. 관리자는 직접 요금제를 설정할 수 있습니다.",
-  "billing.noPaymentMethod": "이 워크스페이스는 아직 온라인 결제를 받지 않습니다. 관리자에게 문의하세요.",
-  "errors.api.unauthorized":
-    "세션이 종료되었습니다. 다시 로그인해 주세요.",
-  "errors.api.forbidden":
-    "이 작업을 수행할 권한이 없습니다.",
-  "errors.api.notFound":
-    "이 항목을 찾을 수 없습니다. 삭제되었을 수 있습니다.",
+  "billingAdmin.cardNotConfigured":
+    "서버에 Stripe 키가 아직 없어 이 결제 방법이 표시되지 않습니다.",
+  "billingAdmin.cardOffNote":
+    "카드를 끄면 새 카드 구매만 막힙니다. 이미 카드로 결제 중인 요금제는 계속 갱신되고 관리할 수 있습니다.",
+  "billingAdmin.noPaymentMethod":
+    "카드와 계좌이체가 모두 꺼져 있어 요금제를 구매할 수 없습니다. 관리자는 직접 요금제를 설정할 수 있습니다.",
+  "billing.noPaymentMethod":
+    "이 워크스페이스는 아직 온라인 결제를 받지 않습니다. 관리자에게 문의하세요.",
+  "errors.api.unauthorized": "세션이 종료되었습니다. 다시 로그인해 주세요.",
+  "errors.api.forbidden": "이 작업을 수행할 권한이 없습니다.",
+  "errors.api.notFound": "이 항목을 찾을 수 없습니다. 삭제되었을 수 있습니다.",
   "errors.api.concurrency":
     "다른 사람이 동시에 변경했습니다. 새로고침 후 다시 시도해 주세요.",
-  "errors.api.rateLimited":
-    "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
-  "errors.api.timeout":
-    "서버 응답이 너무 오래 걸렸습니다. 다시 시도해 주세요.",
-  "errors.api.maintenance":
-    "시스템 점검 중입니다. 나중에 다시 시도해 주세요.",
+  "errors.api.rateLimited": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+  "errors.api.timeout": "서버 응답이 너무 오래 걸렸습니다. 다시 시도해 주세요.",
+  "errors.api.maintenance": "시스템 점검 중입니다. 나중에 다시 시도해 주세요.",
   "errors.api.network":
     "서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
-  "errors.api.withReference":
-    "{message} (참조 ID: {id})",
+  "errors.api.withReference": "{message} (참조 ID: {id})",
   "errors.code.AUTH_REAUTHENTICATION_REQUIRED":
     "이 기기를 신뢰하기 전에 다시 로그인해 주세요.",
   "errors.code.AUTH_INVALID_CREDENTIALS":
@@ -4685,24 +4702,18 @@ export const ko: Record<MessageKey, string> = {
     "이 계정은 비활성화되었습니다. 관리자에게 문의해 주세요.",
   "errors.code.AUTH_TWO_FACTOR_INVALID":
     "2단계 인증 코드가 올바르지 않거나 만료되었습니다.",
-  "errors.code.AUTH_TWO_FACTOR_ENABLED":
-    "2단계 인증이 이미 켜져 있습니다.",
+  "errors.code.AUTH_TWO_FACTOR_ENABLED": "2단계 인증이 이미 켜져 있습니다.",
   "errors.code.TENANT_SCOPE_TENANT_REQUIRED":
     "먼저 워크스페이스를 선택해 주세요.",
-  "errors.code.TENANT_SCOPE_USER_REQUIRED":
-    "로그인이 필요합니다.",
+  "errors.code.TENANT_SCOPE_USER_REQUIRED": "로그인이 필요합니다.",
   "errors.code.TENANT_SCOPE_MEMBERSHIP_REQUIRED":
     "이 워크스페이스의 구성원이 아닙니다.",
   "errors.code.ROLE_LAST_ADMINISTRATOR":
     "이 변경을 하면 여기서 역할과 사용자를 관리할 사람이 없어집니다.",
-  "errors.code.ROLE_BUILT_IN":
-    "기본 제공 역할은 삭제할 수 없습니다.",
-  "errors.code.ROLE_NAME_REQUIRED":
-    "역할 이름을 입력해 주세요.",
-  "errors.code.ROLE_NOT_FOUND":
-    "역할을 찾을 수 없습니다.",
-  "errors.code.ROLE_DUPLICATE":
-    "같은 이름의 역할이 이미 있습니다.",
+  "errors.code.ROLE_BUILT_IN": "기본 제공 역할은 삭제할 수 없습니다.",
+  "errors.code.ROLE_NAME_REQUIRED": "역할 이름을 입력해 주세요.",
+  "errors.code.ROLE_NOT_FOUND": "역할을 찾을 수 없습니다.",
+  "errors.code.ROLE_DUPLICATE": "같은 이름의 역할이 이미 있습니다.",
   "errors.code.ROLE_INVALID_PERMISSION":
     "유효하지 않은 권한이 포함되어 있습니다.",
   "errors.code.ROLE_READ_ONLY":
@@ -4717,24 +4728,18 @@ export const ko: Record<MessageKey, string> = {
     "먼저 테넌트를 선택해 주세요. 역할은 테넌트 안에서 만듭니다.",
   "errors.code.ROLE_HAS_ASSIGNMENTS":
     "할당된 사용자가 있는 동안에는 역할을 삭제할 수 없습니다.",
-  "errors.code.USER_ROLE_NOT_FOUND":
-    "이 역할 할당을 찾을 수 없습니다.",
-  "errors.code.USER_ROLE_USER_NOT_FOUND":
-    "사용자를 찾을 수 없습니다.",
-  "errors.code.USER_ROLE_ROLE_NOT_FOUND":
-    "역할을 찾을 수 없습니다.",
+  "errors.code.USER_ROLE_NOT_FOUND": "이 역할 할당을 찾을 수 없습니다.",
+  "errors.code.USER_ROLE_USER_NOT_FOUND": "사용자를 찾을 수 없습니다.",
+  "errors.code.USER_ROLE_ROLE_NOT_FOUND": "역할을 찾을 수 없습니다.",
   "errors.code.USER_ROLE_USER_ID_MISMATCH":
     "요청의 사용자가 일치하지 않습니다.",
-  "errors.code.USER_ROLE_INVALID_METADATA":
-    "추가 데이터가 올바르지 않습니다.",
+  "errors.code.USER_ROLE_INVALID_METADATA": "추가 데이터가 올바르지 않습니다.",
   "errors.code.USER_ROLE_DUPLICATE":
     "이 사람은 이미 이 역할을 가지고 있습니다.",
-  "errors.code.USER_ROLE_NOT_MEMBER":
-    "이 사람은 테넌트의 구성원이 아닙니다.",
+  "errors.code.USER_ROLE_NOT_MEMBER": "이 사람은 테넌트의 구성원이 아닙니다.",
   "errors.code.USER_ROLE_PLATFORM_ROLE_FORBIDDEN":
     "플랫폼 역할을 주거나 회수하려면 플랫폼 역할 관리 권한이 필요합니다.",
-  "errors.code.AGENT_ACCESS_DENIED":
-    "이 에이전트에 필요한 역할이 없습니다.",
+  "errors.code.AGENT_ACCESS_DENIED": "이 에이전트에 필요한 역할이 없습니다.",
   "errors.code.AGENT_ACCESS_MEMBER_NOT_FOUND":
     "이 사람은 에이전트의 구성원이 아닙니다.",
   "errors.code.AGENT_ACCESS_MEMBER_ALREADY_EXISTS":
@@ -4775,10 +4780,8 @@ export const ko: Record<MessageKey, string> = {
     "이 에이전트의 활성 채팅 모델을 선택해 주세요.",
   "errors.code.AGENT_CHAT_INVALID_PAGINATION":
     "페이지 위치 또는 페이지 크기가 올바르지 않습니다.",
-  "errors.code.AGENT_CHAT_SESSION_NOT_FOUND":
-    "대화를 찾을 수 없습니다.",
-  "errors.code.AGENT_CHAT_RUN_NOT_FOUND":
-    "에이전트 실행을 찾을 수 없습니다.",
+  "errors.code.AGENT_CHAT_SESSION_NOT_FOUND": "대화를 찾을 수 없습니다.",
+  "errors.code.AGENT_CHAT_RUN_NOT_FOUND": "에이전트 실행을 찾을 수 없습니다.",
   "errors.code.AGENT_CHAT_AGENT_NOT_READY":
     "에이전트가 아직 채팅할 준비가 되지 않았습니다.",
   "errors.code.AGENT_CHAT_UNSUPPORTED_AGENT_MODE":
@@ -4791,8 +4794,7 @@ export const ko: Record<MessageKey, string> = {
     "첨부 파일을 분석용으로 준비하지 못했습니다.",
   "errors.code.AGENT_CHAT_KNOWLEDGE_SEARCH_UNAVAILABLE":
     "에이전트의 지식을 검색하지 못했습니다.",
-  "errors.code.AGENT_CONNECTOR_NOT_FOUND":
-    "커넥터를 찾을 수 없습니다.",
+  "errors.code.AGENT_CONNECTOR_NOT_FOUND": "커넥터를 찾을 수 없습니다.",
   "errors.code.AGENT_CONNECTOR_NAME_REQUIRED":
     "커넥터 이름을 {max}자 이내로 입력해 주세요.",
   "errors.code.AGENT_CONNECTOR_INVALID_LABEL":
@@ -4827,10 +4829,8 @@ export const ko: Record<MessageKey, string> = {
     "에이전트 리소스 삭제가 시작되었습니다. 다시 삭제해 주세요. 이 에이전트는 더 이상 복원할 수 없습니다.",
   "errors.code.AGENT_RETAINED_HISTORY":
     "이 에이전트에는 채팅 또는 사용 기록이 있습니다. 삭제하지 말고 보관해 주세요.",
-  "errors.code.AGENT_NOT_FOUND":
-    "에이전트를 찾을 수 없습니다.",
-  "errors.code.AGENT_NAME_REQUIRED":
-    "에이전트 이름을 입력해 주세요.",
+  "errors.code.AGENT_NOT_FOUND": "에이전트를 찾을 수 없습니다.",
+  "errors.code.AGENT_NAME_REQUIRED": "에이전트 이름을 입력해 주세요.",
   "errors.code.AGENT_CATEGORY_NOT_FOUND":
     "이 워크스페이스의 에이전트 카테고리 중에서 선택해 주세요.",
   "errors.code.AGENT_FUNCTION_NOT_ALLOWED":
@@ -4857,20 +4857,17 @@ export const ko: Record<MessageKey, string> = {
     "Microsoft Foundry 모델 배포만 사용할 수 있습니다.",
   "errors.code.AGENT_TENANT_CONTEXT_REQUIRED":
     "먼저 워크스페이스를 선택해 주세요.",
-  "errors.code.AGENT_USER_CONTEXT_REQUIRED":
-    "로그인이 필요합니다.",
+  "errors.code.AGENT_USER_CONTEXT_REQUIRED": "로그인이 필요합니다.",
   "errors.code.AGENT_TENANT_MEMBERSHIP_REQUIRED":
     "이 워크스페이스의 구성원이 아닙니다.",
   "errors.code.AGENT_DELETION_CLEANUP_FAILED":
     "에이전트의 일부 파일이나 대화를 삭제하지 못했습니다. 에이전트는 보관되었으니 다시 삭제해 주세요.",
   "errors.code.AGENT_PICKED_PLUGIN_NOT_READY":
     "선택한 플러그인을 아직 사용할 수 없습니다. 먼저 설정 › 플러그인에서 연결하거나 켜 주세요.",
-  "errors.code.AGENT_GROUP_NOT_FOUND":
-    "에이전트 그룹을 찾을 수 없습니다.",
+  "errors.code.AGENT_GROUP_NOT_FOUND": "에이전트 그룹을 찾을 수 없습니다.",
   "errors.code.AGENT_GROUP_CONVERSATION_NOT_FOUND":
     "그룹 대화를 찾을 수 없습니다.",
-  "errors.code.AGENT_GROUP_RUN_NOT_FOUND":
-    "그룹 실행을 찾을 수 없습니다.",
+  "errors.code.AGENT_GROUP_RUN_NOT_FOUND": "그룹 실행을 찾을 수 없습니다.",
   "errors.code.AGENT_GROUP_COORDINATOR_NOT_MEMBER":
     "코디네이터는 그룹 구성원이어야 합니다.",
   "errors.code.AGENT_GROUP_CONVERSATION_READ_ONLY":
@@ -4886,7 +4883,7 @@ export const ko: Record<MessageKey, string> = {
   "errors.code.AGENT_GROUP_RUN_NOT_RETRYABLE":
     "다른 실행이 없을 때 가장 최근에 실패하거나 중지된 실행만 다시 시도할 수 있습니다.",
   "errors.code.AGENT_GROUP_MEMBER_UNAVAILABLE":
-    "에이전트 \"{agentName}\"을(를) 사용할 수 없습니다. 활성 상태이고, 내가 채팅할 수 있으며, 기본 채팅 모델이 있어야 합니다.",
+    '에이전트 "{agentName}"을(를) 사용할 수 없습니다. 활성 상태이고, 내가 채팅할 수 있으며, 기본 채팅 모델이 있어야 합니다.',
   "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_FOUND":
     "에이전트를 찾을 수 없습니다.",
   "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_READY":
@@ -4917,8 +4914,7 @@ export const ko: Record<MessageKey, string> = {
     "삭제하기 전에 모델 등록을 비활성화해 주세요.",
   "errors.code.AI_MODEL_DEPLOYMENT_IN_USE":
     "이 모델은 에이전트에 할당되었거나 채팅/사용 기록에 남아 있습니다. 삭제하지 말고 비활성 상태로 두세요.",
-  "errors.code.AI_MODEL_DEPLOYMENT_NOT_FOUND":
-    "모델을 찾을 수 없습니다.",
+  "errors.code.AI_MODEL_DEPLOYMENT_NOT_FOUND": "모델을 찾을 수 없습니다.",
   "errors.code.AI_MODEL_DEPLOYMENT_DUPLICATE_DEPLOYMENT_NAME":
     "이 배포 이름으로 등록된 모델이 이미 있습니다.",
   "errors.code.TENANT_AGENT_SETTINGS_TENANT_NOT_FOUND":
@@ -4941,12 +4937,10 @@ export const ko: Record<MessageKey, string> = {
     "평가 모음을 찾을 수 없습니다.",
   "errors.code.AGENT_EVALUATION_CASE_NOT_FOUND":
     "평가 사례를 찾을 수 없습니다.",
-  "errors.code.AGENT_EVALUATION_RUN_NOT_FOUND":
-    "평가 실행을 찾을 수 없습니다.",
+  "errors.code.AGENT_EVALUATION_RUN_NOT_FOUND": "평가 실행을 찾을 수 없습니다.",
   "errors.code.AGENT_EVALUATION_SOURCE_RUN_NOT_FOUND":
     "이 에이전트와 나눈 본인의 직접 채팅만 사례로 만들 수 있습니다.",
-  "errors.code.AGENT_FEEDBACK_ANSWER_NOT_FOUND":
-    "답변을 찾을 수 없습니다.",
+  "errors.code.AGENT_FEEDBACK_ANSWER_NOT_FOUND": "답변을 찾을 수 없습니다.",
   "errors.code.AGENT_FEEDBACK_INVALID_RATING":
     "답변을 도움 됨 또는 도움 안 됨으로 평가해 주세요.",
   "errors.code.AGENT_FUNCTION_MAPPING_UNKNOWN_FUNCTION":
@@ -4973,8 +4967,7 @@ export const ko: Record<MessageKey, string> = {
     "정보를 확인해 주세요. 이름은 최대 100자, 서버는 공개 https 주소, 게시자는 최대 100자이며 카테고리와 아이콘이 올바라야 합니다.",
   "errors.code.AGENT_PLUGIN_CATALOG_INVALID_SIGN_IN":
     "로그인 방식을 선택해 주세요. 범위는 최대 1,000자, 로그인 앱 이름은 소문자, 숫자, '_', '-'만 사용할 수 있습니다.",
-  "errors.code.AGENT_PLUGIN_NOT_FOUND":
-    "플러그인을 찾을 수 없습니다.",
+  "errors.code.AGENT_PLUGIN_NOT_FOUND": "플러그인을 찾을 수 없습니다.",
   "errors.code.AGENT_PLUGIN_NOT_PERSONAL":
     "이 플러그인은 개인별 로그인을 요구하지 않습니다.",
   "errors.code.AGENT_PLUGIN_NOT_READY":
@@ -5007,8 +5000,7 @@ export const ko: Record<MessageKey, string> = {
     "이 사람은 이미 테넌트의 구성원입니다.",
   "errors.code.USER_INVITATION_COOLDOWN":
     "이 이메일로 다시 초대를 보내려면 60초 기다려 주세요.",
-  "errors.code.USER_INVITATION_NOT_FOUND":
-    "초대를 찾을 수 없습니다.",
+  "errors.code.USER_INVITATION_NOT_FOUND": "초대를 찾을 수 없습니다.",
   "errors.code.USER_INVITATION_ALREADY_ACCEPTED":
     "이 초대는 이미 수락되었습니다.",
   "errors.code.USER_INVITATION_SIGN_IN_REQUIRED":
@@ -5027,42 +5019,30 @@ export const ko: Record<MessageKey, string> = {
     "프로모션을 찾을 수 없습니다.",
   "errors.code.SUBSCRIPTION_TIER_GRANT_ACCESS_DENIED":
     "요금제를 직접 지정할 권한이 없습니다.",
-  "errors.code.BRANDING_IMAGE_NOT_FOUND":
-    "이미지를 찾을 수 없습니다.",
-  "errors.code.BRANDING_IMAGE_EMPTY":
-    "이미지 파일을 선택해 주세요.",
-  "errors.code.BRANDING_IMAGE_TOO_LARGE":
-    "이미지는 최대 1MB입니다.",
+  "errors.code.BRANDING_IMAGE_NOT_FOUND": "이미지를 찾을 수 없습니다.",
+  "errors.code.BRANDING_IMAGE_EMPTY": "이미지 파일을 선택해 주세요.",
+  "errors.code.BRANDING_IMAGE_TOO_LARGE": "이미지는 최대 1MB입니다.",
   "errors.code.BRANDING_IMAGE_UNSUPPORTED_FORMAT":
     "PNG, JPEG 또는 WebP 이미지를 사용해 주세요.",
-  "errors.code.CHANNEL_NOT_FOUND":
-    "채널을 찾을 수 없습니다.",
-  "errors.code.CHANNEL_CONVERSATION_NOT_FOUND":
-    "대화를 찾을 수 없습니다.",
-  "errors.code.CHANNEL_AGENT_NOT_FOUND":
-    "에이전트를 찾을 수 없습니다.",
+  "errors.code.CHANNEL_NOT_FOUND": "채널을 찾을 수 없습니다.",
+  "errors.code.CHANNEL_CONVERSATION_NOT_FOUND": "대화를 찾을 수 없습니다.",
+  "errors.code.CHANNEL_AGENT_NOT_FOUND": "에이전트를 찾을 수 없습니다.",
   "errors.code.DATA_LIFECYCLE_UNKNOWN_KIND":
     "이 유형의 개체는 여기서 삭제할 수 없습니다.",
-  "errors.code.DATA_LIFECYCLE_NOT_FOUND":
-    "개체를 찾을 수 없습니다.",
+  "errors.code.DATA_LIFECYCLE_NOT_FOUND": "개체를 찾을 수 없습니다.",
   "errors.code.DATA_LIFECYCLE_FORBIDDEN":
     "이 유형의 개체는 삭제할 수 없습니다.",
-  "errors.code.DATA_LIFECYCLE_NOT_IN_TRASH":
-    "먼저 휴지통으로 옮겨 주세요.",
+  "errors.code.DATA_LIFECYCLE_NOT_IN_TRASH": "먼저 휴지통으로 옮겨 주세요.",
   "errors.code.DATA_LIFECYCLE_NAME_MISMATCH":
     "확인을 위해 이름을 정확히 입력해 주세요.",
   "errors.code.DATA_LIFECYCLE_INVALID_PAGE":
     "페이지는 1부터, 페이지 크기는 1~100으로 선택해 주세요.",
   "errors.code.DATA_LIFECYCLE_INVALID_DAYS":
     "0(삭제할 때까지 보관) 또는 1~3650일을 선택해 주세요.",
-  "errors.code.DEPARTMENT_NOT_FOUND":
-    "부서를 찾을 수 없습니다.",
-  "errors.code.DEPARTMENT_PARENT_NOT_FOUND":
-    "상위 부서를 찾을 수 없습니다.",
-  "errors.code.DEPARTMENT_INVALID_NAME":
-    "부서 이름은 1~120자여야 합니다.",
-  "errors.code.DEPARTMENT_DESCRIPTION_TOO_LONG":
-    "설명은 최대 500자입니다.",
+  "errors.code.DEPARTMENT_NOT_FOUND": "부서를 찾을 수 없습니다.",
+  "errors.code.DEPARTMENT_PARENT_NOT_FOUND": "상위 부서를 찾을 수 없습니다.",
+  "errors.code.DEPARTMENT_INVALID_NAME": "부서 이름은 1~120자여야 합니다.",
+  "errors.code.DEPARTMENT_DESCRIPTION_TOO_LONG": "설명은 최대 500자입니다.",
   "errors.code.DEPARTMENT_DUPLICATE_NAME":
     "같은 상위 부서 아래에 같은 이름의 부서가 이미 있습니다.",
   "errors.code.DEPARTMENT_CYCLE":
@@ -5073,34 +5053,25 @@ export const ko: Record<MessageKey, string> = {
     "워크스페이스의 활성 구성원 1~100명을 선택해 주세요.",
   "errors.code.DEPARTMENT_MEMBER_NOT_FOUND":
     "이 사람은 부서에 속해 있지 않습니다.",
-  "errors.code.DEPARTMENT_SAME_DEPARTMENT":
-    "이동할 다른 부서를 선택해 주세요.",
+  "errors.code.DEPARTMENT_SAME_DEPARTMENT": "이동할 다른 부서를 선택해 주세요.",
   "errors.code.DEPARTMENT_TOO_MANY_USERS":
     "한 번에 최대 200명까지 요청할 수 있습니다.",
-  "errors.code.DEPARTMENT_INVALID_QUERY":
-    "검색어는 최대 100자입니다.",
-  "errors.code.EMAIL_CAMPAIGN_NOT_FOUND":
-    "캠페인을 찾을 수 없습니다.",
+  "errors.code.DEPARTMENT_INVALID_QUERY": "검색어는 최대 100자입니다.",
+  "errors.code.EMAIL_CAMPAIGN_NOT_FOUND": "캠페인을 찾을 수 없습니다.",
   "errors.code.EMAIL_CAMPAIGN_NOT_EDITABLE":
     "초안과 예약된 캠페인만 변경할 수 있습니다. 다시 보내려면 복제해 주세요.",
   "errors.code.EMAIL_CAMPAIGN_NOT_CANCELLABLE":
     "예약되었거나 발송 중인 캠페인만 취소할 수 있습니다.",
   "errors.code.EMAIL_CAMPAIGN_NOT_SENDABLE":
     "이 캠페인은 이미 발송되었거나 취소되었습니다.",
-  "errors.code.EMAIL_CAMPAIGN_SENDING":
-    "삭제하기 전에 캠페인을 취소해 주세요.",
-  "errors.code.EMAIL_CAMPAIGN_NO_RECIPIENTS":
-    "대상에 아직 아무도 없습니다.",
-  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_IN_PAST":
-    "미래 시간을 선택해 주세요.",
+  "errors.code.EMAIL_CAMPAIGN_SENDING": "삭제하기 전에 캠페인을 취소해 주세요.",
+  "errors.code.EMAIL_CAMPAIGN_NO_RECIPIENTS": "대상에 아직 아무도 없습니다.",
+  "errors.code.EMAIL_CAMPAIGN_SCHEDULE_IN_PAST": "미래 시간을 선택해 주세요.",
   "errors.code.EMAIL_CAMPAIGN_SCHEDULE_TOO_FAR":
     "1년 이내의 시간을 선택해 주세요.",
-  "errors.code.EMAIL_CAMPAIGN_NO_TENANT":
-    "먼저 워크스페이스를 선택해 주세요.",
-  "errors.code.EMAIL_CAMPAIGN_INVALID_LINK":
-    "이 링크는 유효하지 않습니다.",
-  "errors.code.EMAIL_CAMPAIGN_NO_EMAIL":
-    "계정에 이메일 주소가 없습니다.",
+  "errors.code.EMAIL_CAMPAIGN_NO_TENANT": "먼저 워크스페이스를 선택해 주세요.",
+  "errors.code.EMAIL_CAMPAIGN_INVALID_LINK": "이 링크는 유효하지 않습니다.",
+  "errors.code.EMAIL_CAMPAIGN_NO_EMAIL": "계정에 이메일 주소가 없습니다.",
   "errors.code.EMAIL_CAMPAIGN_TEST_FAILED":
     "테스트 이메일을 보내지 못했습니다.",
   "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_FOUND":
@@ -5111,24 +5082,18 @@ export const ko: Record<MessageKey, string> = {
     "예약되었거나 발송 중인 캠페인이 이 템플릿을 사용합니다. 먼저 취소해 주세요.",
   "errors.code.EMAIL_SETTINGS_TENANT_REQUIRED":
     "먼저 워크스페이스를 선택해 주세요.",
-  "errors.code.EMAIL_SETTINGS_FORBIDDEN":
-    "이메일 설정을 변경할 수 없습니다.",
-  "errors.code.EMAIL_SETTINGS_NOT_FOUND":
-    "이 항목은 존재하지 않습니다.",
+  "errors.code.EMAIL_SETTINGS_FORBIDDEN": "이메일 설정을 변경할 수 없습니다.",
+  "errors.code.EMAIL_SETTINGS_NOT_FOUND": "이 항목은 존재하지 않습니다.",
   "errors.code.EMAIL_TEMPLATE_NOT_FOUND":
     "이 이메일 또는 언어는 존재하지 않습니다.",
-  "errors.code.EMAIL_TEMPLATE_FORBIDDEN":
-    "이 템플릿을 변경할 수 없습니다.",
+  "errors.code.EMAIL_TEMPLATE_FORBIDDEN": "이 템플릿을 변경할 수 없습니다.",
   "errors.code.EMAIL_TEMPLATE_TENANT_REQUIRED":
     "먼저 워크스페이스를 선택해 주세요.",
-  "errors.code.EMAIL_TEMPLATE_INVALID_SUBJECT":
-    "제목은 1~200자여야 합니다.",
+  "errors.code.EMAIL_TEMPLATE_INVALID_SUBJECT": "제목은 1~200자여야 합니다.",
   "errors.code.EMAIL_TEMPLATE_INVALID_PREHEADER":
     "미리보기 문구는 최대 200자입니다.",
-  "errors.code.EMAIL_TEMPLATE_INVALID_BODY":
-    "본문은 1~100,000자여야 합니다.",
-  "errors.code.EMAIL_TEMPLATE_NO_DRAFT":
-    "게시할 초안이 없습니다.",
+  "errors.code.EMAIL_TEMPLATE_INVALID_BODY": "본문은 1~100,000자여야 합니다.",
+  "errors.code.EMAIL_TEMPLATE_NO_DRAFT": "게시할 초안이 없습니다.",
   "errors.code.EMAIL_TEMPLATE_NO_OVERRIDE":
     "이 워크스페이스는 이 언어에 기본 템플릿을 사용합니다.",
   "errors.code.EMAIL_TEMPLATE_INVALID_RECIPIENTS":
@@ -5137,40 +5102,27 @@ export const ko: Record<MessageKey, string> = {
     "보내기 전에 {names}을(를) 입력해 주세요.",
   "errors.code.HELP_CENTER_ACCESS_DENIED":
     "현재 워크스페이스의 활성 구성원이어야 합니다.",
-  "errors.code.HELP_CENTER_ARTICLE_NOT_FOUND":
-    "도움말 글을 찾을 수 없습니다.",
+  "errors.code.HELP_CENTER_ARTICLE_NOT_FOUND": "도움말 글을 찾을 수 없습니다.",
   "errors.code.HELP_CENTER_VERSION_CONFLICT":
     "글이 변경되었습니다. 새로고침 후 다시 시도해 주세요.",
-  "errors.code.HELP_CENTER_TICKET_NOT_FOUND":
-    "지원 요청을 찾을 수 없습니다.",
-  "errors.code.JOB_FORBIDDEN":
-    "백그라운드 작업을 관리할 수 없습니다.",
-  "errors.code.JOB_NOT_FOUND":
-    "이 작업은 존재하지 않거나 할당되지 않았습니다.",
-  "errors.code.JOB_UNKNOWN_JOB":
-    "이 작업은 선언되지 않았습니다.",
+  "errors.code.HELP_CENTER_TICKET_NOT_FOUND": "지원 요청을 찾을 수 없습니다.",
+  "errors.code.JOB_FORBIDDEN": "백그라운드 작업을 관리할 수 없습니다.",
+  "errors.code.JOB_NOT_FOUND": "이 작업은 존재하지 않거나 할당되지 않았습니다.",
+  "errors.code.JOB_UNKNOWN_JOB": "이 작업은 선언되지 않았습니다.",
   "errors.code.JOB_INVALID_MAX_DURATION":
     "최대 실행 시간은 {min}~{max}분이어야 합니다.",
-  "errors.code.JOB_INVALID_TIME_ZONE":
-    "목록에서 시간대를 선택해 주세요.",
-  "errors.code.JOB_INVALID_RANGE":
-    "시작일은 종료일보다 앞서야 합니다.",
-  "errors.code.LEGAL_NOT_FOUND":
-    "이 문서 또는 버전은 존재하지 않습니다.",
-  "errors.code.LEGAL_FORBIDDEN":
-    "법률 문서를 변경할 수 없습니다.",
-  "errors.code.LEGAL_INVALID_TITLE":
-    "제목은 1~200자여야 합니다.",
-  "errors.code.LEGAL_INVALID_BODY":
-    "본문은 1~200,000자여야 합니다.",
-  "errors.code.LEGAL_INVALID_NOTE":
-    "메모는 최대 500자입니다.",
+  "errors.code.JOB_INVALID_TIME_ZONE": "목록에서 시간대를 선택해 주세요.",
+  "errors.code.JOB_INVALID_RANGE": "시작일은 종료일보다 앞서야 합니다.",
+  "errors.code.LEGAL_NOT_FOUND": "이 문서 또는 버전은 존재하지 않습니다.",
+  "errors.code.LEGAL_FORBIDDEN": "법률 문서를 변경할 수 없습니다.",
+  "errors.code.LEGAL_INVALID_TITLE": "제목은 1~200자여야 합니다.",
+  "errors.code.LEGAL_INVALID_BODY": "본문은 1~200,000자여야 합니다.",
+  "errors.code.LEGAL_INVALID_NOTE": "메모는 최대 500자입니다.",
   "errors.code.NAVIGATION_LAYOUT_TENANT_REQUIRED":
     "먼저 워크스페이스를 선택해 주세요.",
   "errors.code.NOTIFICATION_INVALID_PREFERENCES":
     "알림 설정 값을 지정해 주세요.",
-  "errors.code.NOTIFICATION_NOT_FOUND":
-    "알림을 찾을 수 없습니다.",
+  "errors.code.NOTIFICATION_NOT_FOUND": "알림을 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_ACTION_NOT_FOUND":
     "이 팩 버전에서 액션 유형을 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_ACTION_PROPOSAL_NOT_FOUND":
@@ -5183,14 +5135,12 @@ export const ko: Record<MessageKey, string> = {
     "요청자가 아닌 워크스페이스 소유자만 이 액션을 승인할 수 있습니다.",
   "errors.code.ONTOLOGY_ACTION_NOT_REQUESTER":
     "제안 대상자만 확인할 수 있습니다.",
-  "errors.code.ONTOLOGY_ACTION_NOT_PENDING":
-    "이 제안은 이미 결정되었습니다.",
+  "errors.code.ONTOLOGY_ACTION_NOT_PENDING": "이 제안은 이미 결정되었습니다.",
   "errors.code.ONTOLOGY_ACTION_EXPIRED":
     "제안이 만료되었습니다. 액션을 다시 제안해 주세요.",
   "errors.code.ONTOLOGY_ACTION_CONFLICT":
     "액션 실행 중 개체가 바뀌어 아무것도 적용되지 않았습니다. 다시 시도해 주세요.",
-  "errors.code.ONTOLOGY_ACTION_NOT_REVERTIBLE":
-    "이 액션은 되돌릴 수 없습니다.",
+  "errors.code.ONTOLOGY_ACTION_NOT_REVERTIBLE": "이 액션은 되돌릴 수 없습니다.",
   "errors.code.ONTOLOGY_ACTION_ALREADY_REVERTED":
     "이 액션은 이미 되돌렸습니다.",
   "errors.code.ONTOLOGY_ACTION_CHANGED_SINCE":
@@ -5199,40 +5149,33 @@ export const ko: Record<MessageKey, string> = {
     "이 액션은 워크스페이스 소유자의 승인이 필요합니다. 승인을 요청해 주세요.",
   "errors.code.ONTOLOGY_ENGINE_DATA_ACCESS_DENIED":
     "이 팩의 데이터에 접근할 수 없습니다. 워크스페이스 소유자에게 보기 권한을 요청해 주세요.",
-  "errors.code.ONTOLOGY_ENGINE_OBJECT_NOT_FOUND":
-    "개체를 찾을 수 없습니다.",
+  "errors.code.ONTOLOGY_ENGINE_OBJECT_NOT_FOUND": "개체를 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_ENGINE_NO_PUBLISHED_VERSION":
     "팩에 개체를 읽을 게시된 버전이 없습니다.",
   "errors.code.ONTOLOGY_ENGINE_PROPERTY_RESTRICTED":
     "'{objectType}'의 '{property}'은(는) 내 역할에서 제한되어 필터, 정렬, 그룹화, 추적, 반환할 수 없습니다.",
-  "errors.code.ONTOLOGY_INTEGRATION_NOT_FOUND":
-    "연동을 찾을 수 없습니다.",
+  "errors.code.ONTOLOGY_INTEGRATION_NOT_FOUND": "연동을 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_INTEGRATION_DUPLICATE":
     "같은 이름 또는 호스트의 연동이 이미 있습니다.",
-  "errors.code.ONTOLOGY_PACK_NOT_FOUND":
-    "온톨로지 팩을 찾을 수 없습니다.",
+  "errors.code.ONTOLOGY_PACK_NOT_FOUND": "온톨로지 팩을 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_VERSION_NOT_FOUND":
     "온톨로지 팩 버전을 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_DEFINITION_NOT_FOUND":
     "이 버전에서 정의를 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_PACK_API_NAME_EXISTS":
     "이 API 이름의 팩이 이미 있습니다.",
-  "errors.code.ONTOLOGY_ACCESS_DENIED":
-    "이 온톨로지에 필요한 권한이 없습니다.",
+  "errors.code.ONTOLOGY_ACCESS_DENIED": "이 온톨로지에 필요한 권한이 없습니다.",
   "errors.code.ONTOLOGY_CREATE_DENIED":
     "온톨로지를 만들거나 가져올 수 없습니다.",
   "errors.code.ONTOLOGY_DEFINITION_EXISTS":
     "이 버전에 같은 API 이름의 정의가 이미 있습니다.",
   "errors.code.ONTOLOGY_DRAFT_EXISTS":
     "팩에 이미 초안이 있습니다. 먼저 게시하거나 삭제해 주세요.",
-  "errors.code.ONTOLOGY_VERSION_NOT_DRAFT":
-    "초안 버전만 변경할 수 있습니다.",
-  "errors.code.ONTOLOGY_PACK_ARCHIVED":
-    "팩이 보관되었습니다.",
+  "errors.code.ONTOLOGY_VERSION_NOT_DRAFT": "초안 버전만 변경할 수 있습니다.",
+  "errors.code.ONTOLOGY_PACK_ARCHIVED": "팩이 보관되었습니다.",
   "errors.code.ONTOLOGY_TOO_MANY_DEFINITIONS":
     "한 버전에는 최대 300개의 정의를 둘 수 있습니다.",
-  "errors.code.ONTOLOGY_NO_PUBLISHED_VERSION":
-    "팩에 게시된 버전이 없습니다.",
+  "errors.code.ONTOLOGY_NO_PUBLISHED_VERSION": "팩에 게시된 버전이 없습니다.",
   "errors.code.ONTOLOGY_VERSION_NOT_PUBLISHED":
     "팩의 게시된 버전만 선택할 수 있습니다.",
   "errors.code.ONTOLOGY_PACK_NOT_ARCHIVED":
@@ -5243,16 +5186,13 @@ export const ko: Record<MessageKey, string> = {
     "이 버전에 검증 오류가 {errorCount}개 있습니다. 게시하기 전에 고쳐 주세요.",
   "errors.code.AUTH_DEVICE_SESSION_INVALID":
     "이 기기의 세션이 유효하지 않거나 만료되었습니다. 다시 로그인해 주세요.",
-  "errors.code.AUTH_FIELDS_REQUIRED":
-    "필수 항목을 입력해 주세요.",
+  "errors.code.AUTH_FIELDS_REQUIRED": "필수 항목을 입력해 주세요.",
   "errors.code.SUBSCRIPTION_CHECKOUT_NOT_FOUND":
     "결제 세션을 찾을 수 없습니다.",
   "errors.code.SUBSCRIPTION_NO_BILLING_ACCOUNT":
     "관리할 Stripe 구독이 없습니다.",
-  "errors.code.SUBSCRIPTION_USER_NOT_FOUND":
-    "사용자를 찾을 수 없습니다.",
-  "errors.code.SUBSCRIPTION_PAYMENT_NOT_FOUND":
-    "결제를 찾을 수 없습니다.",
+  "errors.code.SUBSCRIPTION_USER_NOT_FOUND": "사용자를 찾을 수 없습니다.",
+  "errors.code.SUBSCRIPTION_PAYMENT_NOT_FOUND": "결제를 찾을 수 없습니다.",
   "errors.code.SUBSCRIPTION_INVALID_PAYMENT_COMPLETION":
     "결제 완료 상태가 필요합니다.",
   "errors.code.USER_SELF_LIFECYCLE_CHANGE":
@@ -5265,42 +5205,33 @@ export const ko: Record<MessageKey, string> = {
     "삭제하기 전에 계정을 비활성화해 주세요.",
   "errors.code.USER_HAS_RELATED_DATA":
     "계정에 멤버십이나 보존된 데이터가 있습니다. 사용하지 않는 멤버십을 제거하거나 계정을 비활성 상태로 두세요.",
-  "errors.code.USER_NOT_FOUND":
-    "사용자를 찾을 수 없습니다.",
+  "errors.code.USER_NOT_FOUND": "사용자를 찾을 수 없습니다.",
   "errors.code.USER_CURRENT_PASSWORD_INVALID":
     "현재 비밀번호가 올바르지 않습니다.",
-  "errors.code.USER_PASSWORD_REQUIRED":
-    "비밀번호를 입력해 주세요.",
+  "errors.code.USER_PASSWORD_REQUIRED": "비밀번호를 입력해 주세요.",
   "errors.code.STATISTICS_INVALID_PERIOD":
     "기간은 7일, 30일, 90일 중에서 선택해 주세요.",
   "errors.code.TENANT_STATUS_ACTION_REQUIRED":
     "테넌트 상태는 별도의 활성화·비활성화 작업으로 변경해 주세요.",
-  "errors.code.TENANT_NOT_FOUND":
-    "이 주소에 대한 활성 테넌트가 없습니다.",
-  "errors.code.TENANT_INVALID_HOST":
-    "호스트가 올바르지 않습니다.",
+  "errors.code.TENANT_NOT_FOUND": "이 주소에 대한 활성 테넌트가 없습니다.",
+  "errors.code.TENANT_INVALID_HOST": "호스트가 올바르지 않습니다.",
   "errors.code.TENANT_INVALID_TENANT_CONTEXT":
     "요청한 워크스페이스가 올바르지 않습니다.",
   "errors.code.TENANT_MEMBERSHIP_REQUIRED":
     "이 워크스페이스의 구성원이 아닙니다.",
   "errors.code.TENANT_REGISTRATION_DISABLED":
     "이 비공개 워크스페이스는 자체 가입을 허용하지 않습니다.",
-  "errors.code.TENANT_MANAGEMENT_NOT_FOUND":
-    "테넌트를 찾을 수 없습니다.",
-  "errors.code.TENANT_INACTIVE":
-    "테넌트가 비활성 상태입니다.",
+  "errors.code.TENANT_MANAGEMENT_NOT_FOUND": "테넌트를 찾을 수 없습니다.",
+  "errors.code.TENANT_INACTIVE": "테넌트가 비활성 상태입니다.",
   "errors.code.TENANT_SLUG_ALREADY_EXISTS":
     "이 식별자를 쓰는 테넌트가 이미 있습니다.",
   "errors.code.TENANT_DOMAIN_ALREADY_EXISTS":
     "이 호스트는 이미 테넌트에 할당되어 있습니다.",
-  "errors.code.TENANT_DOMAIN_NOT_FOUND":
-    "테넌트 도메인을 찾을 수 없습니다.",
-  "errors.code.TENANT_MEMBER_NOT_FOUND":
-    "멤버십을 찾을 수 없습니다.",
+  "errors.code.TENANT_DOMAIN_NOT_FOUND": "테넌트 도메인을 찾을 수 없습니다.",
+  "errors.code.TENANT_MEMBER_NOT_FOUND": "멤버십을 찾을 수 없습니다.",
   "errors.code.TENANT_MEMBER_ALREADY_EXISTS":
     "이 사람은 이미 테넌트의 구성원입니다.",
-  "errors.code.TENANT_USER_NOT_FOUND":
-    "이 이메일로 된 계정이 없습니다.",
+  "errors.code.TENANT_USER_NOT_FOUND": "이 이메일로 된 계정이 없습니다.",
   "errors.code.TENANT_USER_INACTIVE":
     "멤버십을 활성화하기 전에 계정이 인증되고 활성 상태여야 합니다.",
   "errors.code.AGENT_ACTIONS_INVALID":
@@ -5345,10 +5276,8 @@ export const ko: Record<MessageKey, string> = {
     "그룹에는 에이전트 {min}~{max}개가 필요합니다.",
   "errors.code.AGENT_GROUP_MEMBER_DUPLICATE":
     "각 에이전트는 그룹에 한 번만 참여할 수 있습니다.",
-  "errors.code.AGENT_GROUP_MESSAGE_INVALID":
-    "메시지는 1~10,000자여야 합니다.",
-  "errors.code.AGENT_GROUP_NAME_INVALID":
-    "그룹 이름은 1~120자여야 합니다.",
+  "errors.code.AGENT_GROUP_MESSAGE_INVALID": "메시지는 1~10,000자여야 합니다.",
+  "errors.code.AGENT_GROUP_NAME_INVALID": "그룹 이름은 1~120자여야 합니다.",
   "errors.code.AGENT_GROUP_TOO_MANY_ATTACHMENTS":
     "서로 다른 파일을 최대 {max}개까지 첨부할 수 있습니다.",
   "errors.code.AGENT_KNOWLEDGE_CONTENT_TYPE_UNSUPPORTED":
@@ -5359,24 +5288,20 @@ export const ko: Record<MessageKey, string> = {
     "권한(또는 역할)을 지정해 주세요.",
   "errors.code.AGENT_MEMBER_PERMISSION_UNKNOWN":
     "알 수 없는 에이전트 권한입니다.",
-  "errors.code.AGENT_MODEL_DUPLICATE":
-    "각 모델은 한 번만 선택할 수 있습니다.",
+  "errors.code.AGENT_MODEL_DUPLICATE": "각 모델은 한 번만 선택할 수 있습니다.",
   "errors.code.AGENT_ONTOLOGIES_REQUIRED":
     "에이전트의 온톨로지를 나열해 주세요. 빈 목록이면 모두 제거됩니다.",
   "errors.code.AGENT_ONTOLOGIES_TOO_MANY":
     "에이전트는 최대 {max}개의 온톨로지를 읽을 수 있습니다.",
   "errors.code.AGENT_ONTOLOGY_DUPLICATE":
     "각 온톨로지는 한 번만 선택할 수 있습니다.",
-  "errors.code.AGENT_ONTOLOGY_ID_REQUIRED":
-    "각 온톨로지에는 ID가 필요합니다.",
+  "errors.code.AGENT_ONTOLOGY_ID_REQUIRED": "각 온톨로지에는 ID가 필요합니다.",
   "errors.code.AGENT_PROVIDER_NAME_VOICE_ONLY":
     "공급자 에이전트 이름은 음성일 때만 설정할 수 있습니다.",
-  "errors.code.AGENT_PROVIDER_UNSUPPORTED":
-    "이 공급자는 지원되지 않습니다.",
+  "errors.code.AGENT_PROVIDER_UNSUPPORTED": "이 공급자는 지원되지 않습니다.",
   "errors.code.AGENT_PROVIDER_VERSION_VOICE_ONLY":
     "공급자 에이전트 버전은 음성일 때만 설정할 수 있습니다.",
-  "errors.code.AGENT_TEMPERATURE_INVALID":
-    "온도는 0~2 사이여야 합니다.",
+  "errors.code.AGENT_TEMPERATURE_INVALID": "온도는 0~2 사이여야 합니다.",
   "errors.code.AGENT_VOICE_CACHED_PRICE_TOO_HIGH":
     "캐시 입력 가격은 텍스트 입력 가격보다 높을 수 없습니다.",
   "errors.code.AGENT_VOICE_PRICES_INVALID":
@@ -5413,16 +5338,14 @@ export const ko: Record<MessageKey, string> = {
     "사용자 ID 또는 이메일로 계정을 선택해 주세요.",
   "errors.code.BILLING_GRANT_AMOUNT_INVALID":
     "받은 금액은 0 이상이며 소수점 둘째 자리까지입니다.",
-  "errors.code.BILLING_GRANT_CURRENCY_INVALID":
-    "USD 또는 VND를 사용해 주세요.",
+  "errors.code.BILLING_GRANT_CURRENCY_INVALID": "USD 또는 VND를 사용해 주세요.",
   "errors.code.BILLING_GRANT_EXPIRY_INVALID":
     "결제 만료일은 미래이며 {years}년 이내여야 합니다.",
   "errors.code.BILLING_GRANT_EXPIRY_REQUIRED":
     "요금제 결제 만료일을 선택해 주세요.",
   "errors.code.BILLING_GRANT_REASON_INVALID":
     "요금제를 직접 지정하는 이유를 적어 주세요(3~{max}자).",
-  "errors.code.BILLING_LIMITS_REQUIRED":
-    "사용 한도를 입력해 주세요.",
+  "errors.code.BILLING_LIMITS_REQUIRED": "사용 한도를 입력해 주세요.",
   "errors.code.BILLING_LONG_PRICE_TOO_HIGH":
     "6개월 또는 12개월 가격은 모두 {max} USD 이하여야 합니다.",
   "errors.code.BILLING_MONTHLY_PRICE_INVALID":
@@ -5433,30 +5356,25 @@ export const ko: Record<MessageKey, string> = {
     "배수는 {min}~{max}이며 소수점 둘째 자리까지입니다.",
   "errors.code.BILLING_PLANS_INCOMPLETE":
     "세 가지 요금제를 각각 한 번씩 입력해 주세요.",
-  "errors.code.BILLING_PLAN_ONE_ENABLED":
-    "요금제를 하나 이상 켜 두세요.",
+  "errors.code.BILLING_PLAN_ONE_ENABLED": "요금제를 하나 이상 켜 두세요.",
   "errors.code.BILLING_PROMOTION_END_BEFORE_START":
     "종료는 시작 이후여야 합니다.",
   "errors.code.BILLING_PROMOTION_PLANS_REQUIRED":
     "요금제를 하나 이상 선택해 주세요.",
-  "errors.code.BILLING_TAX_REQUIRED":
-    "세금 설정을 입력해 주세요.",
+  "errors.code.BILLING_TAX_REQUIRED": "세금 설정을 입력해 주세요.",
   "errors.code.BILLING_TIERS_INCOMPLETE":
     "Pro, Max, Ultra를 각각 한 번씩 입력해 주세요.",
   "errors.code.BILLING_TIER_ONE_ON_SALE":
     "유료 요금제를 하나 이상 판매 중으로 두세요.",
-  "errors.code.BILLING_VAT_INVALID":
-    "VAT는 0~{max}%여야 합니다.",
+  "errors.code.BILLING_VAT_INVALID": "VAT는 0~{max}%여야 합니다.",
   "errors.code.BILLING_VND_RATE_INVALID":
     "VND 환율은 {min}~{max}이며 소수점 둘째 자리까지입니다.",
   "errors.code.BILLING_WEEKLY_BELOW_SESSION":
     "주간 한도는 세션 한도 이상이어야 합니다.",
-  "errors.code.CONTENT_TRANSLATION_KEYS_DUPLICATE":
-    "키는 중복될 수 없습니다.",
+  "errors.code.CONTENT_TRANSLATION_KEYS_DUPLICATE": "키는 중복될 수 없습니다.",
   "errors.code.CONTENT_TRANSLATION_KEY_REQUIRED":
     "각 텍스트에는 키가 필요합니다.",
-  "errors.code.CONTENT_TRANSLATION_NOTHING":
-    "번역할 내용이 없습니다.",
+  "errors.code.CONTENT_TRANSLATION_NOTHING": "번역할 내용이 없습니다.",
   "errors.code.CONTENT_TRANSLATION_SOURCE_REQUIRED":
     "원본 언어를 선택해 주세요.",
   "errors.code.CONTENT_TRANSLATION_TARGETS_REQUIRED":
@@ -5479,8 +5397,7 @@ export const ko: Record<MessageKey, string> = {
     "요일 값 '{value}'이(가) 올바르지 않습니다.",
   "errors.code.CRON_FIELD_COUNT":
     "일정은 분 시 일 월 요일의 다섯 항목으로 지정합니다({timeZone}).",
-  "errors.code.CRON_HOUR_OUT_OF_RANGE":
-    "시은(는) {min}~{max} 사이여야 합니다.",
+  "errors.code.CRON_HOUR_OUT_OF_RANGE": "시은(는) {min}~{max} 사이여야 합니다.",
   "errors.code.CRON_HOUR_STEP_INVALID":
     "시 간격 '{step}'은(는) 양수가 아닙니다.",
   "errors.code.CRON_HOUR_VALUE_INVALID":
@@ -5505,36 +5422,29 @@ export const ko: Record<MessageKey, string> = {
     "선택한 부서가 이 워크스페이스에 없습니다.",
   "errors.code.EMAIL_CAMPAIGN_KIND_INVALID":
     "프로모션 또는 공지를 선택해 주세요.",
-  "errors.code.EMAIL_CAMPAIGN_NAME_REQUIRED":
-    "캠페인 이름을 입력해 주세요.",
-  "errors.code.EMAIL_CAMPAIGN_NAME_TOO_LONG":
-    "이름은 최대 200자입니다.",
+  "errors.code.EMAIL_CAMPAIGN_NAME_REQUIRED": "캠페인 이름을 입력해 주세요.",
+  "errors.code.EMAIL_CAMPAIGN_NAME_TOO_LONG": "이름은 최대 200자입니다.",
   "errors.code.EMAIL_CAMPAIGN_PERSON_NOT_MEMBER":
     "선택한 사람이 이 워크스페이스의 구성원이 아닙니다.",
   "errors.code.EMAIL_CAMPAIGN_TEST_NOT_SENT":
     "테스트 이메일을 보내지 못했습니다({reason}).",
   "errors.code.EMAIL_CAMPAIGN_TEST_RATE_LIMITED":
     "워크스페이스가 분당 이메일 한도에 도달했습니다. 1분 후 다시 시도해 주세요.",
-  "errors.code.EMAIL_CODE_EXPIRED":
-    "인증 코드가 만료되었습니다.",
+  "errors.code.EMAIL_CODE_EXPIRED": "인증 코드가 만료되었습니다.",
   "errors.code.EMAIL_CODE_TEMPLATE_UNKNOWN":
     "일회용 코드용 이메일 템플릿을 알 수 없습니다.",
   "errors.code.EMAIL_LAYOUT_BODY_ONCE":
     "레이아웃에는 {slot}이(가) 정확히 한 번 들어가야 합니다.",
-  "errors.code.EMAIL_LAYOUT_EMPTY":
-    "레이아웃이 비어 있습니다.",
-  "errors.code.EMAIL_LAYOUT_NOTE_TOO_LONG":
-    "메모는 최대 200자입니다.",
-  "errors.code.EMAIL_LAYOUT_TOO_LONG":
-    "레이아웃은 최대 100,000자입니다.",
+  "errors.code.EMAIL_LAYOUT_EMPTY": "레이아웃이 비어 있습니다.",
+  "errors.code.EMAIL_LAYOUT_NOTE_TOO_LONG": "메모는 최대 200자입니다.",
+  "errors.code.EMAIL_LAYOUT_TOO_LONG": "레이아웃은 최대 100,000자입니다.",
   "errors.code.EMAIL_LAYOUT_UNKNOWN_SLOT":
     "{slot}은(는) 레이아웃 자리가 아닙니다.",
   "errors.code.EMAIL_SETTINGS_ACCENT_COLOR_INVALID":
     "강조 색상은 #rrggbb 형식으로 입력해 주세요.",
   "errors.code.EMAIL_SETTINGS_EMAIL_INVALID":
     "유효한 이메일 주소를 입력해 주세요.",
-  "errors.code.EMAIL_SETTINGS_FOOTER_TOO_LONG":
-    "바닥글은 최대 500자입니다.",
+  "errors.code.EMAIL_SETTINGS_FOOTER_TOO_LONG": "바닥글은 최대 500자입니다.",
   "errors.code.EMAIL_SETTINGS_LOCAL_PART_INVALID":
     "@ 앞부분에는 영문자, 숫자, 마침표, - _ +만 쓸 수 있습니다.",
   "errors.code.EMAIL_SETTINGS_RATE_INVALID":
@@ -5555,8 +5465,7 @@ export const ko: Record<MessageKey, string> = {
     "유효한 테스트 주소를 입력해 주세요.",
   "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_REQUIRED":
     "테스트 모드에는 모든 이메일을 받을 주소가 필요합니다.",
-  "errors.code.EMAIL_SUPPRESSION_NOTE_TOO_LONG":
-    "메모는 최대 500자입니다.",
+  "errors.code.EMAIL_SUPPRESSION_NOTE_TOO_LONG": "메모는 최대 500자입니다.",
   "errors.code.EMAIL_TEMPLATE_LANGUAGES_REQUIRED":
     "번역할 언어를 선택해 주세요.",
   "errors.code.EMAIL_TEMPLATE_MISSING_VARIABLE":
@@ -5575,8 +5484,7 @@ export const ko: Record<MessageKey, string> = {
     "요약은 언어별로 최대 {max}자입니다.",
   "errors.code.HELP_ARTICLE_TITLE_TOO_LONG":
     "제목은 언어별로 최대 {max}자입니다.",
-  "errors.code.JOB_INVALID_CRON":
-    "일정이 올바르지 않습니다.",
+  "errors.code.JOB_INVALID_CRON": "일정이 올바르지 않습니다.",
   "errors.code.NAVIGATION_GROUP_EMPTY":
     "각 그룹에는 페이지가 하나 이상 있어야 합니다.",
   "errors.code.NAVIGATION_GROUP_ID_INVALID":
@@ -5585,18 +5493,16 @@ export const ko: Record<MessageKey, string> = {
     "각 그룹에는 이름이 필요합니다.",
   "errors.code.NAVIGATION_GROUP_NAME_TOO_LONG":
     "그룹 이름은 최대 {max}자입니다.",
-  "errors.code.NAVIGATION_GROUP_NAME_UNKNOWN":
-    "알 수 없는 그룹 이름입니다.",
+  "errors.code.NAVIGATION_GROUP_NAME_UNKNOWN": "알 수 없는 그룹 이름입니다.",
   "errors.code.NAVIGATION_GROUP_TOO_MANY_PAGES":
     "그룹에는 최대 {max}개의 페이지를 넣을 수 있습니다.",
   "errors.code.NAVIGATION_PAGE_ADDRESS_INVALID":
-    "페이지 주소는 \"/\" 하나로 시작해야 합니다.",
+    '페이지 주소는 "/" 하나로 시작해야 합니다.',
   "errors.code.NAVIGATION_PAGE_IN_TWO_GROUPS":
     "각 페이지는 한 그룹에만 속할 수 있습니다.",
   "errors.code.NAVIGATION_TOO_MANY_GROUPS":
     "메뉴에는 최대 {max}개의 그룹을 둘 수 있습니다.",
-  "errors.code.ONTOLOGY_ACTION_CRITERION_FAILED":
-    "{message}",
+  "errors.code.ONTOLOGY_ACTION_CRITERION_FAILED": "{message}",
   "errors.code.ONTOLOGY_ACTION_NEEDS_CONFIRMATION":
     "'{action}'은(는) 확인이 필요해 자동화로 실행할 수 없습니다.",
   "errors.code.ONTOLOGY_ACTION_NOT_ALLOWED_FOR_AGENT":
@@ -5609,22 +5515,18 @@ export const ko: Record<MessageKey, string> = {
     "'{parameter}'에 대한 {objectType} '{key}'을(를) 찾을 수 없습니다.",
   "errors.code.ONTOLOGY_ACTION_PARAMETERS_NOT_OBJECT":
     "매개변수는 이름과 값으로 된 JSON 개체여야 합니다.",
-  "errors.code.ONTOLOGY_ACTION_PARAMETER_INVALID":
-    "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_INVALID": "'{parameter}': {problem}",
   "errors.code.ONTOLOGY_ACTION_PARAMETER_NOT_ALLOWED":
     "'{parameter}'은(는) {allowed} 중 하나여야 합니다.",
   "errors.code.ONTOLOGY_ACTION_PARAMETER_REQUIRED":
     "'{parameter}'({apiName})은(는) 필수입니다.",
   "errors.code.ONTOLOGY_ACTION_PARAMETER_TAKES_KEY":
     "'{parameter}'({apiName})은(는) {objectType} 키를 개체가 아닌 텍스트로 받습니다.",
-  "errors.code.ONTOLOGY_ACTION_PARAMETER_VIOLATION":
-    "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_VIOLATION": "'{parameter}': {problem}",
   "errors.code.ONTOLOGY_ACTION_PROPERTY_EMPTY":
     "'{property}'은(는) 비워 둘 수 없습니다.",
-  "errors.code.ONTOLOGY_ACTION_PROPERTY_INVALID":
-    "'{property}': {problem}",
-  "errors.code.ONTOLOGY_ACTION_PROPERTY_VIOLATION":
-    "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_INVALID": "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_VIOLATION": "'{property}': {problem}",
   "errors.code.ONTOLOGY_ACTION_SYSTEM_SOURCE_READ_ONLY":
     "시스템 소스 '{source}'은(는) 편집할 수 없습니다.",
   "errors.code.ONTOLOGY_ACTION_UNKNOWN_PARAMETER":
@@ -5661,16 +5563,13 @@ export const ko: Record<MessageKey, string> = {
     "데이터베이스 '{database}'에 연결할 수 없습니다.",
   "errors.code.ONTOLOGY_DATA_FILE_INVALID":
     "10MiB 이하의 .xlsx 또는 .csv 파일을 선택해 주세요.",
-  "errors.code.ONTOLOGY_DEFINITION_KIND_UNKNOWN":
-    "알 수 없는 정의 유형입니다.",
-  "errors.code.ONTOLOGY_FILES_TOO_LARGE":
-    "온톨로지 파일이 2MiB를 넘습니다.",
+  "errors.code.ONTOLOGY_DEFINITION_KIND_UNKNOWN": "알 수 없는 정의 유형입니다.",
+  "errors.code.ONTOLOGY_FILES_TOO_LARGE": "온톨로지 파일이 2MiB를 넘습니다.",
   "errors.code.ONTOLOGY_FILE_NOT_OBJECT":
     "온톨로지 파일은 JSON 개체여야 합니다.",
   "errors.code.ONTOLOGY_FILE_UNREADABLE":
     "온톨로지 파일을 읽을 수 없습니다: {detail}",
-  "errors.code.ONTOLOGY_IMPORTS_ITSELF":
-    "팩은 자기 자신을 가져올 수 없습니다.",
+  "errors.code.ONTOLOGY_IMPORTS_ITSELF": "팩은 자기 자신을 가져올 수 없습니다.",
   "errors.code.ONTOLOGY_IMPORT_NAME_INVALID":
     "'{name}'은(는) 팩 API 이름이 아닙니다.",
   "errors.code.ONTOLOGY_INTEGRATION_DESCRIPTION_TOO_LONG":
@@ -5689,18 +5588,15 @@ export const ko: Record<MessageKey, string> = {
     "먼저 온톨로지 모델(.ttl)을 업로드해 주세요.",
   "errors.code.ONTOLOGY_MODEL_INVALID":
     "모델에 오류가 {count}개 있습니다: {issues}",
-  "errors.code.ONTOLOGY_MODEL_MISSING":
-    "온톨로지 모델이 없습니다.",
+  "errors.code.ONTOLOGY_MODEL_MISSING": "온톨로지 모델이 없습니다.",
   "errors.code.ONTOLOGY_MODEL_UNREADABLE":
     "저장된 온톨로지 모델을 읽을 수 없습니다. 다시 업로드해 주세요.",
-  "errors.code.ONTOLOGY_NOTES_TOO_LONG":
-    "메모가 2,000자를 넘습니다.",
+  "errors.code.ONTOLOGY_NOTES_TOO_LONG": "메모가 2,000자를 넘습니다.",
   "errors.code.ONTOLOGY_NO_LUMORA_DEFAULT":
     "이 온톨로지에는 Lumora 기본값이 없습니다.",
   "errors.code.ONTOLOGY_PLAN_ALREADY_LINKED":
     "{from}와(과) {to}은(는) 이미 연결되어 있습니다.",
-  "errors.code.ONTOLOGY_PLAN_FUNCTION_FAILED":
-    "{function}: {problem}",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_FAILED": "{function}: {problem}",
   "errors.code.ONTOLOGY_PLAN_FUNCTION_VALUE_INVALID":
     "{function}: '{property}': {problem}",
   "errors.code.ONTOLOGY_PLAN_LINK_OBJECTS_REQUIRED":
@@ -5715,8 +5611,7 @@ export const ko: Record<MessageKey, string> = {
     "이 액션에는 '{parameter}'이(가) 필요합니다.",
   "errors.code.ONTOLOGY_PLAN_PROPERTY_REQUIRED":
     "{objectType}을(를) 만들려면 '{property}'이(가) 필요합니다.",
-  "errors.code.ONTOLOGY_PLAN_RULE_KIND_UNKNOWN":
-    "알 수 없는 규칙 유형입니다.",
+  "errors.code.ONTOLOGY_PLAN_RULE_KIND_UNKNOWN": "알 수 없는 규칙 유형입니다.",
   "errors.code.ONTOLOGY_QUERY_AGGREGATE_NEEDS_NUMBER":
     "{function}에는 '{objectType}'의 숫자 속성이 필요합니다.",
   "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_INVALID":
@@ -5743,8 +5638,7 @@ export const ko: Record<MessageKey, string> = {
     "'{link}'은(는) '{objectType}'의 연결이 아닙니다. 연결: {links}.",
   "errors.code.ONTOLOGY_QUERY_OPERATOR_NOT_APPLICABLE":
     "{operator}은(는) '{property}'({valueKind})에 적용되지 않습니다.",
-  "errors.code.ONTOLOGY_QUERY_OPERATOR_UNKNOWN":
-    "알 수 없는 연산자입니다.",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_UNKNOWN": "알 수 없는 연산자입니다.",
   "errors.code.ONTOLOGY_QUERY_PROPERTY_UNKNOWN":
     "'{property}'은(는) '{objectType}'의 속성이 아닙니다. 속성: {properties}.",
   "errors.code.ONTOLOGY_QUERY_SORT_LIST":
@@ -5761,8 +5655,7 @@ export const ko: Record<MessageKey, string> = {
     "소유자는 모든 권한을 가지며 변경할 수 없습니다.",
   "errors.code.ONTOLOGY_SHARE_PERMISSION_UNKNOWN":
     "알 수 없는 권한입니다. {permissions}을(를) 사용해 주세요.",
-  "errors.code.ONTOLOGY_SHARE_SELF":
-    "자신의 접근 권한은 변경할 수 없습니다.",
+  "errors.code.ONTOLOGY_SHARE_SELF": "자신의 접근 권한은 변경할 수 없습니다.",
   "errors.code.ONTOLOGY_SOURCE_FILE_NAME_INVALID":
     "이름이 300자 이내인 .xlsx 또는 .csv 파일을 업로드해 주세요.",
   "errors.code.ONTOLOGY_SOURCE_FILE_SIZE_INVALID":
@@ -5771,8 +5664,7 @@ export const ko: Record<MessageKey, string> = {
     "파일 내용이 형식과 맞지 않습니다.",
   "errors.code.ONTOLOGY_SOURCE_KIND_NOT_CONNECTED":
     "{sourceKind} 소스는 아직 연결되지 않았습니다.",
-  "errors.code.ONTOLOGY_SPEC_TOO_LONG":
-    "운영 사양이 {max}자를 넘습니다.",
+  "errors.code.ONTOLOGY_SPEC_TOO_LONG": "운영 사양이 {max}자를 넘습니다.",
   "errors.code.ONTOLOGY_SYSTEM_SOURCE_UNAVAILABLE":
     "시스템 소스 '{source}'을(를) 사용할 수 없습니다.",
   "errors.code.ONTOLOGY_THREAD_TITLE_ONLY":
@@ -5783,8 +5675,7 @@ export const ko: Record<MessageKey, string> = {
     "Turtle 파일을 읽을 수 없습니다: {detail}",
   "errors.code.ONTOLOGY_TTL_NAME_INVALID":
     "이름이 300자 이내인 Turtle 파일(.ttl)을 업로드해 주세요.",
-  "errors.code.ONTOLOGY_TTL_NOT_UTF8":
-    "파일이 UTF-8 텍스트가 아닙니다.",
+  "errors.code.ONTOLOGY_TTL_NOT_UTF8": "파일이 UTF-8 텍스트가 아닙니다.",
   "errors.code.ONTOLOGY_TTL_SIZE_INVALID":
     "온톨로지 파일은 1바이트~2MiB여야 합니다.",
   "errors.code.ONTOLOGY_TYPE_NOT_BOUND":
@@ -5793,28 +5684,23 @@ export const ko: Record<MessageKey, string> = {
     "'{host}'은(는) 테넌트의 허용 호스트 목록에 없습니다.",
   "errors.code.OUTBOUND_URL_HAS_CREDENTIALS":
     "자격 증명은 URL이 아니라 커넥터의 자격 증명 참조에 넣어 주세요.",
-  "errors.code.OUTBOUND_URL_NOT_ABSOLUTE":
-    "절대 URL을 입력해 주세요.",
+  "errors.code.OUTBOUND_URL_NOT_ABSOLUTE": "절대 URL을 입력해 주세요.",
   "errors.code.OUTBOUND_URL_NOT_HTTPS":
     "HTTPS를 사용해 주세요(HTTP는 로컬 루프백 호스트에만 허용됩니다).",
   "errors.code.SESSION_INPUT_NOT_DATE":
     "{label}: 날짜(YYYY-MM-DD)를 입력해 주세요.",
-  "errors.code.SESSION_INPUT_NOT_NUMBER":
-    "{label}: 숫자를 입력해 주세요.",
+  "errors.code.SESSION_INPUT_NOT_NUMBER": "{label}: 숫자를 입력해 주세요.",
   "errors.code.SESSION_INPUT_NOT_YES_NO":
     "{label}: 예 또는 아니요를 선택해 주세요.",
-  "errors.code.SESSION_INPUT_REQUIRED":
-    "{label}을(를) 입력해 주세요.",
+  "errors.code.SESSION_INPUT_REQUIRED": "{label}을(를) 입력해 주세요.",
   "errors.code.SESSION_INPUT_TEXT_INVALID":
     "{label}: 한 줄에 최대 {max}자까지 입력해 주세요.",
-  "errors.code.SESSION_INPUT_UNKNOWN":
-    "에이전트에 '{input}' 입력이 없습니다.",
+  "errors.code.SESSION_INPUT_UNKNOWN": "에이전트에 '{input}' 입력이 없습니다.",
   "errors.code.SKILL_GITHUB_ADDRESS_INVALID":
     "https://github.com/owner/repository/tree/main/skills/name 같은 GitHub 주소를 사용해 주세요.",
   "errors.code.SKILL_GITHUB_BAD_RESPONSE":
     "GitHub가 JSON이 아닌 응답을 보냈습니다.",
-  "errors.code.SKILL_GITHUB_FILE_TOO_LARGE":
-    "파일이 너무 큽니다.",
+  "errors.code.SKILL_GITHUB_FILE_TOO_LARGE": "파일이 너무 큽니다.",
   "errors.code.SKILL_GITHUB_LIST_FAILED":
     "저장소의 파일 목록을 가져오지 못했습니다.",
   "errors.code.SKILL_GITHUB_NOTHING_FOUND":
@@ -5823,40 +5709,31 @@ export const ko: Record<MessageKey, string> = {
     "해당 저장소, 브랜치 또는 폴더를 찾을 수 없습니다(비공개일 수 있습니다).",
   "errors.code.SKILL_GITHUB_RATE_LIMITED":
     "GitHub는 로그인하지 않은 읽기 횟수를 제한합니다. 1시간 후 다시 시도하거나 .zip을 업로드해 주세요.",
-  "errors.code.SKILL_GITHUB_REFUSED":
-    "GitHub가 요청을 거부했습니다({status}).",
-  "errors.code.SKILL_GITHUB_TIMEOUT":
-    "GitHub가 제때 응답하지 않았습니다.",
+  "errors.code.SKILL_GITHUB_REFUSED": "GitHub가 요청을 거부했습니다({status}).",
+  "errors.code.SKILL_GITHUB_TIMEOUT": "GitHub가 제때 응답하지 않았습니다.",
   "errors.code.SKILL_GITHUB_TOO_MANY_FILES":
     "폴더에 파일이 너무 많습니다. 스킬 하나의 폴더를 선택해 주세요.",
-  "errors.code.SKILL_GITHUB_UNREACHABLE":
-    "GitHub에 연결할 수 없습니다.",
+  "errors.code.SKILL_GITHUB_UNREACHABLE": "GitHub에 연결할 수 없습니다.",
   "errors.code.SKILL_PACKAGE_DAMAGED":
     "압축 파일이 손상되었습니다. 표시된 크기보다 크게 풀리는 파일이 있습니다.",
-  "errors.code.SKILL_PACKAGE_NOT_ZIP":
-    "파일이 zip 압축 파일이 아닙니다.",
-  "errors.code.SKILL_PACKAGE_TOO_LARGE":
-    "압축 파일을 풀면 40MB를 넘습니다.",
+  "errors.code.SKILL_PACKAGE_NOT_ZIP": "파일이 zip 압축 파일이 아닙니다.",
+  "errors.code.SKILL_PACKAGE_TOO_LARGE": "압축 파일을 풀면 40MB를 넘습니다.",
   "errors.code.SKILL_PACKAGE_TOO_MANY_FILES":
     "압축 파일에 파일이 너무 많습니다.",
   "errors.code.SUPPORT_ASSIGNEE_NOT_HANDLER":
     "이 사람은 이 워크스페이스의 지원 담당자가 아닙니다.",
   "errors.code.SUPPORT_ASSIGN_ONE_HANDLER":
     "사람 또는 부서 중 하나만 선택해 주세요.",
-  "errors.code.SUPPORT_BODY_REQUIRED":
-    "도움이 필요한 내용을 적어 주세요.",
+  "errors.code.SUPPORT_BODY_REQUIRED": "도움이 필요한 내용을 적어 주세요.",
   "errors.code.SUPPORT_DEPARTMENT_NOT_FOUND":
     "이 부서는 이 워크스페이스에 없습니다.",
-  "errors.code.SUPPORT_MESSAGE_REQUIRED":
-    "메시지를 입력해 주세요.",
+  "errors.code.SUPPORT_MESSAGE_REQUIRED": "메시지를 입력해 주세요.",
   "errors.code.SUPPORT_ROUTING_DUPLICATE_TOPIC":
     "각 주제에는 규칙을 하나만 둘 수 있습니다.",
   "errors.code.SUPPORT_ROUTING_HANDLER_REQUIRED":
     "규칙에는 사람 또는 부서가 필요합니다.",
-  "errors.code.SUPPORT_ROUTING_UNKNOWN_TOPIC":
-    "알 수 없는 주제입니다.",
-  "errors.code.SUPPORT_SUBJECT_REQUIRED":
-    "제목을 입력해 주세요.",
+  "errors.code.SUPPORT_ROUTING_UNKNOWN_TOPIC": "알 수 없는 주제입니다.",
+  "errors.code.SUPPORT_SUBJECT_REQUIRED": "제목을 입력해 주세요.",
   "errors.code.TENANT_COLOR_INVALID":
     "색상은 #35695F처럼 16진수 6자리로 입력해 주세요.",
   "errors.code.TENANT_DOMAIN_HOST_INVALID":
@@ -5880,7 +5757,7 @@ export const ko: Record<MessageKey, string> = {
   "errors.code.AI_TRANSLATION_FAILED":
     "번역을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.",
   "errors.code.AI_TRANSLATOR_NOT_ASSIGNED":
-    "아직 콘텐츠를 번역하는 에이전트가 없습니다. 설정 › 에이전트에서 \"콘텐츠 번역\"에 지정해 주세요.",
+    '아직 콘텐츠를 번역하는 에이전트가 없습니다. 설정 › 에이전트에서 "콘텐츠 번역"에 지정해 주세요.',
   "errors.code.BILLING_CARD_DISABLED":
     "이 워크스페이스에서는 카드 결제가 꺼져 있습니다. 다른 결제 방법을 선택해 주세요.",
   "errors.code.BILLING_CHANGE_NEEDS_TRANSFER":
@@ -5903,10 +5780,8 @@ export const ko: Record<MessageKey, string> = {
     "변경할 유료 요금제가 없습니다. 요금제를 선택해 주세요.",
   "errors.code.BILLING_PERIOD_CHANGE_UNSUPPORTED":
     "하위 요금제도 결제 주기는 그대로입니다. 더 짧은 주기로 결제하려면 이번 주기가 끝난 뒤 해지하고 다시 구독해 주세요.",
-  "errors.code.BILLING_PLAN_UNAVAILABLE":
-    "이 요금제는 현재 제공되지 않습니다.",
-  "errors.code.BILLING_PLAN_UNCHANGED":
-    "이미 사용 중인 요금제입니다.",
+  "errors.code.BILLING_PLAN_UNAVAILABLE": "이 요금제는 현재 제공되지 않습니다.",
+  "errors.code.BILLING_PLAN_UNCHANGED": "이미 사용 중인 요금제입니다.",
   "errors.code.BILLING_PROMOTION_IN_USE":
     "이 프로모션은 결제에 사용되었습니다. 삭제하지 말고 비활성화해 주세요.",
   "errors.code.BILLING_PROVIDER_UNAVAILABLE":
@@ -5921,36 +5796,29 @@ export const ko: Record<MessageKey, string> = {
     "지금은 계좌이체를 사용할 수 없습니다. 카드로 결제하거나 나중에 다시 시도해 주세요.",
   "errors.code.CHANNEL_ALREADY_CONNECTED":
     "이 봇 또는 페이지는 이미 에이전트에 연결되어 있습니다.",
-  "errors.code.CHANNEL_DEPARTMENT_NOT_FOUND":
-    "부서를 찾을 수 없습니다.",
-  "errors.code.CHANNEL_EMPTY_TEXT":
-    "메시지를 입력해 주세요.",
+  "errors.code.CHANNEL_DEPARTMENT_NOT_FOUND": "부서를 찾을 수 없습니다.",
+  "errors.code.CHANNEL_EMPTY_TEXT": "메시지를 입력해 주세요.",
   "errors.code.CHANNEL_INVALID_KIND":
     "Telegram 또는 Messenger를 선택해 주세요.",
-  "errors.code.CHANNEL_INVALID_QUERY":
-    "필터가 올바르지 않습니다.",
+  "errors.code.CHANNEL_INVALID_QUERY": "필터가 올바르지 않습니다.",
   "errors.code.CHANNEL_NOT_CONFIGURED":
     "이 채널은 아직 서버에 설정되지 않았습니다. 관리자에게 문의해 주세요.",
-  "errors.code.CHANNEL_PAGE_REQUIRED":
-    "페이지 ID를 입력해 주세요.",
+  "errors.code.CHANNEL_PAGE_REQUIRED": "페이지 ID를 입력해 주세요.",
   "errors.code.CHANNEL_REPLY_WINDOW_CLOSED":
     "Messenger에서는 고객의 마지막 메시지 후 24시간 동안만 답장할 수 있습니다.",
   "errors.code.CHANNEL_SEND_FAILED":
     "메시지를 전송하지 못했습니다. 다시 시도해 주세요.",
-  "errors.code.CHANNEL_TEXT_TOO_LONG":
-    "메시지가 너무 깁니다.",
+  "errors.code.CHANNEL_TEXT_TOO_LONG": "메시지가 너무 깁니다.",
   "errors.code.CHANNEL_TOKEN_REJECTED":
     "앱이 이 토큰을 받아들이지 않았습니다. 확인 후 다시 시도해 주세요.",
-  "errors.code.CHANNEL_TOKEN_REQUIRED":
-    "토큰을 입력해 주세요.",
+  "errors.code.CHANNEL_TOKEN_REQUIRED": "토큰을 입력해 주세요.",
   "errors.code.CHANNEL_WEBHOOK_FAILED":
     "앱이 웹훅을 받아들이지 않았습니다. 잠시 후 다시 시도해 주세요.",
   "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":
     "일부 사람은 이미 다른 부서에 속해 있습니다. 대신 이동시켜 주세요.",
   "errors.code.DEPARTMENT_SELF_JOIN":
     "다른 관리자에게 부서에 추가해 달라고 요청해 주세요.",
-  "errors.code.EMAIL_ALREADY_SUPPRESSED":
-    "이 주소는 이미 목록에 있습니다.",
+  "errors.code.EMAIL_ALREADY_SUPPRESSED": "이 주소는 이미 목록에 있습니다.",
   "errors.code.EMAIL_DELIVERY_NOT_CONFIGURED":
     "이 서버에는 이메일 발송이 설정되지 않아 테스트를 보낼 수 없습니다.",
   "errors.code.EMAIL_RATE_LIMITED":
@@ -5959,20 +5827,15 @@ export const ko: Record<MessageKey, string> = {
     "게시하기 전에 영어와 베트남어 제목, 요약, 본문을 입력해 주세요.",
   "errors.code.HELP_ARTICLE_SLUG_TAKEN":
     "이 주소는 이미 다른 글에서 사용 중입니다.",
-  "errors.code.JOB_ALREADY_ASSIGNED":
-    "이 작업은 이미 할당되어 있습니다.",
+  "errors.code.JOB_ALREADY_ASSIGNED": "이 작업은 이미 할당되어 있습니다.",
   "errors.code.JOB_ALREADY_RUNNING":
     "이 작업은 지금 실행 중입니다. 끝날 때까지 기다려 주세요.",
-  "errors.code.JOB_RUN_NOW_PENDING":
-    "이 작업이 곧 실행됩니다.",
-  "errors.code.LEGAL_NO_DRAFT":
-    "게시할 초안이 없습니다.",
-  "errors.code.LEGAL_NO_TENANT":
-    "자체 문서를 편집할 테넌트를 선택해 주세요.",
+  "errors.code.JOB_RUN_NOW_PENDING": "이 작업이 곧 실행됩니다.",
+  "errors.code.LEGAL_NO_DRAFT": "게시할 초안이 없습니다.",
+  "errors.code.LEGAL_NO_TENANT": "자체 문서를 편집할 테넌트를 선택해 주세요.",
   "errors.code.ROLE_HIGHER_AUTHORITY":
     "본인에게 없는 권한을 가진 역할이나 사람은 변경할 수 없습니다.",
-  "errors.code.SUPPORT_TICKET_CLOSED":
-    "이 요청은 종료되었습니다.",
+  "errors.code.SUPPORT_TICKET_CLOSED": "이 요청은 종료되었습니다.",
   "errors.code.SUPPORT_TOO_MANY_OPEN":
     "열린 요청이 많습니다. 해결된 요청을 닫은 후 새로 보내 주세요.",
 }

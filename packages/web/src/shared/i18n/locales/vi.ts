@@ -1254,7 +1254,8 @@ export const vi: Record<MessageKey, string> = {
   "chat.plugins.mine": "Plugin của bạn",
   "chat.loadingAgents": "Đang tải agent…",
   "chat.loadFailed": "Không thể tải danh sách agent.",
-  "chat.noReadyAgents": "Chưa có agent nào sẵn sàng để trò chuyện. Quản trị viên tạo và bật agent trong mục AI và agent.",
+  "chat.noReadyAgents":
+    "Chưa có agent nào sẵn sàng để trò chuyện. Quản trị viên tạo và bật agent trong mục AI và agent.",
   "chat.sendFailed": "Không thể gửi tin nhắn. Vui lòng thử lại.",
   "chat.codeRunFailed":
     "Lần chạy code bị lỗi hoặc bị ngắt giữa chừng. Hãy thử lại hoặc chia yêu cầu thành bước nhỏ hơn.",
@@ -1444,7 +1445,8 @@ export const vi: Record<MessageKey, string> = {
   "statistics.change": "{change} so với {days} ngày trước",
   "statistics.noPrevious": "Kỳ trước chưa có số liệu",
   "statistics.daily.title": "Lượt dùng AI mỗi ngày",
-  "statistics.daily.description": "Mỗi lần agent gọi model: trả lời chat, giọng nói, đánh giá và tính năng sản phẩm.",
+  "statistics.daily.description":
+    "Mỗi lần agent gọi model: trả lời chat, giọng nói, đánh giá và tính năng sản phẩm.",
   "statistics.daily.empty": "Chưa có lượt dùng AI trong khoảng này.",
   "statistics.topAgents": "Agent được dùng nhiều nhất",
   "statistics.topPeople": "Người dùng AI nhiều nhất",
@@ -1462,15 +1464,18 @@ export const vi: Record<MessageKey, string> = {
   "statistics.support.open": "Mở quản lý trợ giúp",
   "statistics.loadFailed": "Không tải được thống kê.",
   "dashboard.aiActivity.title": "Hoạt động AI",
-  "dashboard.aiActivity.description": "Lượt dùng model trong workspace {days} ngày qua.",
+  "dashboard.aiActivity.description":
+    "Lượt dùng model trong workspace {days} ngày qua.",
   "dashboard.aiActivity.open": "Xem thống kê",
   "agents.page.channels": "Kênh",
   "nav.inbox": "Hộp thư khách hàng",
   "notifications.customerHandoffTitle": "{customer} cần người hỗ trợ",
   "channels.title": "Kênh nhắn tin",
-  "channels.description": "Agent trả lời khách hàng trên Telegram và Facebook Messenger. Khi khách cần người, cuộc trò chuyện chuyển sang Hộp thư khách hàng.",
+  "channels.description":
+    "Agent trả lời khách hàng trên Telegram và Facebook Messenger. Khi khách cần người, cuộc trò chuyện chuyển sang Hộp thư khách hàng.",
   "channels.connect": "Kết nối kênh",
-  "channels.empty": "Chưa có kênh nào. Kết nối một bot Telegram hoặc một Facebook Page để agent trả lời khách.",
+  "channels.empty":
+    "Chưa có kênh nào. Kết nối một bot Telegram hoặc một Facebook Page để agent trả lời khách.",
   "channels.kind.Telegram": "Telegram",
   "channels.kind.Messenger": "Messenger",
   "channels.enabled": "Đang bật",
@@ -1489,21 +1494,31 @@ export const vi: Record<MessageKey, string> = {
   "channels.saveFailed": "Không lưu được kênh.",
   "channels.removed": "Đã gỡ kênh",
   "channels.loadFailed": "Không tải được danh sách kênh.",
-  "channels.safety": "Trên kênh, agent chỉ dùng tri thức của nó và tìm kiếm web: không đọc dữ liệu ontology, không chạy hành động hay plugin, không ghi nhớ khách. Agent chạy bằng quyền và hạn mức AI của người kết nối kênh.",
+  "channels.safety":
+    "Trên kênh, agent chỉ dùng tri thức của nó và tìm kiếm web: không đọc dữ liệu ontology, không chạy hành động hay plugin, không ghi nhớ khách. Agent chạy bằng quyền và hạn mức AI của người kết nối kênh.",
   "channels.removeTitle": "Gỡ {name}?",
-  "channels.removeDescription": "Agent ngừng trả lời trên kênh này, và các cuộc trò chuyện của kênh bị xoá.",
+  "channels.removeDescription":
+    "Agent ngừng trả lời trên kênh này, và các cuộc trò chuyện của kênh bị xoá.",
   "channels.connected": "Đã kết nối {name}",
   "channels.dialog.title": "Kết nối kênh",
-  "channels.dialog.description": "Chọn ứng dụng và dán token. Token được mã hoá và không hiển thị lại.",
+  "channels.dialog.description":
+    "Chọn ứng dụng và dán token. Token được mã hoá và không hiển thị lại.",
   "channels.dialog.app": "Ứng dụng",
-  "channels.unavailable.telegram": "Máy chủ chưa có địa chỉ công khai để nhận tin Telegram.",
-  "channels.unavailable.messenger": "Máy chủ chưa cấu hình Messenger (app secret và verify token của app Meta).",
+  "channels.unavailable.telegram":
+    "Máy chủ chưa có địa chỉ công khai để nhận tin Telegram.",
+  "channels.unavailable.messenger":
+    "Máy chủ chưa cấu hình Messenger (app secret và verify token của app Meta).",
   "channels.telegram.step1": "Trên Telegram, mở @BotFather và gửi /newbot.",
-  "channels.telegram.step2": "Đặt tên và username cho bot (kết thúc bằng “bot”).",
-  "channels.telegram.step3": "Chép token BotFather gửi lại (dạng 123456789:AA…) và dán vào bên dưới.",
-  "channels.messenger.step1": "Trong Meta for Developers, quản trị máy chủ đặt webhook Messenger của app là địa chỉ bên dưới và đăng ký sự kiện messages.",
-  "channels.messenger.step2": "Tạo Page access token cho Page của bạn trong phần Messenger của app.",
-  "channels.messenger.step3": "Nhập ID của Page (trong phần Giới thiệu của Page) và token bên dưới.",
+  "channels.telegram.step2":
+    "Đặt tên và username cho bot (kết thúc bằng “bot”).",
+  "channels.telegram.step3":
+    "Chép token BotFather gửi lại (dạng 123456789:AA…) và dán vào bên dưới.",
+  "channels.messenger.step1":
+    "Trong Meta for Developers, quản trị máy chủ đặt webhook Messenger của app là địa chỉ bên dưới và đăng ký sự kiện messages.",
+  "channels.messenger.step2":
+    "Tạo Page access token cho Page của bạn trong phần Messenger của app.",
+  "channels.messenger.step3":
+    "Nhập ID của Page (trong phần Giới thiệu của Page) và token bên dưới.",
   "channels.messenger.webhook": "Địa chỉ webhook:",
   "channels.messenger.pageId": "ID của Page",
   "channels.telegram.token": "Token của bot",
@@ -1533,7 +1548,8 @@ export const vi: Record<MessageKey, string> = {
   "inbox.takeOver": "Tiếp quản",
   "inbox.returnToAgent": "Trả lại cho agent",
   "inbox.close": "Đóng",
-  "inbox.windowClosed": "Messenger chỉ cho trả lời trong 24 giờ sau tin cuối của khách.",
+  "inbox.windowClosed":
+    "Messenger chỉ cho trả lời trong 24 giờ sau tin cuối của khách.",
   "inbox.reply": "Trả lời",
   "inbox.replyPlaceholder": "Nhập câu trả lời…",
   "inbox.replyHint": "Gửi trả lời sẽ tạm dừng agent trong cuộc trò chuyện này.",
@@ -3588,7 +3604,8 @@ export const vi: Record<MessageKey, string> = {
   "billingAdmin.grantDescription":
     "Dành cho khoản thanh toán theo cách khác, ví dụ tiền mặt. Lý do được lưu trong lịch sử thanh toán và audit log.",
   "billingAdmin.grantAccountPlaceholder": "Tìm thành viên theo tên hoặc email",
-  "billingAdmin.grantAccountNone": "Không có thành viên đang hoạt động nào khớp.",
+  "billingAdmin.grantAccountNone":
+    "Không có thành viên đang hoạt động nào khớp.",
   "billingAdmin.grantAccountLoadFailed": "Không tải được danh sách thành viên.",
   "billingAdmin.grantEmail": "Tài khoản",
   "billingAdmin.grantPlan": "Gói",
@@ -4658,47 +4675,45 @@ export const vi: Record<MessageKey, string> = {
   "emailTemplates.event.billingPlanUpgraded": "Đã nâng cấp gói",
   "emailTemplates.event.billingPlanChangeScheduled": "Đổi gói theo lịch",
   "emailTemplates.event.billingPlanCanceled": "Đã tắt gia hạn gói",
-  "emailTemplates.event.billingPaymentFailed": "Thanh toán gia hạn không thành công",
+  "emailTemplates.event.billingPaymentFailed":
+    "Thanh toán gia hạn không thành công",
   "emailTemplates.event.billingPlanGranted": "Quản trị viên đặt gói",
   "emailTemplates.event.billingExpiringSoon": "Gói sắp hết hạn",
   "emailTemplates.event.billingPlanExpired": "Gói đã kết thúc",
   "jobs.feature.billing": "Thanh toán",
   "jobs.name.billingReminders": "Gửi nhắc về gói",
-  "jobs.description.billingReminders": "Gửi email cho người có gói sắp hết hạn trong {days} ngày (không tự gia hạn) và người có gói vừa kết thúc.",
+  "jobs.description.billingReminders":
+    "Gửi email cho người có gói sắp hết hạn trong {days} ngày (không tự gia hạn) và người có gói vừa kết thúc.",
   "jobs.output.sent": "Đã gửi {count}",
   "billingAdmin.cardTitle": "Thẻ (Stripe)",
-  "billingAdmin.cardHint": "Người dùng trả bằng thẻ trên trang thanh toán của Stripe; gói tự gia hạn mỗi kỳ.",
+  "billingAdmin.cardHint":
+    "Người dùng trả bằng thẻ trên trang thanh toán của Stripe; gói tự gia hạn mỗi kỳ.",
   "billingAdmin.cardEnabled": "Cho phép thanh toán bằng thẻ",
-  "billingAdmin.cardNotConfigured": "Máy chủ chưa có khóa Stripe, nên người dùng chưa thấy phương thức này.",
-  "billingAdmin.cardOffNote": "Tắt thẻ chỉ dừng các lần mua mới bằng thẻ: gói đang trả bằng thẻ vẫn tự gia hạn và vẫn quản lý được.",
-  "billingAdmin.noPaymentMethod": "Đang tắt cả thẻ lẫn chuyển khoản: người dùng chưa mua được gói. Quản trị viên vẫn cấp gói bằng tay được.",
-  "billing.noPaymentMethod": "Workspace này hiện chưa nhận thanh toán trực tuyến. Vui lòng liên hệ quản trị viên.",
-  "errors.api.unauthorized":
-    "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.",
-  "errors.api.forbidden":
-    "Bạn không có quyền thực hiện thao tác này.",
-  "errors.api.notFound":
-    "Không tìm thấy mục này. Có thể nó đã bị xóa.",
+  "billingAdmin.cardNotConfigured":
+    "Máy chủ chưa có khóa Stripe, nên người dùng chưa thấy phương thức này.",
+  "billingAdmin.cardOffNote":
+    "Tắt thẻ chỉ dừng các lần mua mới bằng thẻ: gói đang trả bằng thẻ vẫn tự gia hạn và vẫn quản lý được.",
+  "billingAdmin.noPaymentMethod":
+    "Đang tắt cả thẻ lẫn chuyển khoản: người dùng chưa mua được gói. Quản trị viên vẫn cấp gói bằng tay được.",
+  "billing.noPaymentMethod":
+    "Workspace này hiện chưa nhận thanh toán trực tuyến. Vui lòng liên hệ quản trị viên.",
+  "errors.api.unauthorized": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.",
+  "errors.api.forbidden": "Bạn không có quyền thực hiện thao tác này.",
+  "errors.api.notFound": "Không tìm thấy mục này. Có thể nó đã bị xóa.",
   "errors.api.concurrency":
     "Có người vừa sửa mục này cùng lúc. Hãy tải lại rồi thử lại.",
   "errors.api.rateLimited":
     "Bạn thao tác quá nhanh. Vui lòng đợi một lát rồi thử lại.",
-  "errors.api.timeout":
-    "Máy chủ phản hồi quá lâu. Vui lòng thử lại.",
-  "errors.api.maintenance":
-    "Hệ thống đang bảo trì. Vui lòng thử lại sau.",
+  "errors.api.timeout": "Máy chủ phản hồi quá lâu. Vui lòng thử lại.",
+  "errors.api.maintenance": "Hệ thống đang bảo trì. Vui lòng thử lại sau.",
   "errors.api.network":
     "Không kết nối được máy chủ. Hãy kiểm tra mạng rồi thử lại.",
-  "errors.api.withReference":
-    "{message} (Mã tham chiếu: {id})",
+  "errors.api.withReference": "{message} (Mã tham chiếu: {id})",
   "errors.code.AUTH_REAUTHENTICATION_REQUIRED":
     "Hãy đăng nhập lại trước khi tin cậy thiết bị này.",
-  "errors.code.AUTH_INVALID_CREDENTIALS":
-    "Email hoặc mật khẩu không đúng.",
-  "errors.code.AUTH_EMAIL_TAKEN":
-    "Email này đã có tài khoản. Hãy đăng nhập.",
-  "errors.code.AUTH_CODE_INVALID":
-    "Mã xác minh không đúng hoặc đã hết hạn.",
+  "errors.code.AUTH_INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng.",
+  "errors.code.AUTH_EMAIL_TAKEN": "Email này đã có tài khoản. Hãy đăng nhập.",
+  "errors.code.AUTH_CODE_INVALID": "Mã xác minh không đúng hoặc đã hết hạn.",
   "errors.code.AUTH_CODE_COOLDOWN":
     "Vui lòng đợi một chút trước khi yêu cầu mã mới.",
   "errors.code.AUTH_EMAIL_NOT_VERIFIED":
@@ -4707,24 +4722,17 @@ export const vi: Record<MessageKey, string> = {
     "Tài khoản này đã bị tắt. Vui lòng liên hệ quản trị viên.",
   "errors.code.AUTH_TWO_FACTOR_INVALID":
     "Mã xác thực hai lớp không đúng hoặc đã hết hạn.",
-  "errors.code.AUTH_TWO_FACTOR_ENABLED":
-    "Xác thực hai lớp đã được bật.",
-  "errors.code.TENANT_SCOPE_TENANT_REQUIRED":
-    "Hãy chọn một workspace trước.",
-  "errors.code.TENANT_SCOPE_USER_REQUIRED":
-    "Bạn cần đăng nhập.",
+  "errors.code.AUTH_TWO_FACTOR_ENABLED": "Xác thực hai lớp đã được bật.",
+  "errors.code.TENANT_SCOPE_TENANT_REQUIRED": "Hãy chọn một workspace trước.",
+  "errors.code.TENANT_SCOPE_USER_REQUIRED": "Bạn cần đăng nhập.",
   "errors.code.TENANT_SCOPE_MEMBERSHIP_REQUIRED":
     "Bạn không còn là thành viên của workspace này.",
   "errors.code.ROLE_LAST_ADMINISTRATOR":
     "Thay đổi này sẽ khiến không còn ai quản lý được vai trò và người dùng ở đây.",
-  "errors.code.ROLE_BUILT_IN":
-    "Không thể xóa vai trò có sẵn.",
-  "errors.code.ROLE_NAME_REQUIRED":
-    "Hãy nhập tên vai trò.",
-  "errors.code.ROLE_NOT_FOUND":
-    "Không tìm thấy vai trò.",
-  "errors.code.ROLE_DUPLICATE":
-    "Đã có vai trò trùng tên.",
+  "errors.code.ROLE_BUILT_IN": "Không thể xóa vai trò có sẵn.",
+  "errors.code.ROLE_NAME_REQUIRED": "Hãy nhập tên vai trò.",
+  "errors.code.ROLE_NOT_FOUND": "Không tìm thấy vai trò.",
+  "errors.code.ROLE_DUPLICATE": "Đã có vai trò trùng tên.",
   "errors.code.ROLE_INVALID_PERMISSION":
     "Có quyền không hợp lệ trong danh sách.",
   "errors.code.ROLE_READ_ONLY":
@@ -4739,18 +4747,13 @@ export const vi: Record<MessageKey, string> = {
     "Hãy chọn tenant trước: vai trò được tạo trong một tenant.",
   "errors.code.ROLE_HAS_ASSIGNMENTS":
     "Không thể xóa vai trò khi vẫn còn người được gán.",
-  "errors.code.USER_ROLE_NOT_FOUND":
-    "Không tìm thấy việc gán vai trò này.",
-  "errors.code.USER_ROLE_USER_NOT_FOUND":
-    "Không tìm thấy người dùng.",
-  "errors.code.USER_ROLE_ROLE_NOT_FOUND":
-    "Không tìm thấy vai trò.",
+  "errors.code.USER_ROLE_NOT_FOUND": "Không tìm thấy việc gán vai trò này.",
+  "errors.code.USER_ROLE_USER_NOT_FOUND": "Không tìm thấy người dùng.",
+  "errors.code.USER_ROLE_ROLE_NOT_FOUND": "Không tìm thấy vai trò.",
   "errors.code.USER_ROLE_USER_ID_MISMATCH":
     "Người dùng trong yêu cầu không khớp.",
-  "errors.code.USER_ROLE_INVALID_METADATA":
-    "Dữ liệu kèm theo không hợp lệ.",
-  "errors.code.USER_ROLE_DUPLICATE":
-    "Người này đã có vai trò này.",
+  "errors.code.USER_ROLE_INVALID_METADATA": "Dữ liệu kèm theo không hợp lệ.",
+  "errors.code.USER_ROLE_DUPLICATE": "Người này đã có vai trò này.",
   "errors.code.USER_ROLE_NOT_MEMBER":
     "Người này không phải thành viên của tenant.",
   "errors.code.USER_ROLE_PLATFORM_ROLE_FORBIDDEN":
@@ -4787,8 +4790,7 @@ export const vi: Record<MessageKey, string> = {
     "Phiên chỉ tiếp tục sau khi đề xuất trong cuộc trò chuyện này đã được quyết định.",
   "errors.code.AGENT_CHAT_INVALID_ATTACHMENT":
     "Tệp đính kèm không dùng được, chưa được kiểm tra hoặc vượt giới hạn cho phép.",
-  "errors.code.AGENT_CHAT_ATTACHMENT_NOT_FOUND":
-    "Không tìm thấy tệp đính kèm.",
+  "errors.code.AGENT_CHAT_ATTACHMENT_NOT_FOUND": "Không tìm thấy tệp đính kèm.",
   "errors.code.AGENT_CHAT_INVALID_SESSION_UPDATE":
     "Tiêu đề cần 1–200 ký tự và trạng thái phải là đang dùng hoặc đã lưu trữ.",
   "errors.code.AGENT_CHAT_SESSION_READ_ONLY":
@@ -4797,10 +4799,8 @@ export const vi: Record<MessageKey, string> = {
     "Hãy chọn một model trò chuyện đang bật của agent này.",
   "errors.code.AGENT_CHAT_INVALID_PAGINATION":
     "Vị trí trang hoặc số dòng mỗi trang không hợp lệ.",
-  "errors.code.AGENT_CHAT_SESSION_NOT_FOUND":
-    "Không tìm thấy cuộc trò chuyện.",
-  "errors.code.AGENT_CHAT_RUN_NOT_FOUND":
-    "Không tìm thấy lượt chạy của agent.",
+  "errors.code.AGENT_CHAT_SESSION_NOT_FOUND": "Không tìm thấy cuộc trò chuyện.",
+  "errors.code.AGENT_CHAT_RUN_NOT_FOUND": "Không tìm thấy lượt chạy của agent.",
   "errors.code.AGENT_CHAT_AGENT_NOT_READY":
     "Agent chưa sẵn sàng để trò chuyện.",
   "errors.code.AGENT_CHAT_UNSUPPORTED_AGENT_MODE":
@@ -4813,8 +4813,7 @@ export const vi: Record<MessageKey, string> = {
     "Chưa chuẩn bị được tệp đính kèm để phân tích.",
   "errors.code.AGENT_CHAT_KNOWLEDGE_SEARCH_UNAVAILABLE":
     "Chưa tìm được trong kiến thức của agent.",
-  "errors.code.AGENT_CONNECTOR_NOT_FOUND":
-    "Không tìm thấy kết nối.",
+  "errors.code.AGENT_CONNECTOR_NOT_FOUND": "Không tìm thấy kết nối.",
   "errors.code.AGENT_CONNECTOR_NAME_REQUIRED":
     "Hãy đặt tên kết nối, tối đa {max} ký tự.",
   "errors.code.AGENT_CONNECTOR_INVALID_LABEL":
@@ -4849,10 +4848,8 @@ export const vi: Record<MessageKey, string> = {
     "Đã bắt đầu xóa tài nguyên của agent. Hãy thử xóa lại; agent này không thể khôi phục nữa.",
   "errors.code.AGENT_RETAINED_HISTORY":
     "Agent này còn lịch sử trò chuyện hoặc sử dụng. Hãy lưu trữ thay vì xóa.",
-  "errors.code.AGENT_NOT_FOUND":
-    "Không tìm thấy agent.",
-  "errors.code.AGENT_NAME_REQUIRED":
-    "Hãy nhập tên agent.",
+  "errors.code.AGENT_NOT_FOUND": "Không tìm thấy agent.",
+  "errors.code.AGENT_NAME_REQUIRED": "Hãy nhập tên agent.",
   "errors.code.AGENT_CATEGORY_NOT_FOUND":
     "Hãy chọn một danh mục agent của workspace này.",
   "errors.code.AGENT_FUNCTION_NOT_ALLOWED":
@@ -4865,8 +4862,7 @@ export const vi: Record<MessageKey, string> = {
     "Hãy chọn một hoặc nhiều model trò chuyện đang bật và đúng một model mặc định.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND":
     "Không tìm thấy model đã chọn.",
-  "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
-    "Model đã chọn đang tắt.",
+  "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED": "Model đã chọn đang tắt.",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
     "Model đã chọn phải hỗ trợ trò chuyện.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
@@ -4877,22 +4873,18 @@ export const vi: Record<MessageKey, string> = {
     "Model đã chọn không cho chỉnh nhiệt độ.",
   "errors.code.AGENT_UNSUPPORTED_MODEL_PROVIDER":
     "Chỉ dùng được model triển khai trên Microsoft Foundry.",
-  "errors.code.AGENT_TENANT_CONTEXT_REQUIRED":
-    "Hãy chọn một workspace trước.",
-  "errors.code.AGENT_USER_CONTEXT_REQUIRED":
-    "Bạn cần đăng nhập.",
+  "errors.code.AGENT_TENANT_CONTEXT_REQUIRED": "Hãy chọn một workspace trước.",
+  "errors.code.AGENT_USER_CONTEXT_REQUIRED": "Bạn cần đăng nhập.",
   "errors.code.AGENT_TENANT_MEMBERSHIP_REQUIRED":
     "Bạn không còn là thành viên của workspace này.",
   "errors.code.AGENT_DELETION_CLEANUP_FAILED":
     "Chưa xóa được một số tệp hoặc cuộc trò chuyện của agent. Agent đã được lưu trữ; hãy thử xóa lại.",
   "errors.code.AGENT_PICKED_PLUGIN_NOT_READY":
     "Một plugin đã chọn chưa dùng được: hãy kết nối hoặc bật nó trong Cài đặt › Plugin trước.",
-  "errors.code.AGENT_GROUP_NOT_FOUND":
-    "Không tìm thấy nhóm agent.",
+  "errors.code.AGENT_GROUP_NOT_FOUND": "Không tìm thấy nhóm agent.",
   "errors.code.AGENT_GROUP_CONVERSATION_NOT_FOUND":
     "Không tìm thấy cuộc trò chuyện nhóm.",
-  "errors.code.AGENT_GROUP_RUN_NOT_FOUND":
-    "Không tìm thấy lượt chạy của nhóm.",
+  "errors.code.AGENT_GROUP_RUN_NOT_FOUND": "Không tìm thấy lượt chạy của nhóm.",
   "errors.code.AGENT_GROUP_COORDINATOR_NOT_MEMBER":
     "Agent điều phối phải là thành viên của nhóm.",
   "errors.code.AGENT_GROUP_CONVERSATION_READ_ONLY":
@@ -4908,9 +4900,8 @@ export const vi: Record<MessageKey, string> = {
   "errors.code.AGENT_GROUP_RUN_NOT_RETRYABLE":
     "Chỉ chạy lại được lượt gần nhất bị lỗi hoặc đã dừng, khi không có lượt nào khác đang chạy.",
   "errors.code.AGENT_GROUP_MEMBER_UNAVAILABLE":
-    "Agent \"{agentName}\" chưa dùng được: agent phải đang hoạt động, cho phép bạn trò chuyện và có model trò chuyện mặc định.",
-  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_FOUND":
-    "Không tìm thấy agent.",
+    'Agent "{agentName}" chưa dùng được: agent phải đang hoạt động, cho phép bạn trò chuyện và có model trò chuyện mặc định.',
+  "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_FOUND": "Không tìm thấy agent.",
   "errors.code.AGENT_KNOWLEDGE_FILE_AGENT_NOT_READY":
     "Agent cần được tạo trên Microsoft Foundry trước khi thêm tệp kiến thức.",
   "errors.code.AGENT_KNOWLEDGE_FILE_TENANT_MEMBERSHIP_REQUIRED":
@@ -4939,8 +4930,7 @@ export const vi: Record<MessageKey, string> = {
     "Hãy tắt model trước khi xóa.",
   "errors.code.AI_MODEL_DEPLOYMENT_IN_USE":
     "Model này đang gán cho agent hoặc còn trong lịch sử trò chuyện/sử dụng. Hãy để tắt thay vì xóa.",
-  "errors.code.AI_MODEL_DEPLOYMENT_NOT_FOUND":
-    "Không tìm thấy model.",
+  "errors.code.AI_MODEL_DEPLOYMENT_NOT_FOUND": "Không tìm thấy model.",
   "errors.code.AI_MODEL_DEPLOYMENT_DUPLICATE_DEPLOYMENT_NAME":
     "Đã có model đăng ký với tên triển khai này.",
   "errors.code.TENANT_AGENT_SETTINGS_TENANT_NOT_FOUND":
@@ -4959,16 +4949,12 @@ export const vi: Record<MessageKey, string> = {
     "Hãy chọn công cụ từ danh mục, mỗi công cụ một lần.",
   "errors.code.TENANT_AGENT_SETTINGS_INVALID_PERSONAL_PLUGIN_LIMIT":
     "Giới hạn plugin cá nhân là số từ 0 đến {max}.",
-  "errors.code.AGENT_EVALUATION_SUITE_NOT_FOUND":
-    "Không tìm thấy bộ đánh giá.",
-  "errors.code.AGENT_EVALUATION_CASE_NOT_FOUND":
-    "Không tìm thấy ca đánh giá.",
-  "errors.code.AGENT_EVALUATION_RUN_NOT_FOUND":
-    "Không tìm thấy lượt đánh giá.",
+  "errors.code.AGENT_EVALUATION_SUITE_NOT_FOUND": "Không tìm thấy bộ đánh giá.",
+  "errors.code.AGENT_EVALUATION_CASE_NOT_FOUND": "Không tìm thấy ca đánh giá.",
+  "errors.code.AGENT_EVALUATION_RUN_NOT_FOUND": "Không tìm thấy lượt đánh giá.",
   "errors.code.AGENT_EVALUATION_SOURCE_RUN_NOT_FOUND":
     "Chỉ những lượt trò chuyện trực tiếp của chính bạn với agent này mới tạo thành ca được.",
-  "errors.code.AGENT_FEEDBACK_ANSWER_NOT_FOUND":
-    "Không tìm thấy câu trả lời.",
+  "errors.code.AGENT_FEEDBACK_ANSWER_NOT_FOUND": "Không tìm thấy câu trả lời.",
   "errors.code.AGENT_FEEDBACK_INVALID_RATING":
     "Hãy đánh giá câu trả lời là Hữu ích hoặc Không hữu ích.",
   "errors.code.AGENT_FUNCTION_MAPPING_UNKNOWN_FUNCTION":
@@ -4995,8 +4981,7 @@ export const vi: Record<MessageKey, string> = {
     "Hãy kiểm tra thông tin: tên tối đa 100 ký tự, địa chỉ máy chủ https công khai, nhà phát hành tối đa 100 ký tự, danh mục và biểu tượng hợp lệ.",
   "errors.code.AGENT_PLUGIN_CATALOG_INVALID_SIGN_IN":
     "Hãy chọn cách đăng nhập. Phạm vi tối đa 1.000 ký tự và tên ứng dụng đăng nhập chỉ gồm chữ thường, số, '_' hoặc '-'.",
-  "errors.code.AGENT_PLUGIN_NOT_FOUND":
-    "Không tìm thấy plugin.",
+  "errors.code.AGENT_PLUGIN_NOT_FOUND": "Không tìm thấy plugin.",
   "errors.code.AGENT_PLUGIN_NOT_PERSONAL":
     "Plugin này không yêu cầu từng người đăng nhập.",
   "errors.code.AGENT_PLUGIN_NOT_READY":
@@ -5029,8 +5014,7 @@ export const vi: Record<MessageKey, string> = {
     "Người này đã là thành viên của tenant.",
   "errors.code.USER_INVITATION_COOLDOWN":
     "Hãy đợi 60 giây trước khi gửi lời mời khác đến email này.",
-  "errors.code.USER_INVITATION_NOT_FOUND":
-    "Không tìm thấy lời mời.",
+  "errors.code.USER_INVITATION_NOT_FOUND": "Không tìm thấy lời mời.",
   "errors.code.USER_INVITATION_ALREADY_ACCEPTED":
     "Lời mời này đã được chấp nhận.",
   "errors.code.USER_INVITATION_SIGN_IN_REQUIRED":
@@ -5049,42 +5033,32 @@ export const vi: Record<MessageKey, string> = {
     "Không tìm thấy khuyến mãi.",
   "errors.code.SUBSCRIPTION_TIER_GRANT_ACCESS_DENIED":
     "Bạn không có quyền cấp gói bằng tay.",
-  "errors.code.BRANDING_IMAGE_NOT_FOUND":
-    "Không tìm thấy ảnh.",
-  "errors.code.BRANDING_IMAGE_EMPTY":
-    "Hãy chọn một tệp ảnh.",
-  "errors.code.BRANDING_IMAGE_TOO_LARGE":
-    "Ảnh tối đa 1 MB.",
+  "errors.code.BRANDING_IMAGE_NOT_FOUND": "Không tìm thấy ảnh.",
+  "errors.code.BRANDING_IMAGE_EMPTY": "Hãy chọn một tệp ảnh.",
+  "errors.code.BRANDING_IMAGE_TOO_LARGE": "Ảnh tối đa 1 MB.",
   "errors.code.BRANDING_IMAGE_UNSUPPORTED_FORMAT":
     "Hãy dùng ảnh PNG, JPEG hoặc WebP.",
-  "errors.code.CHANNEL_NOT_FOUND":
-    "Không tìm thấy kênh.",
+  "errors.code.CHANNEL_NOT_FOUND": "Không tìm thấy kênh.",
   "errors.code.CHANNEL_CONVERSATION_NOT_FOUND":
     "Không tìm thấy cuộc hội thoại.",
-  "errors.code.CHANNEL_AGENT_NOT_FOUND":
-    "Không tìm thấy agent.",
+  "errors.code.CHANNEL_AGENT_NOT_FOUND": "Không tìm thấy agent.",
   "errors.code.DATA_LIFECYCLE_UNKNOWN_KIND":
     "Không xóa được loại đối tượng này ở đây.",
-  "errors.code.DATA_LIFECYCLE_NOT_FOUND":
-    "Không tìm thấy đối tượng.",
+  "errors.code.DATA_LIFECYCLE_NOT_FOUND": "Không tìm thấy đối tượng.",
   "errors.code.DATA_LIFECYCLE_FORBIDDEN":
     "Bạn không thể xóa loại đối tượng này.",
   "errors.code.DATA_LIFECYCLE_NOT_IN_TRASH":
     "Hãy chuyển nó vào thùng rác trước.",
-  "errors.code.DATA_LIFECYCLE_NAME_MISMATCH":
-    "Hãy gõ đúng tên để xác nhận.",
+  "errors.code.DATA_LIFECYCLE_NAME_MISMATCH": "Hãy gõ đúng tên để xác nhận.",
   "errors.code.DATA_LIFECYCLE_INVALID_PAGE":
     "Hãy chọn trang từ 1 và số dòng mỗi trang từ 1 đến 100.",
   "errors.code.DATA_LIFECYCLE_INVALID_DAYS":
     "Hãy chọn 0 (giữ đến khi xóa) hoặc từ 1 đến 3650 ngày.",
-  "errors.code.DEPARTMENT_NOT_FOUND":
-    "Không tìm thấy phòng ban.",
+  "errors.code.DEPARTMENT_NOT_FOUND": "Không tìm thấy phòng ban.",
   "errors.code.DEPARTMENT_PARENT_NOT_FOUND":
     "Không tìm thấy phòng ban cấp trên.",
-  "errors.code.DEPARTMENT_INVALID_NAME":
-    "Tên phòng ban cần 1–120 ký tự.",
-  "errors.code.DEPARTMENT_DESCRIPTION_TOO_LONG":
-    "Mô tả tối đa 500 ký tự.",
+  "errors.code.DEPARTMENT_INVALID_NAME": "Tên phòng ban cần 1–120 ký tự.",
+  "errors.code.DEPARTMENT_DESCRIPTION_TOO_LONG": "Mô tả tối đa 500 ký tự.",
   "errors.code.DEPARTMENT_DUPLICATE_NAME":
     "Đã có phòng ban trùng tên trong cùng cấp trên.",
   "errors.code.DEPARTMENT_CYCLE":
@@ -5093,64 +5067,47 @@ export const vi: Record<MessageKey, string> = {
     "Hãy chuyển hoặc xóa các phòng ban con trước.",
   "errors.code.DEPARTMENT_INVALID_MEMBERS":
     "Hãy chọn 1–100 người là thành viên đang hoạt động của workspace.",
-  "errors.code.DEPARTMENT_MEMBER_NOT_FOUND":
-    "Người này không thuộc phòng ban.",
+  "errors.code.DEPARTMENT_MEMBER_NOT_FOUND": "Người này không thuộc phòng ban.",
   "errors.code.DEPARTMENT_SAME_DEPARTMENT":
     "Hãy chọn một phòng ban khác để chuyển đến.",
-  "errors.code.DEPARTMENT_TOO_MANY_USERS":
-    "Mỗi lần chỉ hỏi tối đa 200 người.",
-  "errors.code.DEPARTMENT_INVALID_QUERY":
-    "Từ khóa tìm kiếm tối đa 100 ký tự.",
-  "errors.code.EMAIL_CAMPAIGN_NOT_FOUND":
-    "Không tìm thấy chiến dịch.",
+  "errors.code.DEPARTMENT_TOO_MANY_USERS": "Mỗi lần chỉ hỏi tối đa 200 người.",
+  "errors.code.DEPARTMENT_INVALID_QUERY": "Từ khóa tìm kiếm tối đa 100 ký tự.",
+  "errors.code.EMAIL_CAMPAIGN_NOT_FOUND": "Không tìm thấy chiến dịch.",
   "errors.code.EMAIL_CAMPAIGN_NOT_EDITABLE":
     "Chỉ sửa được chiến dịch nháp hoặc đã lên lịch. Hãy nhân bản để gửi lại.",
   "errors.code.EMAIL_CAMPAIGN_NOT_CANCELLABLE":
     "Chỉ hủy được chiến dịch đã lên lịch hoặc đang gửi.",
   "errors.code.EMAIL_CAMPAIGN_NOT_SENDABLE":
     "Chiến dịch này đã gửi hoặc đã hủy.",
-  "errors.code.EMAIL_CAMPAIGN_SENDING":
-    "Hãy hủy chiến dịch trước khi xóa.",
-  "errors.code.EMAIL_CAMPAIGN_NO_RECIPIENTS":
-    "Nhóm người nhận chưa có ai.",
+  "errors.code.EMAIL_CAMPAIGN_SENDING": "Hãy hủy chiến dịch trước khi xóa.",
+  "errors.code.EMAIL_CAMPAIGN_NO_RECIPIENTS": "Nhóm người nhận chưa có ai.",
   "errors.code.EMAIL_CAMPAIGN_SCHEDULE_IN_PAST":
     "Hãy chọn một thời điểm trong tương lai.",
   "errors.code.EMAIL_CAMPAIGN_SCHEDULE_TOO_FAR":
     "Hãy chọn thời điểm trong vòng một năm.",
-  "errors.code.EMAIL_CAMPAIGN_NO_TENANT":
-    "Hãy chọn một workspace trước.",
-  "errors.code.EMAIL_CAMPAIGN_INVALID_LINK":
-    "Đường dẫn này không hợp lệ.",
-  "errors.code.EMAIL_CAMPAIGN_NO_EMAIL":
-    "Tài khoản của bạn chưa có email.",
-  "errors.code.EMAIL_CAMPAIGN_TEST_FAILED":
-    "Chưa gửi được email thử.",
+  "errors.code.EMAIL_CAMPAIGN_NO_TENANT": "Hãy chọn một workspace trước.",
+  "errors.code.EMAIL_CAMPAIGN_INVALID_LINK": "Đường dẫn này không hợp lệ.",
+  "errors.code.EMAIL_CAMPAIGN_NO_EMAIL": "Tài khoản của bạn chưa có email.",
+  "errors.code.EMAIL_CAMPAIGN_TEST_FAILED": "Chưa gửi được email thử.",
   "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_FOUND":
     "Hãy chọn một mẫu của workspace (Email › Mẫu).",
   "errors.code.EMAIL_CAMPAIGN_TEMPLATE_NOT_PUBLISHED":
     "Hãy xuất bản mẫu ở ít nhất một ngôn ngữ trước khi gửi.",
   "errors.code.EMAIL_CAMPAIGN_TEMPLATE_IN_USE":
     "Có chiến dịch đã lên lịch hoặc đang gửi dùng mẫu này. Hãy hủy chiến dịch đó trước.",
-  "errors.code.EMAIL_SETTINGS_TENANT_REQUIRED":
-    "Hãy chọn một workspace trước.",
-  "errors.code.EMAIL_SETTINGS_FORBIDDEN":
-    "Bạn không thể đổi cài đặt email.",
-  "errors.code.EMAIL_SETTINGS_NOT_FOUND":
-    "Mục này không tồn tại.",
+  "errors.code.EMAIL_SETTINGS_TENANT_REQUIRED": "Hãy chọn một workspace trước.",
+  "errors.code.EMAIL_SETTINGS_FORBIDDEN": "Bạn không thể đổi cài đặt email.",
+  "errors.code.EMAIL_SETTINGS_NOT_FOUND": "Mục này không tồn tại.",
   "errors.code.EMAIL_TEMPLATE_NOT_FOUND":
     "Email hoặc ngôn ngữ này không tồn tại.",
-  "errors.code.EMAIL_TEMPLATE_FORBIDDEN":
-    "Bạn không thể sửa các mẫu này.",
-  "errors.code.EMAIL_TEMPLATE_TENANT_REQUIRED":
-    "Hãy chọn một workspace trước.",
+  "errors.code.EMAIL_TEMPLATE_FORBIDDEN": "Bạn không thể sửa các mẫu này.",
+  "errors.code.EMAIL_TEMPLATE_TENANT_REQUIRED": "Hãy chọn một workspace trước.",
   "errors.code.EMAIL_TEMPLATE_INVALID_SUBJECT":
     "Tiêu đề email cần 1–200 ký tự.",
   "errors.code.EMAIL_TEMPLATE_INVALID_PREHEADER":
     "Dòng xem trước tối đa 200 ký tự.",
-  "errors.code.EMAIL_TEMPLATE_INVALID_BODY":
-    "Nội dung cần 1–100.000 ký tự.",
-  "errors.code.EMAIL_TEMPLATE_NO_DRAFT":
-    "Không có bản nháp để xuất bản.",
+  "errors.code.EMAIL_TEMPLATE_INVALID_BODY": "Nội dung cần 1–100.000 ký tự.",
+  "errors.code.EMAIL_TEMPLATE_NO_DRAFT": "Không có bản nháp để xuất bản.",
   "errors.code.EMAIL_TEMPLATE_NO_OVERRIDE":
     "Workspace này đang dùng mẫu mặc định cho ngôn ngữ này.",
   "errors.code.EMAIL_TEMPLATE_INVALID_RECIPIENTS":
@@ -5159,40 +5116,26 @@ export const vi: Record<MessageKey, string> = {
     "Hãy điền {names} trước khi gửi.",
   "errors.code.HELP_CENTER_ACCESS_DENIED":
     "Bạn cần là thành viên đang hoạt động của workspace hiện tại.",
-  "errors.code.HELP_CENTER_ARTICLE_NOT_FOUND":
-    "Không tìm thấy bài trợ giúp.",
+  "errors.code.HELP_CENTER_ARTICLE_NOT_FOUND": "Không tìm thấy bài trợ giúp.",
   "errors.code.HELP_CENTER_VERSION_CONFLICT":
     "Bài viết vừa thay đổi; hãy tải lại rồi thử lại.",
-  "errors.code.HELP_CENTER_TICKET_NOT_FOUND":
-    "Không tìm thấy yêu cầu hỗ trợ.",
-  "errors.code.JOB_FORBIDDEN":
-    "Bạn không thể quản lý tác vụ nền.",
-  "errors.code.JOB_NOT_FOUND":
-    "Tác vụ này không tồn tại hoặc chưa được gán.",
-  "errors.code.JOB_UNKNOWN_JOB":
-    "Tác vụ này chưa được khai báo.",
+  "errors.code.HELP_CENTER_TICKET_NOT_FOUND": "Không tìm thấy yêu cầu hỗ trợ.",
+  "errors.code.JOB_FORBIDDEN": "Bạn không thể quản lý tác vụ nền.",
+  "errors.code.JOB_NOT_FOUND": "Tác vụ này không tồn tại hoặc chưa được gán.",
+  "errors.code.JOB_UNKNOWN_JOB": "Tác vụ này chưa được khai báo.",
   "errors.code.JOB_INVALID_MAX_DURATION":
     "Thời gian chạy tối đa phải từ {min} đến {max} phút.",
-  "errors.code.JOB_INVALID_TIME_ZONE":
-    "Hãy chọn múi giờ trong danh sách.",
-  "errors.code.JOB_INVALID_RANGE":
-    "Ngày bắt đầu phải trước ngày kết thúc.",
-  "errors.code.LEGAL_NOT_FOUND":
-    "Văn bản hoặc phiên bản này không tồn tại.",
-  "errors.code.LEGAL_FORBIDDEN":
-    "Bạn không thể sửa văn bản pháp lý.",
-  "errors.code.LEGAL_INVALID_TITLE":
-    "Tiêu đề cần 1–200 ký tự.",
-  "errors.code.LEGAL_INVALID_BODY":
-    "Nội dung cần 1–200.000 ký tự.",
-  "errors.code.LEGAL_INVALID_NOTE":
-    "Ghi chú tối đa 500 ký tự.",
+  "errors.code.JOB_INVALID_TIME_ZONE": "Hãy chọn múi giờ trong danh sách.",
+  "errors.code.JOB_INVALID_RANGE": "Ngày bắt đầu phải trước ngày kết thúc.",
+  "errors.code.LEGAL_NOT_FOUND": "Văn bản hoặc phiên bản này không tồn tại.",
+  "errors.code.LEGAL_FORBIDDEN": "Bạn không thể sửa văn bản pháp lý.",
+  "errors.code.LEGAL_INVALID_TITLE": "Tiêu đề cần 1–200 ký tự.",
+  "errors.code.LEGAL_INVALID_BODY": "Nội dung cần 1–200.000 ký tự.",
+  "errors.code.LEGAL_INVALID_NOTE": "Ghi chú tối đa 500 ký tự.",
   "errors.code.NAVIGATION_LAYOUT_TENANT_REQUIRED":
     "Hãy chọn một workspace trước.",
-  "errors.code.NOTIFICATION_INVALID_PREFERENCES":
-    "Hãy chọn cài đặt thông báo.",
-  "errors.code.NOTIFICATION_NOT_FOUND":
-    "Không tìm thấy thông báo.",
+  "errors.code.NOTIFICATION_INVALID_PREFERENCES": "Hãy chọn cài đặt thông báo.",
+  "errors.code.NOTIFICATION_NOT_FOUND": "Không tìm thấy thông báo.",
   "errors.code.ONTOLOGY_ACTION_NOT_FOUND":
     "Không tìm thấy loại hành động trong phiên bản gói này.",
   "errors.code.ONTOLOGY_ACTION_PROPOSAL_NOT_FOUND":
@@ -5205,8 +5148,7 @@ export const vi: Record<MessageKey, string> = {
     "Chỉ chủ sở hữu workspace khác người yêu cầu mới duyệt được hành động này.",
   "errors.code.ONTOLOGY_ACTION_NOT_REQUESTER":
     "Chỉ người được đề xuất mới xác nhận được.",
-  "errors.code.ONTOLOGY_ACTION_NOT_PENDING":
-    "Đề xuất này đã được quyết định.",
+  "errors.code.ONTOLOGY_ACTION_NOT_PENDING": "Đề xuất này đã được quyết định.",
   "errors.code.ONTOLOGY_ACTION_EXPIRED":
     "Đề xuất đã hết hạn; hãy đề xuất lại hành động.",
   "errors.code.ONTOLOGY_ACTION_CONFLICT":
@@ -5221,24 +5163,20 @@ export const vi: Record<MessageKey, string> = {
     "Hành động này cần chủ sở hữu workspace duyệt; hãy gửi yêu cầu duyệt.",
   "errors.code.ONTOLOGY_ENGINE_DATA_ACCESS_DENIED":
     "Bạn chưa có quyền xem dữ liệu của gói này. Hãy nhờ chủ sở hữu workspace thêm bạn làm người xem.",
-  "errors.code.ONTOLOGY_ENGINE_OBJECT_NOT_FOUND":
-    "Không tìm thấy đối tượng.",
+  "errors.code.ONTOLOGY_ENGINE_OBJECT_NOT_FOUND": "Không tìm thấy đối tượng.",
   "errors.code.ONTOLOGY_ENGINE_NO_PUBLISHED_VERSION":
     "Gói chưa có phiên bản đã xuất bản để đọc dữ liệu.",
   "errors.code.ONTOLOGY_ENGINE_PROPERTY_RESTRICTED":
     "'{property}' của '{objectType}' bị giới hạn với vai trò của bạn, nên không lọc, sắp xếp, nhóm, theo dõi hay trả về được.",
-  "errors.code.ONTOLOGY_INTEGRATION_NOT_FOUND":
-    "Không tìm thấy tích hợp.",
+  "errors.code.ONTOLOGY_INTEGRATION_NOT_FOUND": "Không tìm thấy tích hợp.",
   "errors.code.ONTOLOGY_INTEGRATION_DUPLICATE":
     "Đã có tích hợp trùng tên hoặc máy chủ.",
-  "errors.code.ONTOLOGY_PACK_NOT_FOUND":
-    "Không tìm thấy gói ontology.",
+  "errors.code.ONTOLOGY_PACK_NOT_FOUND": "Không tìm thấy gói ontology.",
   "errors.code.ONTOLOGY_VERSION_NOT_FOUND":
     "Không tìm thấy phiên bản của gói ontology.",
   "errors.code.ONTOLOGY_DEFINITION_NOT_FOUND":
     "Không tìm thấy định nghĩa trong phiên bản này.",
-  "errors.code.ONTOLOGY_PACK_API_NAME_EXISTS":
-    "Đã có gói với tên API này.",
+  "errors.code.ONTOLOGY_PACK_API_NAME_EXISTS": "Đã có gói với tên API này.",
   "errors.code.ONTOLOGY_ACCESS_DENIED":
     "Bạn không có quyền cần thiết trên ontology này.",
   "errors.code.ONTOLOGY_CREATE_DENIED":
@@ -5247,10 +5185,8 @@ export const vi: Record<MessageKey, string> = {
     "Đã có định nghĩa với tên API này trong phiên bản.",
   "errors.code.ONTOLOGY_DRAFT_EXISTS":
     "Gói đã có bản nháp. Hãy xuất bản hoặc bỏ bản nháp trước.",
-  "errors.code.ONTOLOGY_VERSION_NOT_DRAFT":
-    "Chỉ sửa được phiên bản nháp.",
-  "errors.code.ONTOLOGY_PACK_ARCHIVED":
-    "Gói đã được lưu trữ.",
+  "errors.code.ONTOLOGY_VERSION_NOT_DRAFT": "Chỉ sửa được phiên bản nháp.",
+  "errors.code.ONTOLOGY_PACK_ARCHIVED": "Gói đã được lưu trữ.",
   "errors.code.ONTOLOGY_TOO_MANY_DEFINITIONS":
     "Mỗi phiên bản có tối đa 300 định nghĩa.",
   "errors.code.ONTOLOGY_NO_PUBLISHED_VERSION":
@@ -5265,14 +5201,12 @@ export const vi: Record<MessageKey, string> = {
     "Phiên bản còn {errorCount} lỗi kiểm tra. Hãy sửa trước khi xuất bản.",
   "errors.code.AUTH_DEVICE_SESSION_INVALID":
     "Phiên trên thiết bị này không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập lại.",
-  "errors.code.AUTH_FIELDS_REQUIRED":
-    "Hãy điền các trường bắt buộc.",
+  "errors.code.AUTH_FIELDS_REQUIRED": "Hãy điền các trường bắt buộc.",
   "errors.code.SUBSCRIPTION_CHECKOUT_NOT_FOUND":
     "Không tìm thấy phiên thanh toán.",
   "errors.code.SUBSCRIPTION_NO_BILLING_ACCOUNT":
     "Không có gói Stripe nào để quản lý.",
-  "errors.code.SUBSCRIPTION_USER_NOT_FOUND":
-    "Không tìm thấy người dùng.",
+  "errors.code.SUBSCRIPTION_USER_NOT_FOUND": "Không tìm thấy người dùng.",
   "errors.code.SUBSCRIPTION_PAYMENT_NOT_FOUND":
     "Không tìm thấy khoản thanh toán.",
   "errors.code.SUBSCRIPTION_INVALID_PAYMENT_COMPLETION":
@@ -5287,42 +5221,33 @@ export const vi: Record<MessageKey, string> = {
     "Hãy tắt tài khoản trước khi xóa.",
   "errors.code.USER_HAS_RELATED_DATA":
     "Tài khoản còn tư cách thành viên hoặc dữ liệu được giữ lại. Hãy gỡ các tư cách thành viên không dùng hoặc giữ tài khoản ở trạng thái tắt.",
-  "errors.code.USER_NOT_FOUND":
-    "Không tìm thấy người dùng.",
-  "errors.code.USER_CURRENT_PASSWORD_INVALID":
-    "Mật khẩu hiện tại không đúng.",
-  "errors.code.USER_PASSWORD_REQUIRED":
-    "Hãy nhập mật khẩu.",
+  "errors.code.USER_NOT_FOUND": "Không tìm thấy người dùng.",
+  "errors.code.USER_CURRENT_PASSWORD_INVALID": "Mật khẩu hiện tại không đúng.",
+  "errors.code.USER_PASSWORD_REQUIRED": "Hãy nhập mật khẩu.",
   "errors.code.STATISTICS_INVALID_PERIOD":
     "Hãy chọn khoảng 7, 30 hoặc 90 ngày.",
   "errors.code.TENANT_STATUS_ACTION_REQUIRED":
     "Hãy dùng thao tác bật hoặc tắt riêng để đổi trạng thái tenant.",
   "errors.code.TENANT_NOT_FOUND":
     "Không có tenant đang hoạt động cho địa chỉ này.",
-  "errors.code.TENANT_INVALID_HOST":
-    "Địa chỉ máy chủ không hợp lệ.",
+  "errors.code.TENANT_INVALID_HOST": "Địa chỉ máy chủ không hợp lệ.",
   "errors.code.TENANT_INVALID_TENANT_CONTEXT":
     "Workspace được yêu cầu không hợp lệ.",
   "errors.code.TENANT_MEMBERSHIP_REQUIRED":
     "Bạn không còn là thành viên của workspace này.",
   "errors.code.TENANT_REGISTRATION_DISABLED":
     "Workspace riêng tư này không cho tự đăng ký.",
-  "errors.code.TENANT_MANAGEMENT_NOT_FOUND":
-    "Không tìm thấy tenant.",
-  "errors.code.TENANT_INACTIVE":
-    "Tenant đang bị tắt.",
+  "errors.code.TENANT_MANAGEMENT_NOT_FOUND": "Không tìm thấy tenant.",
+  "errors.code.TENANT_INACTIVE": "Tenant đang bị tắt.",
   "errors.code.TENANT_SLUG_ALREADY_EXISTS":
     "Đã có tenant dùng mã định danh này.",
   "errors.code.TENANT_DOMAIN_ALREADY_EXISTS":
     "Địa chỉ này đã được gán cho một tenant.",
-  "errors.code.TENANT_DOMAIN_NOT_FOUND":
-    "Không tìm thấy tên miền của tenant.",
-  "errors.code.TENANT_MEMBER_NOT_FOUND":
-    "Không tìm thấy tư cách thành viên.",
+  "errors.code.TENANT_DOMAIN_NOT_FOUND": "Không tìm thấy tên miền của tenant.",
+  "errors.code.TENANT_MEMBER_NOT_FOUND": "Không tìm thấy tư cách thành viên.",
   "errors.code.TENANT_MEMBER_ALREADY_EXISTS":
     "Người này đã là thành viên của tenant.",
-  "errors.code.TENANT_USER_NOT_FOUND":
-    "Không có tài khoản nào với email này.",
+  "errors.code.TENANT_USER_NOT_FOUND": "Không có tài khoản nào với email này.",
   "errors.code.TENANT_USER_INACTIVE":
     "Tài khoản cần được xác minh và đang hoạt động trước khi kích hoạt tư cách thành viên.",
   "errors.code.AGENT_ACTIONS_INVALID":
@@ -5363,14 +5288,11 @@ export const vi: Record<MessageKey, string> = {
     "Mỗi bộ đánh giá có tối đa {max} ca.",
   "errors.code.AGENT_FUNCTIONS_INVALID":
     "Các chức năng phải là tên đã biết và không trùng nhau.",
-  "errors.code.AGENT_GROUP_MEMBER_COUNT_INVALID":
-    "Nhóm cần {min}–{max} agent.",
+  "errors.code.AGENT_GROUP_MEMBER_COUNT_INVALID": "Nhóm cần {min}–{max} agent.",
   "errors.code.AGENT_GROUP_MEMBER_DUPLICATE":
     "Mỗi agent chỉ tham gia nhóm một lần.",
-  "errors.code.AGENT_GROUP_MESSAGE_INVALID":
-    "Tin nhắn cần 1–10.000 ký tự.",
-  "errors.code.AGENT_GROUP_NAME_INVALID":
-    "Tên nhóm cần 1–120 ký tự.",
+  "errors.code.AGENT_GROUP_MESSAGE_INVALID": "Tin nhắn cần 1–10.000 ký tự.",
+  "errors.code.AGENT_GROUP_NAME_INVALID": "Tên nhóm cần 1–120 ký tự.",
   "errors.code.AGENT_GROUP_TOO_MANY_ATTACHMENTS":
     "Đính kèm tối đa {max} tệp khác nhau.",
   "errors.code.AGENT_KNOWLEDGE_CONTENT_TYPE_UNSUPPORTED":
@@ -5379,26 +5301,21 @@ export const vi: Record<MessageKey, string> = {
     "Giới hạn token phải lớn hơn 0 nếu có nhập.",
   "errors.code.AGENT_MEMBER_PERMISSIONS_REQUIRED":
     "Hãy chọn quyền (hoặc một vai trò).",
-  "errors.code.AGENT_MEMBER_PERMISSION_UNKNOWN":
-    "Quyền agent không hợp lệ.",
-  "errors.code.AGENT_MODEL_DUPLICATE":
-    "Mỗi model chỉ được chọn một lần.",
+  "errors.code.AGENT_MEMBER_PERMISSION_UNKNOWN": "Quyền agent không hợp lệ.",
+  "errors.code.AGENT_MODEL_DUPLICATE": "Mỗi model chỉ được chọn một lần.",
   "errors.code.AGENT_ONTOLOGIES_REQUIRED":
     "Hãy liệt kê ontology của agent; danh sách trống sẽ gỡ hết.",
   "errors.code.AGENT_ONTOLOGIES_TOO_MANY":
     "Mỗi agent đọc tối đa {max} ontology.",
-  "errors.code.AGENT_ONTOLOGY_DUPLICATE":
-    "Mỗi ontology chỉ được chọn một lần.",
-  "errors.code.AGENT_ONTOLOGY_ID_REQUIRED":
-    "Mỗi ontology cần có ID.",
+  "errors.code.AGENT_ONTOLOGY_DUPLICATE": "Mỗi ontology chỉ được chọn một lần.",
+  "errors.code.AGENT_ONTOLOGY_ID_REQUIRED": "Mỗi ontology cần có ID.",
   "errors.code.AGENT_PROVIDER_NAME_VOICE_ONLY":
     "Chỉ agent giọng nói mới đặt được tên agent của nhà cung cấp.",
   "errors.code.AGENT_PROVIDER_UNSUPPORTED":
     "Nhà cung cấp này chưa được hỗ trợ.",
   "errors.code.AGENT_PROVIDER_VERSION_VOICE_ONLY":
     "Chỉ agent giọng nói mới đặt được phiên bản agent của nhà cung cấp.",
-  "errors.code.AGENT_TEMPERATURE_INVALID":
-    "Nhiệt độ phải từ 0 đến 2.",
+  "errors.code.AGENT_TEMPERATURE_INVALID": "Nhiệt độ phải từ 0 đến 2.",
   "errors.code.AGENT_VOICE_CACHED_PRICE_TOO_HIGH":
     "Giá đầu vào đã lưu đệm không được cao hơn giá đầu vào văn bản.",
   "errors.code.AGENT_VOICE_PRICES_INVALID":
@@ -5435,16 +5352,14 @@ export const vi: Record<MessageKey, string> = {
     "Hãy chọn tài khoản theo ID hoặc email.",
   "errors.code.BILLING_GRANT_AMOUNT_INVALID":
     "Số tiền đã nhận phải từ 0 trở lên, tối đa hai chữ số thập phân.",
-  "errors.code.BILLING_GRANT_CURRENCY_INVALID":
-    "Hãy dùng USD hoặc VND.",
+  "errors.code.BILLING_GRANT_CURRENCY_INVALID": "Hãy dùng USD hoặc VND.",
   "errors.code.BILLING_GRANT_EXPIRY_INVALID":
     "Ngày hết hạn phải ở tương lai và trong vòng {years} năm.",
   "errors.code.BILLING_GRANT_EXPIRY_REQUIRED":
     "Hãy chọn ngày gói được trả đến.",
   "errors.code.BILLING_GRANT_REASON_INVALID":
     "Hãy ghi lý do cấp gói bằng tay (3–{max} ký tự).",
-  "errors.code.BILLING_LIMITS_REQUIRED":
-    "Hãy nhập giới hạn sử dụng.",
+  "errors.code.BILLING_LIMITS_REQUIRED": "Hãy nhập giới hạn sử dụng.",
   "errors.code.BILLING_LONG_PRICE_TOO_HIGH":
     "Giá cho 6 hoặc 12 tháng không được vượt quá {max} USD.",
   "errors.code.BILLING_MONTHLY_PRICE_INVALID":
@@ -5455,20 +5370,16 @@ export const vi: Record<MessageKey, string> = {
     "Hệ số phải từ {min} đến {max}, tối đa hai chữ số thập phân.",
   "errors.code.BILLING_PLANS_INCOMPLETE":
     "Hãy nhập đủ ba gói, mỗi gói một lần.",
-  "errors.code.BILLING_PLAN_ONE_ENABLED":
-    "Hãy giữ ít nhất một gói đang bật.",
+  "errors.code.BILLING_PLAN_ONE_ENABLED": "Hãy giữ ít nhất một gói đang bật.",
   "errors.code.BILLING_PROMOTION_END_BEFORE_START":
     "Ngày kết thúc phải sau ngày bắt đầu.",
-  "errors.code.BILLING_PROMOTION_PLANS_REQUIRED":
-    "Hãy chọn ít nhất một gói.",
-  "errors.code.BILLING_TAX_REQUIRED":
-    "Hãy nhập cài đặt thuế.",
+  "errors.code.BILLING_PROMOTION_PLANS_REQUIRED": "Hãy chọn ít nhất một gói.",
+  "errors.code.BILLING_TAX_REQUIRED": "Hãy nhập cài đặt thuế.",
   "errors.code.BILLING_TIERS_INCOMPLETE":
     "Hãy nhập Pro, Max và Ultra, mỗi gói một lần.",
   "errors.code.BILLING_TIER_ONE_ON_SALE":
     "Hãy giữ ít nhất một gói trả phí đang bán.",
-  "errors.code.BILLING_VAT_INVALID":
-    "VAT phải từ 0 đến {max}%.",
+  "errors.code.BILLING_VAT_INVALID": "VAT phải từ 0 đến {max}%.",
   "errors.code.BILLING_VND_RATE_INVALID":
     "Tỷ giá VND phải từ {min} đến {max}, tối đa hai chữ số thập phân.",
   "errors.code.BILLING_WEEKLY_BELOW_SESSION":
@@ -5477,16 +5388,13 @@ export const vi: Record<MessageKey, string> = {
     "Các khóa không được trùng nhau.",
   "errors.code.CONTENT_TRANSLATION_KEY_REQUIRED":
     "Mỗi đoạn văn bản cần có khóa.",
-  "errors.code.CONTENT_TRANSLATION_NOTHING":
-    "Không có gì để dịch.",
-  "errors.code.CONTENT_TRANSLATION_SOURCE_REQUIRED":
-    "Hãy chọn ngôn ngữ gốc.",
+  "errors.code.CONTENT_TRANSLATION_NOTHING": "Không có gì để dịch.",
+  "errors.code.CONTENT_TRANSLATION_SOURCE_REQUIRED": "Hãy chọn ngôn ngữ gốc.",
   "errors.code.CONTENT_TRANSLATION_TARGETS_REQUIRED":
     "Hãy chọn ngôn ngữ cần dịch sang.",
   "errors.code.CONTENT_TRANSLATION_TOO_LONG":
     "Nội dung quá dài để dịch một lần.",
-  "errors.code.CONTENT_TRANSLATION_TOO_MANY":
-    "Mỗi lần dịch tối đa {max} đoạn.",
+  "errors.code.CONTENT_TRANSLATION_TOO_MANY": "Mỗi lần dịch tối đa {max} đoạn.",
   "errors.code.CRON_DAY_OF_MONTH_OUT_OF_RANGE":
     "Giá trị ngày trong tháng phải từ {min} đến {max}.",
   "errors.code.CRON_DAY_OF_MONTH_STEP_INVALID":
@@ -5501,12 +5409,10 @@ export const vi: Record<MessageKey, string> = {
     "Giá trị thứ trong tuần '{value}' không hợp lệ.",
   "errors.code.CRON_FIELD_COUNT":
     "Lịch chạy có năm trường: phút giờ ngày tháng thứ ({timeZone}).",
-  "errors.code.CRON_HOUR_OUT_OF_RANGE":
-    "Giá trị giờ phải từ {min} đến {max}.",
+  "errors.code.CRON_HOUR_OUT_OF_RANGE": "Giá trị giờ phải từ {min} đến {max}.",
   "errors.code.CRON_HOUR_STEP_INVALID":
     "Bước nhảy của giờ '{step}' không phải số dương.",
-  "errors.code.CRON_HOUR_VALUE_INVALID":
-    "Giá trị giờ '{value}' không hợp lệ.",
+  "errors.code.CRON_HOUR_VALUE_INVALID": "Giá trị giờ '{value}' không hợp lệ.",
   "errors.code.CRON_MINUTE_OUT_OF_RANGE":
     "Giá trị phút phải từ {min} đến {max}.",
   "errors.code.CRON_MINUTE_STEP_INVALID":
@@ -5527,36 +5433,27 @@ export const vi: Record<MessageKey, string> = {
     "Có phòng ban đã chọn không thuộc workspace này.",
   "errors.code.EMAIL_CAMPAIGN_KIND_INVALID":
     "Hãy chọn khuyến mãi hoặc thông báo.",
-  "errors.code.EMAIL_CAMPAIGN_NAME_REQUIRED":
-    "Hãy đặt tên cho chiến dịch.",
-  "errors.code.EMAIL_CAMPAIGN_NAME_TOO_LONG":
-    "Tên tối đa 200 ký tự.",
+  "errors.code.EMAIL_CAMPAIGN_NAME_REQUIRED": "Hãy đặt tên cho chiến dịch.",
+  "errors.code.EMAIL_CAMPAIGN_NAME_TOO_LONG": "Tên tối đa 200 ký tự.",
   "errors.code.EMAIL_CAMPAIGN_PERSON_NOT_MEMBER":
     "Có người đã chọn không thuộc workspace này.",
   "errors.code.EMAIL_CAMPAIGN_TEST_NOT_SENT":
     "Chưa gửi được email thử ({reason}).",
   "errors.code.EMAIL_CAMPAIGN_TEST_RATE_LIMITED":
     "Workspace đã đạt giới hạn email mỗi phút. Vui lòng thử lại sau một phút.",
-  "errors.code.EMAIL_CODE_EXPIRED":
-    "Mã xác minh đã hết hạn.",
+  "errors.code.EMAIL_CODE_EXPIRED": "Mã xác minh đã hết hạn.",
   "errors.code.EMAIL_CODE_TEMPLATE_UNKNOWN":
     "Mẫu email cho mã dùng một lần không hợp lệ.",
-  "errors.code.EMAIL_LAYOUT_BODY_ONCE":
-    "Bố cục phải chứa {slot} đúng một lần.",
-  "errors.code.EMAIL_LAYOUT_EMPTY":
-    "Bố cục đang trống.",
-  "errors.code.EMAIL_LAYOUT_NOTE_TOO_LONG":
-    "Ghi chú tối đa 200 ký tự.",
-  "errors.code.EMAIL_LAYOUT_TOO_LONG":
-    "Bố cục tối đa 100.000 ký tự.",
+  "errors.code.EMAIL_LAYOUT_BODY_ONCE": "Bố cục phải chứa {slot} đúng một lần.",
+  "errors.code.EMAIL_LAYOUT_EMPTY": "Bố cục đang trống.",
+  "errors.code.EMAIL_LAYOUT_NOTE_TOO_LONG": "Ghi chú tối đa 200 ký tự.",
+  "errors.code.EMAIL_LAYOUT_TOO_LONG": "Bố cục tối đa 100.000 ký tự.",
   "errors.code.EMAIL_LAYOUT_UNKNOWN_SLOT":
     "{slot} không phải vị trí của bố cục.",
   "errors.code.EMAIL_SETTINGS_ACCENT_COLOR_INVALID":
     "Hãy nhập màu nhấn theo dạng #rrggbb.",
-  "errors.code.EMAIL_SETTINGS_EMAIL_INVALID":
-    "Hãy nhập địa chỉ email hợp lệ.",
-  "errors.code.EMAIL_SETTINGS_FOOTER_TOO_LONG":
-    "Chân trang tối đa 500 ký tự.",
+  "errors.code.EMAIL_SETTINGS_EMAIL_INVALID": "Hãy nhập địa chỉ email hợp lệ.",
+  "errors.code.EMAIL_SETTINGS_FOOTER_TOO_LONG": "Chân trang tối đa 500 ký tự.",
   "errors.code.EMAIL_SETTINGS_LOCAL_PART_INVALID":
     "Phần trước @ chỉ dùng chữ cái, số, dấu chấm và - _ +.",
   "errors.code.EMAIL_SETTINGS_RATE_INVALID":
@@ -5577,12 +5474,10 @@ export const vi: Record<MessageKey, string> = {
     "Hãy nhập địa chỉ thử nghiệm hợp lệ.",
   "errors.code.EMAIL_SETTINGS_TEST_ADDRESS_REQUIRED":
     "Chế độ thử nghiệm cần một địa chỉ để nhận mọi email.",
-  "errors.code.EMAIL_SUPPRESSION_NOTE_TOO_LONG":
-    "Ghi chú tối đa 500 ký tự.",
+  "errors.code.EMAIL_SUPPRESSION_NOTE_TOO_LONG": "Ghi chú tối đa 500 ký tự.",
   "errors.code.EMAIL_TEMPLATE_LANGUAGES_REQUIRED":
     "Hãy chọn ngôn ngữ cần dịch sang.",
-  "errors.code.EMAIL_TEMPLATE_MISSING_VARIABLE":
-    "Email phải có {variable}.",
+  "errors.code.EMAIL_TEMPLATE_MISSING_VARIABLE": "Email phải có {variable}.",
   "errors.code.EMAIL_TEMPLATE_NAME_INVALID":
     "Hãy đặt tên mẫu từ 1 đến 200 ký tự.",
   "errors.code.EMAIL_TEMPLATE_UNKNOWN_VARIABLE":
@@ -5597,28 +5492,20 @@ export const vi: Record<MessageKey, string> = {
     "Tóm tắt tối đa {max} ký tự mỗi ngôn ngữ.",
   "errors.code.HELP_ARTICLE_TITLE_TOO_LONG":
     "Tiêu đề tối đa {max} ký tự mỗi ngôn ngữ.",
-  "errors.code.JOB_INVALID_CRON":
-    "Lịch chạy không hợp lệ.",
-  "errors.code.NAVIGATION_GROUP_EMPTY":
-    "Mỗi nhóm cần ít nhất một trang.",
+  "errors.code.JOB_INVALID_CRON": "Lịch chạy không hợp lệ.",
+  "errors.code.NAVIGATION_GROUP_EMPTY": "Mỗi nhóm cần ít nhất một trang.",
   "errors.code.NAVIGATION_GROUP_ID_INVALID":
     "Mỗi nhóm cần ID riêng (chữ cái, số và dấu gạch ngang).",
-  "errors.code.NAVIGATION_GROUP_NAME_REQUIRED":
-    "Mỗi nhóm cần có tên.",
-  "errors.code.NAVIGATION_GROUP_NAME_TOO_LONG":
-    "Tên nhóm tối đa {max} ký tự.",
-  "errors.code.NAVIGATION_GROUP_NAME_UNKNOWN":
-    "Tên nhóm không hợp lệ.",
+  "errors.code.NAVIGATION_GROUP_NAME_REQUIRED": "Mỗi nhóm cần có tên.",
+  "errors.code.NAVIGATION_GROUP_NAME_TOO_LONG": "Tên nhóm tối đa {max} ký tự.",
+  "errors.code.NAVIGATION_GROUP_NAME_UNKNOWN": "Tên nhóm không hợp lệ.",
   "errors.code.NAVIGATION_GROUP_TOO_MANY_PAGES":
     "Mỗi nhóm có tối đa {max} trang.",
   "errors.code.NAVIGATION_PAGE_ADDRESS_INVALID":
-    "Địa chỉ trang phải bắt đầu bằng một dấu \"/\".",
-  "errors.code.NAVIGATION_PAGE_IN_TWO_GROUPS":
-    "Mỗi trang chỉ thuộc một nhóm.",
-  "errors.code.NAVIGATION_TOO_MANY_GROUPS":
-    "Menu có tối đa {max} nhóm.",
-  "errors.code.ONTOLOGY_ACTION_CRITERION_FAILED":
-    "{message}",
+    'Địa chỉ trang phải bắt đầu bằng một dấu "/".',
+  "errors.code.NAVIGATION_PAGE_IN_TWO_GROUPS": "Mỗi trang chỉ thuộc một nhóm.",
+  "errors.code.NAVIGATION_TOO_MANY_GROUPS": "Menu có tối đa {max} nhóm.",
+  "errors.code.ONTOLOGY_ACTION_CRITERION_FAILED": "{message}",
   "errors.code.ONTOLOGY_ACTION_NEEDS_CONFIRMATION":
     "'{action}' cần xác nhận nên tự động hóa không chạy được.",
   "errors.code.ONTOLOGY_ACTION_NOT_ALLOWED_FOR_AGENT":
@@ -5631,22 +5518,18 @@ export const vi: Record<MessageKey, string> = {
     "Không tìm thấy {objectType} '{key}' cho '{parameter}'.",
   "errors.code.ONTOLOGY_ACTION_PARAMETERS_NOT_OBJECT":
     "Tham số phải là một đối tượng JSON gồm tên tham số và giá trị.",
-  "errors.code.ONTOLOGY_ACTION_PARAMETER_INVALID":
-    "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_INVALID": "'{parameter}': {problem}",
   "errors.code.ONTOLOGY_ACTION_PARAMETER_NOT_ALLOWED":
     "'{parameter}' phải là một trong {allowed}.",
   "errors.code.ONTOLOGY_ACTION_PARAMETER_REQUIRED":
     "Cần nhập '{parameter}' ({apiName}).",
   "errors.code.ONTOLOGY_ACTION_PARAMETER_TAKES_KEY":
     "'{parameter}' ({apiName}) nhận khóa của {objectType} dạng văn bản, không phải đối tượng.",
-  "errors.code.ONTOLOGY_ACTION_PARAMETER_VIOLATION":
-    "'{parameter}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PARAMETER_VIOLATION": "'{parameter}': {problem}",
   "errors.code.ONTOLOGY_ACTION_PROPERTY_EMPTY":
     "'{property}' không được để trống.",
-  "errors.code.ONTOLOGY_ACTION_PROPERTY_INVALID":
-    "'{property}': {problem}",
-  "errors.code.ONTOLOGY_ACTION_PROPERTY_VIOLATION":
-    "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_INVALID": "'{property}': {problem}",
+  "errors.code.ONTOLOGY_ACTION_PROPERTY_VIOLATION": "'{property}': {problem}",
   "errors.code.ONTOLOGY_ACTION_SYSTEM_SOURCE_READ_ONLY":
     "Không sửa được nguồn hệ thống '{source}'.",
   "errors.code.ONTOLOGY_ACTION_UNKNOWN_PARAMETER":
@@ -5685,18 +5568,15 @@ export const vi: Record<MessageKey, string> = {
     "Hãy chọn tệp .xlsx hoặc .csv tối đa 10 MiB.",
   "errors.code.ONTOLOGY_DEFINITION_KIND_UNKNOWN":
     "Loại định nghĩa không hợp lệ.",
-  "errors.code.ONTOLOGY_FILES_TOO_LARGE":
-    "Các tệp ontology lớn hơn 2 MiB.",
+  "errors.code.ONTOLOGY_FILES_TOO_LARGE": "Các tệp ontology lớn hơn 2 MiB.",
   "errors.code.ONTOLOGY_FILE_NOT_OBJECT":
     "Tệp ontology phải là một đối tượng JSON.",
   "errors.code.ONTOLOGY_FILE_UNREADABLE":
     "Không đọc được tệp ontology: {detail}",
-  "errors.code.ONTOLOGY_IMPORTS_ITSELF":
-    "Gói không thể tự nhập chính nó.",
+  "errors.code.ONTOLOGY_IMPORTS_ITSELF": "Gói không thể tự nhập chính nó.",
   "errors.code.ONTOLOGY_IMPORT_NAME_INVALID":
     "'{name}' không phải tên API của gói.",
-  "errors.code.ONTOLOGY_INTEGRATION_DESCRIPTION_TOO_LONG":
-    "Mô tả quá dài.",
+  "errors.code.ONTOLOGY_INTEGRATION_DESCRIPTION_TOO_LONG": "Mô tả quá dài.",
   "errors.code.ONTOLOGY_INTEGRATION_HOST_INVALID":
     "Hãy nhập tên máy chủ như api.example.com, không kèm giao thức hay đường dẫn.",
   "errors.code.ONTOLOGY_INTEGRATION_NAME_INVALID":
@@ -5705,40 +5585,32 @@ export const vi: Record<MessageKey, string> = {
     "Ánh xạ dữ liệu chưa hợp lệ: {detail}",
   "errors.code.ONTOLOGY_MODEL_BEFORE_MAPPING":
     "Hãy tải mô hình ontology (.ttl) lên trước phần ánh xạ.",
-  "errors.code.ONTOLOGY_MODEL_FILE_INVALID":
-    "Hãy chọn tệp .ttl tối đa 2 MiB.",
+  "errors.code.ONTOLOGY_MODEL_FILE_INVALID": "Hãy chọn tệp .ttl tối đa 2 MiB.",
   "errors.code.ONTOLOGY_MODEL_FIRST":
     "Hãy tải mô hình ontology (.ttl) lên trước.",
-  "errors.code.ONTOLOGY_MODEL_INVALID":
-    "Mô hình có {count} lỗi: {issues}",
-  "errors.code.ONTOLOGY_MODEL_MISSING":
-    "Thiếu mô hình ontology.",
+  "errors.code.ONTOLOGY_MODEL_INVALID": "Mô hình có {count} lỗi: {issues}",
+  "errors.code.ONTOLOGY_MODEL_MISSING": "Thiếu mô hình ontology.",
   "errors.code.ONTOLOGY_MODEL_UNREADABLE":
     "Không đọc được mô hình ontology đã lưu; hãy tải lên lại.",
-  "errors.code.ONTOLOGY_NOTES_TOO_LONG":
-    "Ghi chú dài hơn 2.000 ký tự.",
+  "errors.code.ONTOLOGY_NOTES_TOO_LONG": "Ghi chú dài hơn 2.000 ký tự.",
   "errors.code.ONTOLOGY_NO_LUMORA_DEFAULT":
     "Ontology này không có bản mặc định của Lumora.",
   "errors.code.ONTOLOGY_PLAN_ALREADY_LINKED":
     "{from} và {to} đã được liên kết.",
-  "errors.code.ONTOLOGY_PLAN_FUNCTION_FAILED":
-    "{function}: {problem}",
+  "errors.code.ONTOLOGY_PLAN_FUNCTION_FAILED": "{function}: {problem}",
   "errors.code.ONTOLOGY_PLAN_FUNCTION_VALUE_INVALID":
     "{function}: '{property}': {problem}",
   "errors.code.ONTOLOGY_PLAN_LINK_OBJECTS_REQUIRED":
     "Cần cả hai đối tượng của liên kết.",
   "errors.code.ONTOLOGY_PLAN_LINK_PROPERTY_REQUIRED":
     "Cần '{property}' để liên kết {from} và {to}.",
-  "errors.code.ONTOLOGY_PLAN_NOT_LINKED":
-    "{from} và {to} chưa được liên kết.",
-  "errors.code.ONTOLOGY_PLAN_NOT_LINKED_TO":
-    "{to} không liên kết với {from}.",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED": "{from} và {to} chưa được liên kết.",
+  "errors.code.ONTOLOGY_PLAN_NOT_LINKED_TO": "{to} không liên kết với {from}.",
   "errors.code.ONTOLOGY_PLAN_PARAMETER_REQUIRED":
     "Hành động này cần '{parameter}'.",
   "errors.code.ONTOLOGY_PLAN_PROPERTY_REQUIRED":
     "Cần '{property}' để tạo {objectType}.",
-  "errors.code.ONTOLOGY_PLAN_RULE_KIND_UNKNOWN":
-    "Loại quy tắc không hợp lệ.",
+  "errors.code.ONTOLOGY_PLAN_RULE_KIND_UNKNOWN": "Loại quy tắc không hợp lệ.",
   "errors.code.ONTOLOGY_QUERY_AGGREGATE_NEEDS_NUMBER":
     "{function} cần một thuộc tính số của '{objectType}'.",
   "errors.code.ONTOLOGY_QUERY_FILTER_VALUE_INVALID":
@@ -5765,8 +5637,7 @@ export const vi: Record<MessageKey, string> = {
     "'{link}' không phải liên kết của '{objectType}'. Các liên kết: {links}.",
   "errors.code.ONTOLOGY_QUERY_OPERATOR_NOT_APPLICABLE":
     "{operator} không áp dụng cho '{property}' ({valueKind}).",
-  "errors.code.ONTOLOGY_QUERY_OPERATOR_UNKNOWN":
-    "Toán tử không hợp lệ.",
+  "errors.code.ONTOLOGY_QUERY_OPERATOR_UNKNOWN": "Toán tử không hợp lệ.",
   "errors.code.ONTOLOGY_QUERY_PROPERTY_UNKNOWN":
     "'{property}' không phải thuộc tính của '{objectType}'. Các thuộc tính: {properties}.",
   "errors.code.ONTOLOGY_QUERY_SORT_LIST":
@@ -5793,20 +5664,16 @@ export const vi: Record<MessageKey, string> = {
     "Nội dung tệp không khớp với loại tệp.",
   "errors.code.ONTOLOGY_SOURCE_KIND_NOT_CONNECTED":
     "Nguồn {sourceKind} chưa được kết nối.",
-  "errors.code.ONTOLOGY_SPEC_TOO_LONG":
-    "Đặc tả vận hành dài hơn {max} ký tự.",
+  "errors.code.ONTOLOGY_SPEC_TOO_LONG": "Đặc tả vận hành dài hơn {max} ký tự.",
   "errors.code.ONTOLOGY_SYSTEM_SOURCE_UNAVAILABLE":
     "Nguồn hệ thống '{source}' chưa dùng được.",
   "errors.code.ONTOLOGY_THREAD_TITLE_ONLY":
     "Chỉ đổi được tiêu đề của chuỗi hội thoại.",
-  "errors.code.ONTOLOGY_TOO_MANY_IMPORTS":
-    "Mỗi gói nhập tối đa {max} gói.",
-  "errors.code.ONTOLOGY_TTL_INVALID":
-    "Không đọc được tệp Turtle: {detail}",
+  "errors.code.ONTOLOGY_TOO_MANY_IMPORTS": "Mỗi gói nhập tối đa {max} gói.",
+  "errors.code.ONTOLOGY_TTL_INVALID": "Không đọc được tệp Turtle: {detail}",
   "errors.code.ONTOLOGY_TTL_NAME_INVALID":
     "Hãy tải lên tệp Turtle (.ttl) có tên tối đa 300 ký tự.",
-  "errors.code.ONTOLOGY_TTL_NOT_UTF8":
-    "Tệp không phải văn bản UTF-8.",
+  "errors.code.ONTOLOGY_TTL_NOT_UTF8": "Tệp không phải văn bản UTF-8.",
   "errors.code.ONTOLOGY_TTL_SIZE_INVALID":
     "Tệp ontology phải từ 1 byte đến 2 MiB.",
   "errors.code.ONTOLOGY_TYPE_NOT_BOUND":
@@ -5815,28 +5682,21 @@ export const vi: Record<MessageKey, string> = {
     "'{host}' không có trong danh sách máy chủ được phép của tenant.",
   "errors.code.OUTBOUND_URL_HAS_CREDENTIALS":
     "Hãy đặt thông tin xác thực vào tham chiếu xác thực của kết nối, không đặt trong URL.",
-  "errors.code.OUTBOUND_URL_NOT_ABSOLUTE":
-    "Hãy nhập URL đầy đủ.",
+  "errors.code.OUTBOUND_URL_NOT_ABSOLUTE": "Hãy nhập URL đầy đủ.",
   "errors.code.OUTBOUND_URL_NOT_HTTPS":
     "Hãy dùng HTTPS (HTTP chỉ được dùng cho máy chủ cục bộ).",
-  "errors.code.SESSION_INPUT_NOT_DATE":
-    "{label}: hãy nhập ngày (YYYY-MM-DD).",
-  "errors.code.SESSION_INPUT_NOT_NUMBER":
-    "{label}: hãy nhập một số.",
-  "errors.code.SESSION_INPUT_NOT_YES_NO":
-    "{label}: hãy chọn có hoặc không.",
-  "errors.code.SESSION_INPUT_REQUIRED":
-    "Hãy nhập {label}.",
+  "errors.code.SESSION_INPUT_NOT_DATE": "{label}: hãy nhập ngày (YYYY-MM-DD).",
+  "errors.code.SESSION_INPUT_NOT_NUMBER": "{label}: hãy nhập một số.",
+  "errors.code.SESSION_INPUT_NOT_YES_NO": "{label}: hãy chọn có hoặc không.",
+  "errors.code.SESSION_INPUT_REQUIRED": "Hãy nhập {label}.",
   "errors.code.SESSION_INPUT_TEXT_INVALID":
     "{label}: hãy nhập tối đa {max} ký tự trên một dòng.",
-  "errors.code.SESSION_INPUT_UNKNOWN":
-    "Agent không có ô nhập '{input}'.",
+  "errors.code.SESSION_INPUT_UNKNOWN": "Agent không có ô nhập '{input}'.",
   "errors.code.SKILL_GITHUB_ADDRESS_INVALID":
     "Hãy dùng địa chỉ GitHub như https://github.com/owner/repository/tree/main/skills/name.",
   "errors.code.SKILL_GITHUB_BAD_RESPONSE":
     "GitHub trả về dữ liệu không phải JSON.",
-  "errors.code.SKILL_GITHUB_FILE_TOO_LARGE":
-    "Có tệp quá lớn.",
+  "errors.code.SKILL_GITHUB_FILE_TOO_LARGE": "Có tệp quá lớn.",
   "errors.code.SKILL_GITHUB_LIST_FAILED":
     "Không liệt kê được các tệp của kho mã.",
   "errors.code.SKILL_GITHUB_NOTHING_FOUND":
@@ -5845,40 +5705,30 @@ export const vi: Record<MessageKey, string> = {
     "Không tìm thấy kho mã, nhánh hoặc thư mục đó (hoặc nó ở chế độ riêng tư).",
   "errors.code.SKILL_GITHUB_RATE_LIMITED":
     "GitHub giới hạn số lần đọc khi chưa đăng nhập. Hãy thử lại sau một giờ hoặc tải lên tệp .zip.",
-  "errors.code.SKILL_GITHUB_REFUSED":
-    "GitHub từ chối yêu cầu ({status}).",
-  "errors.code.SKILL_GITHUB_TIMEOUT":
-    "GitHub không phản hồi kịp.",
+  "errors.code.SKILL_GITHUB_REFUSED": "GitHub từ chối yêu cầu ({status}).",
+  "errors.code.SKILL_GITHUB_TIMEOUT": "GitHub không phản hồi kịp.",
   "errors.code.SKILL_GITHUB_TOO_MANY_FILES":
     "Thư mục có quá nhiều tệp; hãy chọn thư mục của một skill.",
-  "errors.code.SKILL_GITHUB_UNREACHABLE":
-    "Không kết nối được GitHub.",
+  "errors.code.SKILL_GITHUB_UNREACHABLE": "Không kết nối được GitHub.",
   "errors.code.SKILL_PACKAGE_DAMAGED":
     "Tệp nén bị hỏng: có tệp giải nén ra lớn hơn khai báo.",
-  "errors.code.SKILL_PACKAGE_NOT_ZIP":
-    "Tệp không phải tệp nén zip.",
-  "errors.code.SKILL_PACKAGE_TOO_LARGE":
-    "Tệp nén giải nén ra hơn 40 MB.",
-  "errors.code.SKILL_PACKAGE_TOO_MANY_FILES":
-    "Tệp nén có quá nhiều tệp.",
+  "errors.code.SKILL_PACKAGE_NOT_ZIP": "Tệp không phải tệp nén zip.",
+  "errors.code.SKILL_PACKAGE_TOO_LARGE": "Tệp nén giải nén ra hơn 40 MB.",
+  "errors.code.SKILL_PACKAGE_TOO_MANY_FILES": "Tệp nén có quá nhiều tệp.",
   "errors.code.SUPPORT_ASSIGNEE_NOT_HANDLER":
     "Người này không xử lý hỗ trợ trong workspace này.",
   "errors.code.SUPPORT_ASSIGN_ONE_HANDLER":
     "Hãy chọn một người hoặc một phòng ban, không chọn cả hai.",
-  "errors.code.SUPPORT_BODY_REQUIRED":
-    "Hãy mô tả điều bạn cần hỗ trợ.",
+  "errors.code.SUPPORT_BODY_REQUIRED": "Hãy mô tả điều bạn cần hỗ trợ.",
   "errors.code.SUPPORT_DEPARTMENT_NOT_FOUND":
     "Phòng ban này không thuộc workspace này.",
-  "errors.code.SUPPORT_MESSAGE_REQUIRED":
-    "Hãy nhập tin nhắn.",
+  "errors.code.SUPPORT_MESSAGE_REQUIRED": "Hãy nhập tin nhắn.",
   "errors.code.SUPPORT_ROUTING_DUPLICATE_TOPIC":
     "Mỗi chủ đề chỉ có một quy tắc.",
   "errors.code.SUPPORT_ROUTING_HANDLER_REQUIRED":
     "Quy tắc cần một người hoặc một phòng ban.",
-  "errors.code.SUPPORT_ROUTING_UNKNOWN_TOPIC":
-    "Chủ đề không hợp lệ.",
-  "errors.code.SUPPORT_SUBJECT_REQUIRED":
-    "Hãy nhập tiêu đề.",
+  "errors.code.SUPPORT_ROUTING_UNKNOWN_TOPIC": "Chủ đề không hợp lệ.",
+  "errors.code.SUPPORT_SUBJECT_REQUIRED": "Hãy nhập tiêu đề.",
   "errors.code.TENANT_COLOR_INVALID":
     "Hãy nhập màu dạng sáu chữ số thập lục phân, ví dụ #35695F.",
   "errors.code.TENANT_DOMAIN_HOST_INVALID":
@@ -5889,8 +5739,7 @@ export const vi: Record<MessageKey, string> = {
     "Mỗi tên máy chủ chỉ được liệt kê một lần.",
   "errors.code.TENANT_HOST_INVALID":
     "Mỗi tên máy chủ phải là tên miền hoặc máy chủ hợp lệ.",
-  "errors.code.TENANT_LANGUAGE_INVALID":
-    "Hãy chọn một ngôn ngữ được hỗ trợ.",
+  "errors.code.TENANT_LANGUAGE_INVALID": "Hãy chọn một ngôn ngữ được hỗ trợ.",
   "errors.code.TENANT_MEMBER_DEFAULT_INACTIVE":
     "Chỉ tư cách thành viên đang hoạt động mới làm tenant mặc định được.",
   "errors.code.TENANT_MEMBER_STATUS_INVALID":
@@ -5902,7 +5751,7 @@ export const vi: Record<MessageKey, string> = {
   "errors.code.AI_TRANSLATION_FAILED":
     "Chưa dịch xong được. Vui lòng thử lại sau giây lát.",
   "errors.code.AI_TRANSLATOR_NOT_ASSIGNED":
-    "Chưa có agent nào dịch nội dung. Hãy gán một agent cho \"Dịch nội dung\" trong Cài đặt › Agent.",
+    'Chưa có agent nào dịch nội dung. Hãy gán một agent cho "Dịch nội dung" trong Cài đặt › Agent.',
   "errors.code.BILLING_CARD_DISABLED":
     "Workspace này đang tắt thanh toán bằng thẻ. Hãy chọn cách thanh toán khác.",
   "errors.code.BILLING_CHANGE_NEEDS_TRANSFER":
@@ -5925,10 +5774,8 @@ export const vi: Record<MessageKey, string> = {
     "Bạn chưa có gói trả phí để đổi. Hãy chọn một gói.",
   "errors.code.BILLING_PERIOD_CHANGE_UNSUPPORTED":
     "Hạ gói vẫn giữ chu kỳ thanh toán hiện tại. Muốn trả theo chu kỳ ngắn hơn, hãy hủy và đăng ký lại khi chu kỳ này kết thúc.",
-  "errors.code.BILLING_PLAN_UNAVAILABLE":
-    "Gói này hiện không được cung cấp.",
-  "errors.code.BILLING_PLAN_UNCHANGED":
-    "Đây đã là gói hiện tại của bạn.",
+  "errors.code.BILLING_PLAN_UNAVAILABLE": "Gói này hiện không được cung cấp.",
+  "errors.code.BILLING_PLAN_UNCHANGED": "Đây đã là gói hiện tại của bạn.",
   "errors.code.BILLING_PROMOTION_IN_USE":
     "Khuyến mãi này đã được dùng khi thanh toán; hãy tắt thay vì xóa.",
   "errors.code.BILLING_PROVIDER_UNAVAILABLE":
@@ -5943,36 +5790,28 @@ export const vi: Record<MessageKey, string> = {
     "Hiện chưa thể chuyển khoản. Hãy trả bằng thẻ hoặc thử lại sau.",
   "errors.code.CHANNEL_ALREADY_CONNECTED":
     "Bot hoặc Page này đã được kết nối với một agent.",
-  "errors.code.CHANNEL_DEPARTMENT_NOT_FOUND":
-    "Không tìm thấy phòng ban.",
-  "errors.code.CHANNEL_EMPTY_TEXT":
-    "Hãy nhập tin nhắn.",
-  "errors.code.CHANNEL_INVALID_KIND":
-    "Hãy chọn Telegram hoặc Messenger.",
-  "errors.code.CHANNEL_INVALID_QUERY":
-    "Bộ lọc không hợp lệ.",
+  "errors.code.CHANNEL_DEPARTMENT_NOT_FOUND": "Không tìm thấy phòng ban.",
+  "errors.code.CHANNEL_EMPTY_TEXT": "Hãy nhập tin nhắn.",
+  "errors.code.CHANNEL_INVALID_KIND": "Hãy chọn Telegram hoặc Messenger.",
+  "errors.code.CHANNEL_INVALID_QUERY": "Bộ lọc không hợp lệ.",
   "errors.code.CHANNEL_NOT_CONFIGURED":
     "Máy chủ chưa cài đặt kênh này. Vui lòng liên hệ quản trị viên.",
-  "errors.code.CHANNEL_PAGE_REQUIRED":
-    "Hãy nhập Page ID.",
+  "errors.code.CHANNEL_PAGE_REQUIRED": "Hãy nhập Page ID.",
   "errors.code.CHANNEL_REPLY_WINDOW_CLOSED":
     "Messenger chỉ cho phép trả lời trong 24 giờ sau tin nhắn cuối của khách.",
   "errors.code.CHANNEL_SEND_FAILED":
     "Chưa gửi được tin nhắn. Vui lòng thử lại.",
-  "errors.code.CHANNEL_TEXT_TOO_LONG":
-    "Tin nhắn quá dài.",
+  "errors.code.CHANNEL_TEXT_TOO_LONG": "Tin nhắn quá dài.",
   "errors.code.CHANNEL_TOKEN_REJECTED":
     "Ứng dụng không chấp nhận token này. Hãy kiểm tra rồi thử lại.",
-  "errors.code.CHANNEL_TOKEN_REQUIRED":
-    "Hãy nhập token.",
+  "errors.code.CHANNEL_TOKEN_REQUIRED": "Hãy nhập token.",
   "errors.code.CHANNEL_WEBHOOK_FAILED":
     "Ứng dụng không chấp nhận webhook. Vui lòng thử lại sau giây lát.",
   "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":
     "Một số người đã thuộc phòng ban khác. Hãy dùng chức năng chuyển phòng ban.",
   "errors.code.DEPARTMENT_SELF_JOIN":
     "Hãy nhờ quản trị viên khác thêm bạn vào phòng ban.",
-  "errors.code.EMAIL_ALREADY_SUPPRESSED":
-    "Địa chỉ này đã có trong danh sách.",
+  "errors.code.EMAIL_ALREADY_SUPPRESSED": "Địa chỉ này đã có trong danh sách.",
   "errors.code.EMAIL_DELIVERY_NOT_CONFIGURED":
     "Máy chủ chưa cài đặt gửi email nên chưa gửi thử được.",
   "errors.code.EMAIL_RATE_LIMITED":
@@ -5981,20 +5820,15 @@ export const vi: Record<MessageKey, string> = {
     "Hãy điền tiêu đề, tóm tắt và nội dung tiếng Anh và tiếng Việt trước khi xuất bản.",
   "errors.code.HELP_ARTICLE_SLUG_TAKEN":
     "Địa chỉ này đã được dùng cho bài viết khác.",
-  "errors.code.JOB_ALREADY_ASSIGNED":
-    "Tác vụ này đã được gán.",
-  "errors.code.JOB_ALREADY_RUNNING":
-    "Tác vụ đang chạy. Hãy đợi chạy xong.",
-  "errors.code.JOB_RUN_NOW_PENDING":
-    "Tác vụ sẽ bắt đầu chạy trong giây lát.",
-  "errors.code.LEGAL_NO_DRAFT":
-    "Không có bản nháp để xuất bản.",
+  "errors.code.JOB_ALREADY_ASSIGNED": "Tác vụ này đã được gán.",
+  "errors.code.JOB_ALREADY_RUNNING": "Tác vụ đang chạy. Hãy đợi chạy xong.",
+  "errors.code.JOB_RUN_NOW_PENDING": "Tác vụ sẽ bắt đầu chạy trong giây lát.",
+  "errors.code.LEGAL_NO_DRAFT": "Không có bản nháp để xuất bản.",
   "errors.code.LEGAL_NO_TENANT":
     "Hãy chọn một tenant để sửa văn bản riêng của tenant đó.",
   "errors.code.ROLE_HIGHER_AUTHORITY":
     "Bạn không thể sửa vai trò hoặc người có quyền mà bạn không có.",
-  "errors.code.SUPPORT_TICKET_CLOSED":
-    "Yêu cầu này đã đóng.",
+  "errors.code.SUPPORT_TICKET_CLOSED": "Yêu cầu này đã đóng.",
   "errors.code.SUPPORT_TOO_MANY_OPEN":
     "Bạn đang có nhiều yêu cầu chưa đóng. Hãy đóng các yêu cầu đã xong trước khi gửi thêm.",
 }

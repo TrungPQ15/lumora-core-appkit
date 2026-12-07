@@ -322,7 +322,11 @@ export function PlanCheckout({
         </fieldset>
       ) : null}
 
-      {!byTransfer && !noMethod && trialDays && selectedPlan && firstAmount !== undefined ? (
+      {!byTransfer &&
+      !noMethod &&
+      trialDays &&
+      selectedPlan &&
+      firstAmount !== undefined ? (
         <p
           className="rounded-md border border-border bg-muted/40 p-3 text-sm"
           role="note"
