@@ -50,7 +50,7 @@ export type UsersViewQuery = Readonly<{
   replace: (next: Readonly<Record<string, string>>) => void
 }>
 
-/** An extra tab of the Users page (for example the learners of Lumora Language). */
+/** An extra tab of the Users page (for example the learners of Lumora Ads). */
 export type UserManagementView = Readonly<{
   id: string
   label: MessageKey

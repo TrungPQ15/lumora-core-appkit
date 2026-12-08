@@ -72,7 +72,7 @@ import { notify } from "@trungpq15/lumora-core-web/shared/lib/notify"
 import { fillMessage } from "@trungpq15/lumora-core-web/shared/lib/displayFormat"
 
 // Grouped by who uses the settings, as in the earlier product: you, the platform, AI, and the product (for example
-// Lumora Language).
+// Lumora Ads).
 type SettingsGroup = "personal" | "platform" | "ai" | "product"
 const settingsGroups: readonly SettingsGroup[] = [
   "personal",
