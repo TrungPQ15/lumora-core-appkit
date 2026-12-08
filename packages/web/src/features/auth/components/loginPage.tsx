@@ -11,6 +11,7 @@ import {
   Label,
 } from "@trungpq15/lumora-core-web/components/controls"
 import {
+  useRequestEmailVerificationMutation,
   useSigninMutation,
   useVerifyTwoFactorSigninMutation,
   useCurrentProfileQuery,
@@ -27,6 +28,10 @@ import {
   userLoginRequestSchema,
   type ProfileResponse,
 } from "@trungpq15/lumora-core-web/features/auth/model/authContracts"
+import {
+  isEmailNotVerified,
+  verifyEmailPath,
+} from "@trungpq15/lumora-core-web/features/auth/model/unverifiedSignIn"
 import { AuthProviders } from "@trungpq15/lumora-core-web/features/auth/components/authProviders"
 import {
   hasExternalCallback,
@@ -55,7 +60,10 @@ export function LoginPage({
   const router = useRouter()
   const searchParams = useSearchParams()
   const { t } = useLocale()
-  const [signIn, { isLoading }] = useSigninMutation()
+  const [signIn, { isLoading: isSigningIn }] = useSigninMutation()
+  const [requestVerification, { isLoading: isSendingCode }] =
+    useRequestEmailVerificationMutation()
+  const isLoading = isSigningIn || isSendingCode
   const [verifyTwoFactor, { isLoading: isVerifyingTwoFactor }] =
     useVerifyTwoFactorSigninMutation()
   // After a password reset the sign-in page opens with the email filled in and a note.
@@ -188,6 +196,10 @@ export function LoginPage({
       setPassword("")
       offerDeviceTrust(session)
     } catch (error: unknown) {
+      if (isEmailNotVerified(error)) {
+        await continueToEmailVerification(request.data.email)
+        return
+      }
       // 429: too many tries from this address, or this account is locked for a while after wrong passwords.
       setNotice(
         isTooManyRequests(error)
@@ -195,6 +207,20 @@ export function LoginPage({
           : getApiErrorMessage(error, t("auth.signInFailed"))
       )
     }
+  }
+
+  // The password was right but the email is not verified yet: send a code and open the page that takes it. When the
+  // code cannot be sent now (for example one was sent a moment ago), that page still opens and offers to resend.
+  async function continueToEmailVerification(address: string) {
+    let sentAt: number | undefined
+    try {
+      await requestVerification({ email: address }).unwrap()
+      sentAt = Date.now()
+    } catch {
+      sentAt = undefined
+    }
+    setPassword("")
+    router.push(verifyEmailPath(address, sentAt))
   }
 
   async function handleTwoFactorSubmit(token: string) {
