@@ -13,7 +13,7 @@ yarn typecheck && yarn lint && yarn test
 scripts/pack-local.sh     # builds and packs dist only into ../../packages/npm (no publishing)
 ```
 
-A product installs the packed file, for example in `lumora-language-web/package.json`:
+A product installs the packed file, for example in `lumora-ads-web/package.json`:
 `"@trungpq15/lumora-core-web": "file:../../packages/npm/lumora-core-web-0.1.0.tgz"`. After repacking
 the same version, run `YARN_CHECKSUM_BEHAVIOR=update yarn install` in the product. Publishing to a
 private registry is a separate, explicitly approved step; never publish publicly. The
