@@ -1,6 +1,6 @@
 # Feature Modules
 
-Follow the authoritative [frontend architecture and team conventions](../../lumora-language-web/docs/engineering/projectArchitecture.md) before creating a feature. This page is a feature-level checklist, not a second source of architecture rules.
+Follow the authoritative [frontend architecture and team conventions](../../lumora-ads-web/docs/engineering/projectArchitecture.md) before creating a feature. This page is a feature-level checklist, not a second source of architecture rules.
 
 Add one folder per business capability. Group code by responsibility inside a feature, and create only the subfolders that feature actually needs.
 

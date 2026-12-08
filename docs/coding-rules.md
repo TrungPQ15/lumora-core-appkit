@@ -3,8 +3,8 @@
 `@trungpq15/lumora-core-web` holds the web features every Lumora product shares and the product
 extension points (`LumoraProduct`). Products own their routes and product pages. Read
 [`../AGENTS.md`](../AGENTS.md), the architecture guide
-(`../../lumora-language-web/docs/engineering/projectArchitecture.md`) and the UI guidelines
-(`../../lumora-language-web/docs/ui-guidelines.md`) before changing Core.
+(`../../lumora-ads-web/docs/engineering/projectArchitecture.md`) and the UI guidelines
+(`../../lumora-ads-web/docs/ui-guidelines.md`) before changing Core.
 
 ## Ownership and dependencies
 
