@@ -30,7 +30,7 @@ function replaceAddress(href: string) {
   window.history.replaceState(null, "", href)
 }
 
-/** Every account, plus the views the product adds (for example the learners of Lumora Language). */
+/** Every account, plus the views the product adds (for example the learners of Lumora Ads). */
 export function UserManagementPage() {
   const { t } = useLocale()
   const session = useAuthSession()
