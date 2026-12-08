@@ -24,7 +24,7 @@ import type {
   AgentChatSession,
   ChatAttachment,
   ChatAttachmentUpload,
-  ChatAttachmentContent,
+  ChatAttachmentLink,
   ChatAttachmentText,
   ChatAttachmentTable,
   CreateChatAttachment,
@@ -155,13 +155,14 @@ export const agentChatApi = baseApi.injectEndpoints({
           client.chat.verifyAttachment(agentId, attachmentId)
         ),
     }),
+    // A read link that expires after five minutes; the browser reads the file from storage.
     downloadChatAttachment: build.mutation<
-      ChatAttachmentContent,
+      ChatAttachmentLink,
       { agentId: string; attachmentId: string }
     >({
       queryFn: ({ agentId, attachmentId }, api, extra, query) =>
         runAiSdkQuery(query, api, extra, (client) =>
-          client.chat.downloadAttachment(agentId, attachmentId)
+          client.chat.attachmentLink(agentId, attachmentId)
         ),
     }),
     // Fetched when the sheet menu opens; nothing to cache between messages.
@@ -175,12 +176,12 @@ export const agentChatApi = baseApi.injectEndpoints({
         ),
     }),
     downloadChatAttachmentTable: build.mutation<
-      ChatAttachmentContent,
+      ChatAttachmentLink,
       { agentId: string; attachmentId: string; tableId: string }
     >({
       queryFn: ({ agentId, attachmentId, tableId }, api, extra, query) =>
         runAiSdkQuery(query, api, extra, (client) =>
-          client.chat.downloadAttachmentTable(agentId, attachmentId, tableId)
+          client.chat.attachmentTableLink(agentId, attachmentId, tableId)
         ),
     }),
     // The extracted text of a PDF or Word attachment (Phase 8).

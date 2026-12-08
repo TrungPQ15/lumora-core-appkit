@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { Download, FileText, Plus, Sheet, X } from "lucide-react"
 import type {
   ChatAttachment,
-  ChatAttachmentContent,
+  ChatAttachmentLink,
   ChatAttachmentTable,
   ChatAttachmentText,
 } from "@trungpq15/lumora-ai-sdk"
@@ -77,14 +77,15 @@ export type ChatAttachmentUploads = Readonly<{
 export type ChatAttachmentDownloads = Readonly<{
   scope: string
   loading: boolean
-  download: (attachmentId: string) => Promise<ChatAttachmentContent>
+  /** A short-lived read link to the file; ask for one each time a file is opened. */
+  download: (attachmentId: string) => Promise<ChatAttachmentLink>
   /** Workbook sheets as derived CSV tables, where the scope offers them. */
   tables?: Readonly<{
     list: (attachmentId: string) => Promise<ChatAttachmentTable[]>
     download: (
       attachmentId: string,
       tableId: string
-    ) => Promise<ChatAttachmentContent>
+    ) => Promise<ChatAttachmentLink>
   }>
   /** The extracted text of PDF and Word files, where the scope offers it (Phase 8). */
   text?: (attachmentId: string) => Promise<ChatAttachmentText>

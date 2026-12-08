@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useEffect, useEffectEvent, useRef, useState } from "react"
 import { Download } from "lucide-react"
-import type { ChatAttachmentContent } from "@trungpq15/lumora-ai-sdk"
+import type { ChatAttachmentLink } from "@trungpq15/lumora-ai-sdk"
 import {
   Button,
   Dialog,
@@ -51,8 +51,7 @@ export function ChatImageLightbox({
 
 type Loaded = Readonly<{
   id: string
-  content?: ChatAttachmentContent
-  url?: string
+  link?: ChatAttachmentLink
   error?: string
 }>
 
@@ -68,7 +67,7 @@ export function ChatImage({
   attachmentId: string
   /** Describes the picture; the file name is used when omitted. */
   alt?: string
-  download: (attachmentId: string) => Promise<ChatAttachmentContent>
+  download: (attachmentId: string) => Promise<ChatAttachmentLink>
 }>) {
   const { t } = useLocale()
   const frame = useRef<HTMLSpanElement>(null)
@@ -101,17 +100,9 @@ export function ChatImage({
   useEffect(() => {
     if (!near) return
     let active = true
-    let url: string | undefined
     load(attachmentId).then(
-      (content) => {
-        if (!active) return
-        const bytes = Uint8Array.from(atob(content.bytes), (character) =>
-          character.charCodeAt(0)
-        )
-        url = URL.createObjectURL(
-          new Blob([bytes], { type: content.contentType })
-        )
-        setLoaded({ id: attachmentId, content, url })
+      (link) => {
+        if (active) setLoaded({ id: attachmentId, link })
       },
       (failure: unknown) => {
         if (active) setLoaded({ id: attachmentId, error: failureText(failure) })
@@ -119,9 +110,26 @@ export function ChatImage({
     )
     return () => {
       active = false
-      if (url) URL.revokeObjectURL(url)
     }
   }, [attachmentId, attempt, near])
+
+  // A read link lasts five minutes: a picture that fails to load asks for a new one once.
+  const [renewed, setRenewed] = useState<string | null>(null)
+  function renew() {
+    if (!current?.link || renewed === current.link.url) return
+    setRenewed(current.link.url)
+    setAttempt((value) => value + 1)
+  }
+
+  // Each download asks for a new link, so it works however long the page has been open.
+  function save() {
+    download(attachmentId).then(saveChatFile, (failure: unknown) =>
+      setLoaded({
+        id: attachmentId,
+        error: getApiErrorMessage(failure, t("chat.downloadFailed")),
+      })
+    )
+  }
 
   if (current?.error) {
     return (
@@ -144,7 +152,7 @@ export function ChatImage({
       </span>
     )
   }
-  if (!current?.url || !current.content) {
+  if (!current?.link) {
     return (
       <span
         className="block h-48 w-full max-w-xl animate-pulse rounded-lg bg-muted"
@@ -155,8 +163,7 @@ export function ChatImage({
       </span>
     )
   }
-  const { content, url } = current
-  const name = content.fileName
+  const { url, fileName: name } = current.link
   return (
     <span
       className="group relative block w-fit max-w-full"
@@ -175,6 +182,7 @@ export function ChatImage({
           alt={alt || name}
           className="h-auto max-h-[28rem] w-auto max-w-full cursor-zoom-in object-contain"
           height={900}
+          onError={renew}
           src={url}
           unoptimized
           width={1600}
@@ -184,7 +192,7 @@ export function ChatImage({
       <Button
         aria-label={`${t("chat.downloadImage")}: ${name}`}
         className="absolute top-2 right-2 border border-border bg-card/90 opacity-0 shadow-sm group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
-        onClick={() => saveChatFile(content)}
+        onClick={save}
         size="icon-sm"
         title={t("chat.downloadImage")}
         type="button"

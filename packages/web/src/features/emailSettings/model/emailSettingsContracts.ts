@@ -34,7 +34,22 @@ export const emailSettingsLimits = {
   layoutNote: 200,
 } as const
 
-export const defaultAccentColor = "#18181b"
+/** Lumora green, the brand colour; the API uses it when a workspace picked no colour. */
+export const defaultAccentColor = "#1a4d39"
+
+/** White or near-black, whichever reads better on the accent (the same rule the API uses in emails). */
+export function accentTextColor(hex: string): "#ffffff" | "#18181b" {
+  const channel = (offset: number) => {
+    const value = Number.parseInt(hex.slice(offset, offset + 2), 16) / 255
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+  }
+  const luminance =
+    0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5)
+  const dark = 0.0097 // luminance of #18181b
+  return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / (dark + 0.05)
+    ? "#ffffff"
+    : "#18181b"
+}
 
 export const emailSettingsSchema = z.object({
   fromName: z.string().nullable(),

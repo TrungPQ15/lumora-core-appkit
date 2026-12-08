@@ -40,7 +40,14 @@ const loader = createSourceLoader({
 const { ChatMessageAttachments } = await loader.importSource(
   "src/features/agentChat/components/chatAttachments.tsx"
 )
-const image = { bytes: "aGVsbG8=", contentType: "image/png" }
+// A short-lived read link, as the API returns it; files are read from storage, never as bytes through the app.
+const linkTo = (name, contentType = "image/png") => ({
+  url: `https://storage.example.test/private/${name}?sp=r`,
+  fileName: name,
+  contentType,
+  expiresAt: "2026-12-08T00:05:00Z",
+})
+const image = linkTo("image.png")
 const attachment = (id) => ({
   id,
   fileName: `${id}.png`,
@@ -92,54 +99,58 @@ async function render(agentId = "agent-a") {
 async function click(index) {
   await act(() => container.querySelectorAll("button")[index].click())
 }
-async function settle(index, content = image) {
+async function settle(index, content = linkTo(`file-${index}.png`)) {
   await act(async () => {
     requests[index].resolve(content)
   })
 }
 
-test("StrictMode unmount suppresses late preview URL allocation", async () => {
+test("a link that arrives after unmount shows nothing and makes no object URL", async () => {
   await render()
   await click(0)
   await act(() => root.unmount())
   mounted = false
   await settle(0)
+  assert.equal(container.querySelector("img"), null)
   assert.deepEqual(created, [])
 })
 
-test("agent changes ignore old downloads and cannot revive revoked previews on switching back", async () => {
+test("agent changes ignore old downloads and cannot revive previews on switching back", async () => {
   await render()
   await click(0)
   await render("agent-b")
   await settle(0)
-  assert.deepEqual(created, [])
+  assert.equal(container.querySelector("img"), null)
   await click(1)
   await settle(1)
   assert.equal(container.querySelector("img").alt, "second.png")
   await render("agent-a")
   assert.equal(container.querySelector("img"), null)
-  assert.deepEqual(revoked, created)
   await render("agent-b")
   assert.equal(container.querySelector("img"), null)
 })
 
-test("out-of-order responses keep the latest selection without allocating an obsolete URL", async () => {
+test("out-of-order responses keep the latest selection", async () => {
   await render()
   await click(0)
   await click(1)
   await settle(1)
   await settle(0)
-  assert.equal(container.querySelector("img").alt, "second.png")
-  assert.equal(created.length, 1)
+  const shown = container.querySelector("img")
+  assert.equal(shown.alt, "second.png")
+  assert.equal(shown.getAttribute("src"), linkTo("file-1.png").url)
 })
 
-test("replacement, close and unmount each release owned previews exactly once", async () => {
+test("replacement and close show only the current preview, from its read link", async () => {
   await render()
   await click(0)
   await settle(0)
   await click(1)
   await settle(1)
-  assert.deepEqual(revoked, [created[0]])
+  assert.equal(
+    container.querySelector("img").getAttribute("src"),
+    linkTo("file-1.png").url
+  )
   // The preview image is itself a button (it opens the large view), so close is found by its label.
   assert.ok(
     [...container.querySelectorAll("button")].some((button) =>
@@ -154,9 +165,11 @@ test("replacement, close and unmount each release owned previews exactly once", 
   assert.equal(container.querySelector("img"), null)
   await click(0)
   await settle(2)
-  await act(() => root.unmount())
-  mounted = false
-  assert.deepEqual(revoked, created)
+  assert.equal(
+    container.querySelector("img").getAttribute("src"),
+    linkTo("file-2.png").url
+  )
+  assert.deepEqual(created, [])
 })
 
 test("current failures remain visible while obsolete failures are ignored", async () => {
@@ -177,23 +190,23 @@ test("current failures remain visible while obsolete failures are ignored", asyn
   )
 })
 
-test("non-image downloads preserve filenames and revoke their temporary URL", async () => {
+test("non-image downloads open their read link under the file's name", async () => {
   const links = []
   mock.method(dom.window.HTMLAnchorElement.prototype, "click", function () {
-    links.push({ href: this.href, download: this.download })
+    links.push({ href: this.href, download: this.download, rel: this.rel })
   })
-  mock.timers.enable({ apis: ["setTimeout"] })
-  try {
-    await render()
-    await click(0)
-    await settle(0, { bytes: "aGVsbG8=", contentType: "text/plain" })
-    assert.deepEqual(links, [{ href: created[0], download: "first.png" }])
-    assert.equal(container.querySelector("img"), null)
-    mock.timers.tick(1000)
-    assert.deepEqual(revoked, created)
-  } finally {
-    mock.timers.reset()
-  }
+  await render()
+  await click(0)
+  await settle(0, linkTo("first.txt", "text/plain"))
+  assert.deepEqual(links, [
+    {
+      href: linkTo("first.txt", "text/plain").url,
+      download: "first.txt",
+      rel: "noopener",
+    },
+  ])
+  assert.equal(container.querySelector("img"), null)
+  assert.deepEqual(created, [])
 })
 
 test("a workbook offers its sheets as CSV downloads named by the server", async () => {
@@ -208,11 +221,7 @@ test("a workbook offers its sheets as CSV downloads named by the server", async 
   globalThis.__attachmentTableDownloads = (args) => {
     tableCalls.push(args)
     return {
-      unwrap: async () => ({
-        bytes: "Q29kZQ==",
-        fileName: "plan - Projects.csv",
-        contentType: "text/csv",
-      }),
+      unwrap: async () => linkTo("plan - Projects.csv", "text/csv"),
     }
   }
   mock.method(dom.window.HTMLAnchorElement.prototype, "click", function () {
@@ -304,7 +313,7 @@ test("a PDF or Word attachment previews its extracted text in a dialog", async (
   delete globalThis.__attachmentText
 })
 
-test("a reply's images load by themselves, once per chart, and release their URL when they leave", async () => {
+test("a reply's images load by themselves, once per chart, from their read links", async () => {
   const files = [
     attachment("cfile_0a1b"),
     attachment("chart"),
@@ -326,16 +335,16 @@ test("a reply's images load by themselves, once per chart, and release their URL
     ["cfile_0a1b", "chart"]
   )
   await act(async () => {
-    requests[0].resolve({ ...image, fileName: "cfile_0a1b.png" })
+    requests[0].resolve(linkTo("cfile_0a1b.png"))
   })
   await act(async () => {
-    requests[1].resolve({ ...image, fileName: "chart.png" })
+    requests[1].resolve(linkTo("chart.png"))
   })
   assert.deepEqual(
     [...container.querySelectorAll("img")].map((element) =>
       element.getAttribute("src")
     ),
-    created
+    [linkTo("cfile_0a1b.png").url, linkTo("chart.png").url]
   )
   const labels = [...container.querySelectorAll("button")].map(
     (button) => button.textContent
@@ -351,7 +360,5 @@ test("a reply's images load by themselves, once per chart, and release their URL
     button.getAttribute("aria-label")?.startsWith("chat.downloadImage")
   )
   assert.equal(downloads.length, 2, "one download per picture")
-  await act(() => root.unmount())
-  mounted = false
-  assert.deepEqual(revoked, created)
+  assert.deepEqual(created, [])
 })

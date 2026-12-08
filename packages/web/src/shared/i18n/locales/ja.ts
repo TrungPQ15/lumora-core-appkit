@@ -3215,7 +3215,7 @@ export const ja: Record<MessageKey, string> = {
   "emailSettings.layout.slot.preheader": "件名の後に表示されるプレビュー文",
   "emailSettings.layout.slot.brand": "ロゴ、またはワークスペース名",
   "emailSettings.layout.slot.workspaceName": "ワークスペース名",
-  "emailSettings.layout.slot.accentColor": "アクセントカラー（例: #18181b）",
+  "emailSettings.layout.slot.accentColor": "アクセントカラー（例: #1a4d39）",
   "emailSettings.layout.slot.supportEmail": "サポートアドレス（なければ空）",
   "emailSettings.layout.slot.footer":
     "フッター文・サポートアドレス・ワークスペース名",

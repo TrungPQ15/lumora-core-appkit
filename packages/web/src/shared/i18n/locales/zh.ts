@@ -2991,7 +2991,7 @@ export const zh: Record<MessageKey, string> = {
   "emailSettings.layout.slot.preheader": "主题后显示的预览文字",
   "emailSettings.layout.slot.brand": "标志或工作区名称",
   "emailSettings.layout.slot.workspaceName": "工作区名称",
-  "emailSettings.layout.slot.accentColor": "强调色，例如 #18181b",
+  "emailSettings.layout.slot.accentColor": "强调色，例如 #1a4d39",
   "emailSettings.layout.slot.supportEmail": "支持邮箱（可能为空）",
   "emailSettings.layout.slot.footer": "页脚文字、支持邮箱和工作区名称",
   "emailSettings.layout.slot.language": "语言代码，例如 vi",
