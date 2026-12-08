@@ -3182,7 +3182,7 @@ export const ko: Record<MessageKey, string> = {
   "emailSettings.layout.slot.preheader": "제목 뒤에 보이는 미리 보기 문구",
   "emailSettings.layout.slot.brand": "로고 또는 워크스페이스 이름",
   "emailSettings.layout.slot.workspaceName": "워크스페이스 이름",
-  "emailSettings.layout.slot.accentColor": "강조 색상(예: #18181b)",
+  "emailSettings.layout.slot.accentColor": "강조 색상(예: #1a4d39)",
   "emailSettings.layout.slot.supportEmail": "지원 주소(없으면 비움)",
   "emailSettings.layout.slot.footer":
     "바닥글 문구, 지원 주소, 워크스페이스 이름",

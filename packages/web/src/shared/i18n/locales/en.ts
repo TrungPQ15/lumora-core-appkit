@@ -3195,7 +3195,7 @@ export const en = {
   "emailSettings.layout.slot.preheader": "Preview text shown after the subject",
   "emailSettings.layout.slot.brand": "The logo, or the workspace name",
   "emailSettings.layout.slot.workspaceName": "The workspace name",
-  "emailSettings.layout.slot.accentColor": "The accent colour, such as #18181b",
+  "emailSettings.layout.slot.accentColor": "The accent colour, such as #1a4d39",
   "emailSettings.layout.slot.supportEmail": "The support address, or nothing",
   "emailSettings.layout.slot.footer":
     "Footer text, support address and workspace name",
