@@ -13,7 +13,7 @@ Read `../WORKSPACE_RULES.md` and this file before changing code.
 - Keep `"use client"` at the top of client modules; the build keeps it. No source maps are emitted.
 - Messages: Core keys only in `src/shared/i18n/locales`; all five locales keep the same keys.
 - Validation: `yarn typecheck`, `yarn lint`, `yarn test`, then `scripts/pack-local.sh` and the
-  product's tests and build (`lumora-language-web`).
+  product's tests and build (`lumora-ads-web`).
 - Never run git commands, publish packages or deploy without an explicit request.
-- The full UI and architecture rules are in `lumora-language-web/docs/engineering/projectArchitecture.md`
+- The full UI and architecture rules are in `lumora-ads-web/docs/engineering/projectArchitecture.md`
   and `docs/ui-guidelines.md`; they apply here too.

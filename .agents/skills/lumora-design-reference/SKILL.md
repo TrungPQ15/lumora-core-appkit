@@ -6,7 +6,7 @@ description: "Use when researching DESIGN.md references, visual direction, typog
 # Lumora design references
 
 1. Read the project's `AGENTS.md`, `docs/coding-rules.md`, the architecture and UI
-   guides it names in `lumora-language-web/docs`, and existing UI tokens and shared
+   guides it names in `lumora-ads-web/docs`, and existing UI tokens and shared
    controls before proposing a visual change.
 2. Consult the public [awesome-design-md collection](https://github.com/voltagent/awesome-design-md)
    when the task needs design research. This repository is a reference catalog,
@@ -23,7 +23,7 @@ description: "Use when researching DESIGN.md references, visual direction, typog
    `web-design-guidelines` skills as appropriate. For dashboards/settings/admin
    screens, read Taste's `references/app-screens.md`, not its marketing-page run.
 6. Validate applicable keyboard/focus behavior, contrast, reduced motion, and
-   responsive layouts in a consuming app (`lumora-language-web`). Report which
+   responsive layouts in a consuming app (`lumora-ads-web`). Report which
    checks actually ran and any unavailable browser/network prerequisites.
 
 Fetch public references only. Never upload private code, screenshots, prompts,

@@ -7,7 +7,7 @@ applyTo: "**/*.{ts,tsx,js,jsx,css,scss,md,mdx}"
 
 Read [project rules](../../AGENTS.md) and [coding rules](../../docs/coding-rules.md)
 first. The architecture and UI guides they name live in the sibling
-`lumora-language-web` repository (`docs/engineering/projectArchitecture.md` and
+`lumora-ads-web` repository (`docs/engineering/projectArchitecture.md` and
 `docs/ui-guidelines.md`). These tools guide the agent; they are not application
 dependencies.
 
@@ -33,7 +33,7 @@ Preserve Lumora controls, tokens, localization, and existing behavior. External
 design directions are optional references, not permission to redesign. Do not
 upgrade dependencies or enable experimental features without approval.
 
-Browser checks run in a consuming app (`lumora-language-web`) after the package is
+Browser checks run in a consuming app (`lumora-ads-web`) after the package is
 packed with `scripts/pack-local.sh`. For browser commands, replace upstream
 `playwright-cli` with `npx --yes @playwright/cli@0.1.22`. Node 22.20+ is required
 for the skills installer; browser workflows also need an available compatible
