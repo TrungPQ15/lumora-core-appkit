@@ -3189,7 +3189,7 @@ export const vi: Record<MessageKey, string> = {
   "emailSettings.layout.slot.preheader": "Đoạn xem trước sau tiêu đề",
   "emailSettings.layout.slot.brand": "Logo, hoặc tên workspace",
   "emailSettings.layout.slot.workspaceName": "Tên workspace",
-  "emailSettings.layout.slot.accentColor": "Màu nhấn, ví dụ #18181b",
+  "emailSettings.layout.slot.accentColor": "Màu nhấn, ví dụ #1a4d39",
   "emailSettings.layout.slot.supportEmail": "Địa chỉ hỗ trợ, hoặc để trống",
   "emailSettings.layout.slot.footer":
     "Chân email, địa chỉ hỗ trợ và tên workspace",

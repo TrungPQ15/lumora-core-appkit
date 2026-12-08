@@ -17,6 +17,7 @@ import {
   useSaveEmailSettings,
 } from "@trungpq15/lumora-core-web/features/emailSettings/components/emailSettingsSection"
 import {
+  accentTextColor,
   defaultAccentColor,
   emailSettingsLimits,
   isAccentColor,
@@ -41,6 +42,7 @@ export function EmailBrandingPanel({
   const supportValid = !support.trim() || isEmailAddress(support.trim())
   const editable = settings.canManage
   const swatch = accentValid ? accent : defaultAccentColor
+  const swatchText = accentTextColor(swatch)
 
   return (
     <EmailSettingsSection
@@ -190,28 +192,46 @@ export function EmailBrandingPanel({
           <p className="mb-3 text-xs font-medium text-muted-foreground">
             {t("emailSettings.branding.sample")}
           </p>
-          <div className="rounded-md border border-border bg-white p-4 text-[#18181b]">
-            {showLogo && settings.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- the workspace logo comes from the API, not the Next image optimiser
-              <img
-                alt=""
-                className="mb-4 h-6 w-auto max-w-[140px] object-contain"
-                src={apiAssetUrl(settings.logoUrl) ?? undefined}
-              />
-            ) : (
-              <p className="mb-4 text-xs font-semibold text-zinc-600">
-                {t("emailSettings.branding.workspaceName")}
-              </p>
-            )}
-            <p className="mb-3 text-sm font-semibold">
-              {t("emailSettings.branding.sampleHeading")}
-            </p>
-            <span
-              className="inline-block rounded-md px-3 py-1.5 text-xs font-semibold text-white"
-              style={{ backgroundColor: swatch }}
+          <div className="overflow-hidden rounded-md border border-border bg-white text-[#18181b]">
+            <div
+              className="flex items-center gap-2 px-4 py-3"
+              style={{ backgroundColor: swatch, color: swatchText }}
             >
-              {t("emailSettings.branding.sampleButton")}
-            </span>
+              {showLogo && settings.logoUrl ? (
+                <span className="inline-flex rounded-md bg-white px-2 py-1">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- the workspace logo comes from the API, not the Next image optimiser */}
+                  <img
+                    alt=""
+                    className="h-5 w-auto max-w-[120px] object-contain"
+                    src={apiAssetUrl(settings.logoUrl) ?? undefined}
+                  />
+                </span>
+              ) : (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-6 items-center justify-center rounded-md text-xs font-extrabold"
+                    style={{ backgroundColor: swatchText, color: swatch }}
+                  >
+                    {t("emailSettings.branding.workspaceName").charAt(0)}
+                  </span>
+                  <span className="text-sm font-bold">
+                    {t("emailSettings.branding.workspaceName")}
+                  </span>
+                </>
+              )}
+            </div>
+            <div className="p-4">
+              <p className="mb-3 text-sm font-semibold">
+                {t("emailSettings.branding.sampleHeading")}
+              </p>
+              <span
+                className="inline-block rounded-md px-3 py-1.5 text-xs font-semibold"
+                style={{ backgroundColor: swatch, color: swatchText }}
+              >
+                {t("emailSettings.branding.sampleButton")}
+              </span>
+            </div>
           </div>
           <div className="mt-3 space-y-1 text-center text-[11px] leading-4 text-muted-foreground">
             {footer.trim() ? (
