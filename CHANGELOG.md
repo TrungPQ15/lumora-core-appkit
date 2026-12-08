@@ -1,3 +1,10 @@
+## [1.1.1](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.1.0...v1.1.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **auth:** send a code and open verification when signing in unverified ([c8d748c](https://github.com/TrungPQ15/lumora-core-appkit/commit/c8d748c21b790115afb71341de189c52681bb06c))
+
 # [1.1.0](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.0.1...v1.1.0) (2026-12-07)
 
 
