@@ -14,7 +14,7 @@ import type {
   AgentGroupRequest,
   AgentGroupRun,
   ChatAttachment,
-  ChatAttachmentContent,
+  ChatAttachmentLink,
   ChatAttachmentUpload,
   CreateAgentGroupAttachment,
   SendAgentGroupMessageRequest,
@@ -170,13 +170,14 @@ export const agentWorkspaceApi = baseApi.injectEndpoints({
           client.agentGroups.verifyAttachment(groupId, attachmentId)
         ),
     }),
+    // A read link that expires after five minutes; the browser reads the file from storage.
     downloadAgentGroupAttachment: build.mutation<
-      ChatAttachmentContent,
+      ChatAttachmentLink,
       AttachmentArgs
     >({
       queryFn: ({ groupId, attachmentId }, api, extra, query) =>
         runAiSdkQuery(query, api, extra, (client) =>
-          client.agentGroups.downloadAttachment(groupId, attachmentId)
+          client.agentGroups.attachmentLink(groupId, attachmentId)
         ),
     }),
     deleteAgentGroupAttachment: build.mutation<null, AttachmentArgs>({
