@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import type {
   ChatAttachment,
-  ChatAttachmentContent,
+  ChatAttachmentLink,
 } from "@trungpq15/lumora-ai-sdk"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
@@ -14,43 +14,31 @@ type Preview = { url: string; name: string }
 const previewTypes = ["image/jpeg", "image/png", "image/webp"]
 
 /**
- * A blob: link made here runs in the app's own origin, so a saved file gets a neutral type: an HTML or SVG file the
- * browser opened anyway (download attribute ignored) would otherwise run script as the app.
+ * Saves a file through its short-lived read link. The link points at storage, another origin, and storage sends the
+ * file as an attachment under its own name, so the browser saves it rather than opening it in this app.
  */
-function savedBlob(bytes: Uint8Array<ArrayBuffer>) {
-  return new Blob([bytes], { type: "application/octet-stream" })
+export function saveChatFile(link: ChatAttachmentLink) {
+  const anchor = document.createElement("a")
+  anchor.href = link.url
+  anchor.download = link.fileName
+  anchor.rel = "noopener"
+  anchor.click()
 }
 
-/** Saves downloaded file content (base64 bytes) under its file name. */
-export function saveChatFile(content: ChatAttachmentContent) {
-  const bytes = Uint8Array.from(atob(content.bytes), (character) =>
-    character.charCodeAt(0)
-  )
-  saveObjectUrl(URL.createObjectURL(savedBlob(bytes)), content.fileName)
-}
-
-function saveObjectUrl(url: string, fileName: string) {
-  const link = document.createElement("a")
-  link.href = url
-  link.download = fileName
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
 type DownloadScope = {
   key: string
   active: boolean
   request: number
-  previewUrl: string | null
 }
 
 /** Opens message files: images preview inline, other files download. `scopeKey` (agent or group) resets state when it changes. */
 export function useChatAttachmentPreview(
   scopeKey: string,
-  download: (attachmentId: string) => Promise<ChatAttachmentContent>
+  download: (attachmentId: string) => Promise<ChatAttachmentLink>
 ) {
   const { t } = useLocale()
   const scope = useMemo<DownloadScope>(
-    () => ({ key: scopeKey, active: false, request: 0, previewUrl: null }),
+    () => ({ key: scopeKey, active: false, request: 0 }),
     [scopeKey]
   )
   const [state, setState] = useState<{
@@ -68,8 +56,6 @@ export function useChatAttachmentPreview(
     return () => {
       scope.active = false
       ++scope.request
-      if (scope.previewUrl) URL.revokeObjectURL(scope.previewUrl)
-      scope.previewUrl = null
     }
   }, [scope])
 
@@ -82,24 +68,15 @@ export function useChatAttachmentPreview(
       error: "",
     }))
     try {
-      const content = await download(item.id)
+      const link = await download(item.id)
       if (!isCurrent()) return
-      const bytes = Uint8Array.from(atob(content.bytes), (character) =>
-        character.charCodeAt(0)
-      )
-      const preview = previewTypes.includes(content.contentType)
-      const url = URL.createObjectURL(
-        preview
-          ? new Blob([bytes], { type: content.contentType })
-          : savedBlob(bytes)
-      )
-      if (preview) {
-        if (scope.previewUrl) URL.revokeObjectURL(scope.previewUrl)
-        scope.previewUrl = url
-        setState({ scope, preview: { url, name: item.fileName }, error: "" })
-      } else {
-        saveObjectUrl(url, item.fileName)
-      }
+      if (previewTypes.includes(link.contentType))
+        setState({
+          scope,
+          preview: { url: link.url, name: item.fileName },
+          error: "",
+        })
+      else saveChatFile(link)
     } catch (failure: unknown) {
       if (isCurrent())
         setState((current) => ({
@@ -112,8 +89,6 @@ export function useChatAttachmentPreview(
 
   function close() {
     ++scope.request
-    if (scope.previewUrl) URL.revokeObjectURL(scope.previewUrl)
-    scope.previewUrl = null
     setState({ scope, preview: null, error: "" })
   }
 
