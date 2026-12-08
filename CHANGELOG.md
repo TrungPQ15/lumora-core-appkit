@@ -1,3 +1,11 @@
+# [1.2.0](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.1.1...v1.2.0) (2026-12-08)
+
+
+### Features
+
+* **chat:** read chat files through short-lived links ([7ae7760](https://github.com/TrungPQ15/lumora-core-appkit/commit/7ae7760adc0f30d14cb7eafde12d464d78fe7252))
+* **email-settings:** brand colour by default and a coloured sample header ([11be129](https://github.com/TrungPQ15/lumora-core-appkit/commit/11be129a8c779305be3cd01b1238ffe323ad29ba)), closes [#1a4d39](https://github.com/TrungPQ15/lumora-core-appkit/issues/1a4d39)
+
 ## [1.1.1](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.1.0...v1.1.1) (2026-12-08)
 
 
