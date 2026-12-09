@@ -101,6 +101,24 @@ jobs:
           # GITHUB_TOKEN cannot read them. GH_PACKAGES_TOKEN is a token with read:packages.
           GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
 
+      - name: Read the installed lumora-ui version
+        id: ui
+        run: echo "version=$(node -p "require('./node_modules/@trungpq15/lumora-ui/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the lumora-ui sources the tests read
+        # Three tests compile lumora-ui component sources from ../lumora-ui/src, as in the local workspace;
+        # the published package ships only dist. Check out the release this repository depends on.
+        uses: actions/checkout@v7
+        with:
+          repository: TrungPQ15/lumora-ui
+          ref: v${{ steps.ui.outputs.version }}
+          path: lumora-ui
+          token: ${{ secrets.GH_PACKAGES_TOKEN }}
+          persist-credentials: false
+
+      - name: Place lumora-ui beside this repository
+        run: mv lumora-ui ../lumora-ui
+
       - name: Build
         # The tests import the built package (dist).
         run: yarn build
