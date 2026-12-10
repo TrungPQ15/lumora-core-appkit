@@ -1756,10 +1756,19 @@ export const en = {
   "branding.upload": "Upload image",
   "branding.replace": "Replace",
   "branding.remove": "Remove",
-  "branding.avatarHint": "PNG, JPEG or WebP. Cropped to a square.",
+  "branding.avatarHint": "PNG, JPEG or WebP. You choose the part to show.",
   "branding.logoHint":
     "PNG, JPEG or WebP, ideally with a transparent background.",
   "branding.unsupported": "Choose a PNG, JPEG or WebP image.",
+  "branding.crop.title": "Adjust your picture",
+  "branding.crop.description":
+    "Drag to move the picture and zoom with the slider. The circle shows what others see.",
+  "branding.crop.area":
+    "Picture area. Use the arrow keys to move it and + or − to zoom.",
+  "branding.crop.zoom": "Zoom",
+  "branding.crop.zoomIn": "Zoom in",
+  "branding.crop.zoomOut": "Zoom out",
+  "branding.crop.save": "Save picture",
   "branding.tooLarge":
     "The image is too large even after resizing (1 MB at most).",
   "branding.uploadFailed": "Could not upload the image.",

@@ -55,6 +55,7 @@ export function DashboardPage() {
   const welcome = (switcher?: ReactNode) => (
     <DashboardWelcome
       actions={switcher}
+      avatarUrl={session.avatarUrl}
       initials={nameInitials(name)}
       name={name}
       roles={session.roles}
