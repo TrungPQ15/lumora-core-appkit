@@ -20,6 +20,7 @@ import {
 import type { TenantDirectorySummary } from "@trungpq15/lumora-core-web/features/dashboard/model/workspaceSummary"
 import type { WidgetState } from "@trungpq15/lumora-core-web/features/dashboard/model/widgetState"
 import { TenantAccessMode } from "@trungpq15/lumora-core-web/features/tenantManagement"
+import { apiAssetUrl } from "@trungpq15/lumora-core-web/shared/api/apiAssetUrl"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 
 export function TenantOverviewCard({
@@ -61,8 +62,17 @@ export function TenantOverviewCard({
                   role="listitem"
                   size="sm"
                 >
-                  <ItemMedia className="size-9 rounded-xl bg-primary/10 text-xs font-semibold text-primary">
-                    {nameInitials(name)}
+                  <ItemMedia className="size-9 overflow-hidden rounded-xl bg-primary/10 text-xs font-semibold text-primary">
+                    {apiAssetUrl(tenant.logoUrl) ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- served by the API with its own cache headers
+                      <img
+                        alt=""
+                        className="size-full object-contain"
+                        src={apiAssetUrl(tenant.logoUrl) ?? undefined}
+                      />
+                    ) : (
+                      nameInitials(name)
+                    )}
                   </ItemMedia>
                   <ItemContent className="min-w-0">
                     <ItemTitle className="max-w-full">

@@ -1468,6 +1468,7 @@ export const en = {
   "agents.page.channels": "Channels",
   "nav.inbox": "Customer inbox",
   "notifications.customerHandoffTitle": "{customer} needs a person",
+  "notifications.channelConnectedTitle": "{page} is connected to {agent}",
   "channels.title": "Messaging channels",
   "channels.description":
     "The agent answers customers on Telegram and Facebook Messenger. When a customer needs a person, the conversation moves to the customer inbox.",
@@ -1524,6 +1525,31 @@ export const en = {
   "channels.invalidPageId": "A Page id is digits only.",
   "channels.invalidToken": "This does not look like a token for this app.",
   "channels.tokenHint": "Checked with the app when you connect.",
+  "channels.link.mode": "How to connect",
+  "channels.link.modeLink": "Send a link",
+  "channels.link.modePaste": "Paste a token",
+  "channels.link.intro":
+    "Send this link to the Page's owner. They sign in with Facebook and choose their Page; you never need their password or token.",
+  "channels.link.create": "Create connect link",
+  "channels.link.reconnect": "Create reconnect link",
+  "channels.link.reconnectNote":
+    "This agent already has a Page. A new link only reconnects that Page and replaces its access; conversations and settings stay.",
+  "channels.link.urlLabel": "Connect link",
+  "channels.link.copy": "Copy link",
+  "channels.link.copied": "Link copied",
+  "channels.link.copyFailed":
+    "The link could not be copied. Select it and copy it yourself.",
+  "channels.link.expires": "Works once, until {time}.",
+  "channels.link.shownOnce":
+    "This link is shown only now. If you lose it, create a new one; the old one then stops working.",
+  "channels.link.pending": "Waiting for the customer to connect",
+  "channels.link.pendingDetail": "Link from {name}, works until {time}",
+  "channels.link.revoke": "Revoke link",
+  "channels.link.revoked": "Link revoked",
+  "channels.link.failed": "The link could not be created.",
+  "channels.link.unavailable":
+    "Connecting with Facebook is not set up on the server yet. Paste a token instead.",
+  "channels.link.done": "Done",
   "inbox.title": "Customer inbox",
   "inbox.filters": "Conversations",
   "inbox.filter.needsPerson": "Needs a person",
@@ -1730,10 +1756,19 @@ export const en = {
   "branding.upload": "Upload image",
   "branding.replace": "Replace",
   "branding.remove": "Remove",
-  "branding.avatarHint": "PNG, JPEG or WebP. Cropped to a square.",
+  "branding.avatarHint": "PNG, JPEG or WebP. You choose the part to show.",
   "branding.logoHint":
     "PNG, JPEG or WebP, ideally with a transparent background.",
   "branding.unsupported": "Choose a PNG, JPEG or WebP image.",
+  "branding.crop.title": "Adjust your picture",
+  "branding.crop.description":
+    "Drag to move the picture and zoom with the slider. The circle shows what others see.",
+  "branding.crop.area":
+    "Picture area. Use the arrow keys to move it and + or − to zoom.",
+  "branding.crop.zoom": "Zoom",
+  "branding.crop.zoomIn": "Zoom in",
+  "branding.crop.zoomOut": "Zoom out",
+  "branding.crop.save": "Save picture",
   "branding.tooLarge":
     "The image is too large even after resizing (1 MB at most).",
   "branding.uploadFailed": "Could not upload the image.",
@@ -4603,6 +4638,59 @@ export const en = {
   "emailUnsubscribe.invalidTitle": "This link does not work",
   "emailUnsubscribe.invalid": "The link is not valid or no longer works.",
   "emailUnsubscribe.failed": "Your choice could not be saved.",
+  "connectMessenger.title": "Connect your Facebook Page",
+  "connectMessenger.intro":
+    "{workspace} invites you to connect a Facebook Page to their assistant “{agent}”. It answers messages people send to your Page and passes them to a person when needed.",
+  "connectMessenger.reconnectIntro":
+    "{workspace} asks you to reconnect the Page “{page}” to their assistant “{agent}”.",
+  "connectMessenger.privacyTitle": "What Lumora gets",
+  "connectMessenger.privacy1":
+    "The list of Pages you manage, so you can choose one.",
+  "connectMessenger.privacy2":
+    "For the Page you choose only: the messages people send it, and the right to answer them.",
+  "connectMessenger.privacy3":
+    "Not your password or your other Pages. You can remove the access in your Facebook settings at any time.",
+  "connectMessenger.privacyLink": "Privacy Policy",
+  "connectMessenger.continue": "Continue with Facebook",
+  "connectMessenger.starting": "Opening Facebook…",
+  "connectMessenger.expires": "This link works until {time}.",
+  "connectMessenger.inAppHint":
+    "If Facebook sign-in does not open, for example inside Zalo or Messenger, open this link in Chrome or Safari.",
+  "connectMessenger.copyLink": "Copy this link",
+  "connectMessenger.linkCopied": "Link copied",
+  "connectMessenger.invalidTitle": "This link does not work",
+  "connectMessenger.invalid":
+    "The link is not valid or no longer works. Ask for a new one.",
+  "connectMessenger.failed": "Something went wrong. Try again.",
+  "connectMessenger.retry": "Try again",
+  "connectMessenger.loadingPages": "Reading your Pages…",
+  "connectMessenger.cancelledTitle": "You cancelled",
+  "connectMessenger.cancelled":
+    "Nothing was connected. You can try again whenever you are ready.",
+  "connectMessenger.missingLinkTitle": "Open your link again",
+  "connectMessenger.missingLink":
+    "This browser no longer has the link you started from. Open the link you received again.",
+  "connectMessenger.chooseTitle": "Choose the Page to connect",
+  "connectMessenger.chooseIntro":
+    "Choose one Page. Only this Page is connected.",
+  "connectMessenger.pagesLabel": "Your Pages",
+  "connectMessenger.search": "Search Pages",
+  "connectMessenger.noMatch": "No Page matches.",
+  "connectMessenger.truncated":
+    "You manage more Pages than can be listed; the first {count} are shown.",
+  "connectMessenger.reason.missingTasks":
+    "Your role on this Page cannot answer messages.",
+  "connectMessenger.reason.notReconnectPage":
+    "This link reconnects another Page.",
+  "connectMessenger.reason.alreadyConnected":
+    "Already connected to another assistant.",
+  "connectMessenger.connect": "Connect this Page",
+  "connectMessenger.doneTitle": "Connected",
+  "connectMessenger.done":
+    "“{page}” now answers with “{agent}”. You can close this page.",
+  "connectMessenger.reconnectedDone":
+    "“{page}” is reconnected to “{agent}”. You can close this page.",
+  "connectMessenger.startAgain": "Start again",
   "emailCampaigns.templateMissing": "Template deleted",
   "emailCampaigns.templateHint":
     "The email that is sent: one of the workspace's own templates.",
@@ -5847,6 +5935,22 @@ export const en = {
   "errors.code.CHANNEL_TOKEN_REJECTED":
     "The app did not accept this token. Check it and try again.",
   "errors.code.CHANNEL_TOKEN_REQUIRED": "Enter the token.",
+  "errors.code.CHANNEL_LINK_INVALID":
+    "This link is no longer valid. Ask for a new one.",
+  "errors.code.CHANNEL_LINK_NOT_CONFIGURED":
+    "Connecting with Facebook is not set up yet.",
+  "errors.code.CHANNEL_CONNECT_EXPIRED":
+    "The Facebook sign-in has expired. Start again.",
+  "errors.code.CHANNEL_FACEBOOK_FAILED":
+    "Facebook did not answer as expected. Try again in a moment.",
+  "errors.code.CHANNEL_NO_PAGES":
+    "This Facebook account manages no Page that can be connected.",
+  "errors.code.CHANNEL_PAGE_NOT_ALLOWED":
+    "This Page cannot be connected with the access you gave.",
+  "errors.code.CHANNEL_PAGE_MISMATCH":
+    "This link reconnects another Page. Choose that Page.",
+  "errors.code.CHANNEL_AGENT_HAS_PAGE":
+    "This agent already has a Facebook Page. Remove it first, or send a reconnect link.",
   "errors.code.CHANNEL_WEBHOOK_FAILED":
     "The app did not accept the webhook. Try again in a moment.",
   "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":

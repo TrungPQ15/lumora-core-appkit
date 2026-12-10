@@ -8,6 +8,8 @@ export const channelSetupSchema = z.object({
   messengerAvailable: z.boolean(),
   messengerWebhookUrl: z.string().nullable(),
   publicApiBaseUrl: z.string().nullable(),
+  messengerConnectLinkAvailable: z.boolean().default(false),
+  messengerRedirectUri: z.string().nullable().default(null),
 })
 export type ChannelSetup = z.infer<typeof channelSetupSchema>
 
@@ -111,3 +113,68 @@ export const telegramTokenPattern = /^\d{3,20}:[A-Za-z0-9_-]{20,100}$/
 /** A Facebook Page id: digits only. */
 export const pageIdPattern = /^\d{5,30}$/
 export const maxReplyLength = 2000
+
+// ---- Connect links (2026-12-10): an admin sends a link; the customer signs in with Facebook and picks their Page. ----
+
+/** A new link: the address carries the token and is shown only once. */
+export const connectLinkCreatedSchema = z.object({
+  id: z.uuid(),
+  url: z.string(),
+  expiresAt: z.string(),
+})
+export type ConnectLinkCreated = z.infer<typeof connectLinkCreatedSchema>
+
+/** A link still waiting for the customer; its address is not kept by the server. */
+export const connectLinkSchema = z.object({
+  id: z.uuid(),
+  expiresAt: z.string(),
+  createdAt: z.string(),
+  createdByUserId: z.uuid(),
+  createdByName: z.string().nullable(),
+})
+export type ConnectLink = z.infer<typeof connectLinkSchema>
+
+export const connectDescriptionSchema = z.object({
+  workspaceName: z.string(),
+  agentName: z.string(),
+  expiresAt: z.string(),
+  reconnectPageName: z.string().nullable(),
+})
+export type ConnectDescription = z.infer<typeof connectDescriptionSchema>
+
+export const connectStartSchema = z.object({ authorizeUrl: z.url() })
+
+export const connectReasonCodes = [
+  "missingTasks",
+  "notReconnectPage",
+  "alreadyConnected",
+] as const
+export type ConnectReasonCode = (typeof connectReasonCodes)[number]
+
+export const connectPageSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  available: z.boolean(),
+  // A reason added later on the server is shown as a generic one, not as a broken page.
+  reasonCode: z.enum(connectReasonCodes).nullable().catch(null),
+})
+export type ConnectPage = z.infer<typeof connectPageSchema>
+
+/** `selection` is sealed by the server and sent back with the chosen Page; it cannot be read here. */
+export const connectPagesSchema = z.object({
+  selection: z.string(),
+  pages: z.array(connectPageSchema),
+  truncated: z.boolean(),
+  expiresAt: z.string(),
+})
+export type ConnectPages = z.infer<typeof connectPagesSchema>
+
+export const connectResultSchema = z.object({
+  pageName: z.string(),
+  agentName: z.string(),
+  reconnected: z.boolean(),
+})
+export type ConnectResult = z.infer<typeof connectResultSchema>
+
+/** Where the link's token waits while the customer is on Facebook (this tab only). */
+export const connectTokenStorageKey = "lumora.connectMessenger.token"

@@ -1463,6 +1463,8 @@ export const ko: Record<MessageKey, string> = {
   "agents.page.channels": "채널",
   "nav.inbox": "고객 받은편지함",
   "notifications.customerHandoffTitle": "{customer} 님이 상담원을 기다립니다",
+  "notifications.channelConnectedTitle":
+    "{page} 페이지가 {agent}에 연결되었습니다",
   "channels.title": "메시징 채널",
   "channels.description":
     "에이전트가 Telegram과 Facebook Messenger에서 고객에게 답합니다. 고객에게 상담원이 필요하면 대화가 고객 받은편지함으로 이동합니다.",
@@ -1520,6 +1522,31 @@ export const ko: Record<MessageKey, string> = {
   "channels.invalidPageId": "페이지 ID는 숫자만 입력합니다.",
   "channels.invalidToken": "이 앱의 토큰 형식이 아닙니다.",
   "channels.tokenHint": "연결할 때 앱에서 확인합니다.",
+  "channels.link.mode": "연결 방법",
+  "channels.link.modeLink": "링크 보내기",
+  "channels.link.modePaste": "토큰 붙여넣기",
+  "channels.link.intro":
+    "이 링크를 페이지 소유자에게 보내세요. 소유자가 Facebook에 로그인해 페이지를 고릅니다. 비밀번호나 토큰은 필요 없습니다.",
+  "channels.link.create": "연결 링크 만들기",
+  "channels.link.reconnect": "재연결 링크 만들기",
+  "channels.link.reconnectNote":
+    "이 에이전트에는 이미 페이지가 있습니다. 새 링크는 그 페이지만 다시 연결하고 접근 권한을 바꿉니다. 대화와 설정은 유지됩니다.",
+  "channels.link.urlLabel": "연결 링크",
+  "channels.link.copy": "링크 복사",
+  "channels.link.copied": "링크를 복사했습니다",
+  "channels.link.copyFailed":
+    "링크를 복사하지 못했습니다. 선택해서 직접 복사해 주세요.",
+  "channels.link.expires": "한 번만, {time}까지 사용할 수 있습니다.",
+  "channels.link.shownOnce":
+    "이 링크는 지금만 표시됩니다. 잃어버리면 새 링크를 만드세요. 이전 링크는 더 이상 작동하지 않습니다.",
+  "channels.link.pending": "고객의 연결을 기다리는 중",
+  "channels.link.pendingDetail": "{name}님이 만든 링크, {time}까지 유효",
+  "channels.link.revoke": "취소",
+  "channels.link.revoked": "링크를 취소했습니다",
+  "channels.link.failed": "링크를 만들지 못했습니다.",
+  "channels.link.unavailable":
+    "서버에 Facebook 연결이 아직 설정되지 않았습니다. 토큰을 붙여넣어 주세요.",
+  "channels.link.done": "완료",
   "inbox.title": "고객 받은편지함",
   "inbox.filters": "대화",
   "inbox.filter.needsPerson": "상담원 필요",
@@ -1727,9 +1754,18 @@ export const ko: Record<MessageKey, string> = {
   "branding.upload": "이미지 업로드",
   "branding.replace": "바꾸기",
   "branding.remove": "삭제",
-  "branding.avatarHint": "PNG, JPEG 또는 WebP. 정사각형으로 잘립니다.",
+  "branding.avatarHint": "PNG, JPEG 또는 WebP. 보여 줄 부분을 직접 고릅니다.",
   "branding.logoHint": "PNG, JPEG 또는 WebP (투명 배경 권장).",
   "branding.unsupported": "PNG, JPEG 또는 WebP 이미지를 선택하세요.",
+  "branding.crop.title": "사진 조정",
+  "branding.crop.description":
+    "드래그해 사진을 옮기고 슬라이더로 확대하세요. 원 안이 다른 사람에게 보입니다.",
+  "branding.crop.area":
+    "사진 영역. 화살표 키로 옮기고 + 또는 −로 확대·축소합니다.",
+  "branding.crop.zoom": "확대/축소",
+  "branding.crop.zoomIn": "확대",
+  "branding.crop.zoomOut": "축소",
+  "branding.crop.save": "사진 저장",
   "branding.tooLarge": "크기를 줄여도 이미지가 너무 큽니다(최대 1MB).",
   "branding.uploadFailed": "이미지를 업로드하지 못했습니다.",
   "branding.removeFailed": "이미지를 삭제하지 못했습니다.",
@@ -4576,6 +4612,57 @@ export const ko: Record<MessageKey, string> = {
   "emailUnsubscribe.invalid":
     "링크가 올바르지 않거나 더 이상 유효하지 않습니다.",
   "emailUnsubscribe.failed": "선택을 저장하지 못했습니다.",
+  "connectMessenger.title": "Facebook 페이지 연결",
+  "connectMessenger.intro":
+    "{workspace}에서 Facebook 페이지를 어시스턴트 “{agent}”에 연결하도록 초대했습니다. 어시스턴트가 페이지로 온 메시지에 답하고, 필요하면 담당자에게 넘깁니다.",
+  "connectMessenger.reconnectIntro":
+    "{workspace}에서 페이지 “{page}”를 어시스턴트 “{agent}”에 다시 연결해 달라고 요청했습니다.",
+  "connectMessenger.privacyTitle": "Lumora가 받는 정보",
+  "connectMessenger.privacy1": "페이지를 고를 수 있도록, 관리하는 페이지 목록.",
+  "connectMessenger.privacy2": "고른 페이지만: 받은 메시지와 답장할 권한.",
+  "connectMessenger.privacy3":
+    "비밀번호나 다른 페이지는 받지 않습니다. Facebook 설정에서 언제든 접근 권한을 삭제할 수 있습니다.",
+  "connectMessenger.privacyLink": "개인정보 처리방침",
+  "connectMessenger.continue": "Facebook으로 계속",
+  "connectMessenger.starting": "Facebook을 여는 중…",
+  "connectMessenger.expires": "이 링크는 {time}까지 유효합니다.",
+  "connectMessenger.inAppHint":
+    "Zalo나 Messenger 안처럼 Facebook 로그인이 열리지 않으면 이 링크를 Chrome이나 Safari에서 여세요.",
+  "connectMessenger.copyLink": "링크 복사",
+  "connectMessenger.linkCopied": "링크를 복사했습니다",
+  "connectMessenger.invalidTitle": "이 링크는 사용할 수 없습니다",
+  "connectMessenger.invalid":
+    "링크가 올바르지 않거나 만료되었습니다. 새 링크를 요청하세요.",
+  "connectMessenger.failed": "문제가 발생했습니다. 다시 시도해 주세요.",
+  "connectMessenger.retry": "다시 시도",
+  "connectMessenger.loadingPages": "페이지를 불러오는 중…",
+  "connectMessenger.cancelledTitle": "취소했습니다",
+  "connectMessenger.cancelled":
+    "아무것도 연결되지 않았습니다. 준비되면 다시 시도하세요.",
+  "connectMessenger.missingLinkTitle": "링크를 다시 여세요",
+  "connectMessenger.missingLink":
+    "이 브라우저에 처음 연 링크가 남아 있지 않습니다. 받은 링크를 다시 여세요.",
+  "connectMessenger.chooseTitle": "연결할 페이지 선택",
+  "connectMessenger.chooseIntro":
+    "페이지 하나를 고르세요. 고른 페이지만 연결됩니다.",
+  "connectMessenger.pagesLabel": "내 페이지",
+  "connectMessenger.search": "페이지 검색",
+  "connectMessenger.noMatch": "일치하는 페이지가 없습니다.",
+  "connectMessenger.truncated":
+    "표시할 수 있는 것보다 많은 페이지를 관리하고 있습니다. 처음 {count}개를 표시합니다.",
+  "connectMessenger.reason.missingTasks":
+    "이 페이지에서의 역할로는 메시지에 답할 수 없습니다.",
+  "connectMessenger.reason.notReconnectPage":
+    "이 링크는 다른 페이지를 다시 연결하기 위한 것입니다.",
+  "connectMessenger.reason.alreadyConnected":
+    "이미 다른 어시스턴트에 연결되어 있습니다.",
+  "connectMessenger.connect": "이 페이지 연결",
+  "connectMessenger.doneTitle": "연결되었습니다",
+  "connectMessenger.done":
+    "“{page}”가 이제 “{agent}”로 답합니다. 이 페이지를 닫아도 됩니다.",
+  "connectMessenger.reconnectedDone":
+    "“{page}”를 “{agent}”에 다시 연결했습니다. 이 페이지를 닫아도 됩니다.",
+  "connectMessenger.startAgain": "처음부터 다시",
   "emailCampaigns.templateMissing": "템플릿이 삭제됨",
   "emailCampaigns.templateHint":
     "보낼 이메일: 워크스페이스 자체 템플릿 중 하나입니다.",
@@ -5812,6 +5899,22 @@ export const ko: Record<MessageKey, string> = {
   "errors.code.CHANNEL_TOKEN_REJECTED":
     "앱이 이 토큰을 받아들이지 않았습니다. 확인 후 다시 시도해 주세요.",
   "errors.code.CHANNEL_TOKEN_REQUIRED": "토큰을 입력해 주세요.",
+  "errors.code.CHANNEL_LINK_INVALID":
+    "이 링크는 더 이상 유효하지 않습니다. 새 링크를 요청하세요.",
+  "errors.code.CHANNEL_LINK_NOT_CONFIGURED":
+    "Facebook 연결이 아직 설정되지 않았습니다.",
+  "errors.code.CHANNEL_CONNECT_EXPIRED":
+    "Facebook 로그인이 만료되었습니다. 처음부터 다시 하세요.",
+  "errors.code.CHANNEL_FACEBOOK_FAILED":
+    "Facebook이 예상대로 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
+  "errors.code.CHANNEL_NO_PAGES":
+    "이 Facebook 계정에는 연결할 수 있는 페이지가 없습니다.",
+  "errors.code.CHANNEL_PAGE_NOT_ALLOWED":
+    "허용한 권한으로는 이 페이지를 연결할 수 없습니다.",
+  "errors.code.CHANNEL_PAGE_MISMATCH":
+    "이 링크는 다른 페이지를 다시 연결하기 위한 것입니다. 그 페이지를 고르세요.",
+  "errors.code.CHANNEL_AGENT_HAS_PAGE":
+    "이 에이전트에는 이미 Facebook 페이지가 있습니다. 먼저 제거하거나 재연결 링크를 보내세요.",
   "errors.code.CHANNEL_WEBHOOK_FAILED":
     "앱이 웹훅을 받아들이지 않았습니다. 잠시 후 다시 시도해 주세요.",
   "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":

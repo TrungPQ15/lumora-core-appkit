@@ -13,6 +13,17 @@ import {
 import {
   agentChannelSchema,
   channelSetupSchema,
+  connectDescriptionSchema,
+  connectLinkCreatedSchema,
+  connectLinkSchema,
+  connectPagesSchema,
+  connectResultSchema,
+  connectStartSchema,
+  type ConnectDescription,
+  type ConnectLink,
+  type ConnectLinkCreated,
+  type ConnectPages,
+  type ConnectResult,
   conversationDetailSchema,
   conversationPageSchema,
   type AgentChannel,
@@ -77,6 +88,70 @@ export const channelsApi = baseApi.injectEndpoints({
         { type: ApiTag.Channels, id: agentId },
         { type: ApiTag.Inbox, id: ApiTagId.List },
       ],
+    }),
+    listConnectLinks: build.query<ConnectLink[], string>({
+      query: (agentId) =>
+        getRequest(apiEndpoints.channels.connectLinks(agentId)),
+      transformResponse: (response: unknown) =>
+        connectLinkSchema.array().parse(response),
+      providesTags: (_result, _error, agentId) => [
+        { type: ApiTag.Channels, id: `links-${agentId}` },
+      ],
+    }),
+    createConnectLink: build.mutation<ConnectLinkCreated, string>({
+      query: (agentId) =>
+        postRequest(apiEndpoints.channels.connectLinks(agentId)),
+      transformResponse: (response: unknown) =>
+        connectLinkCreatedSchema.parse(response),
+      invalidatesTags: (_result, _error, agentId) => [
+        { type: ApiTag.Channels, id: `links-${agentId}` },
+      ],
+    }),
+    revokeConnectLink: build.mutation<
+      void,
+      Readonly<{ agentId: string; linkId: string }>
+    >({
+      query: ({ agentId, linkId }) =>
+        deleteRequest(apiEndpoints.channels.connectLink(agentId, linkId)),
+      invalidatesTags: (_result, _error, { agentId }) => [
+        { type: ApiTag.Channels, id: `links-${agentId}` },
+      ],
+    }),
+    // The customer's side, without signing in to Lumora: every call is a POST with the token in the body.
+    describeMessengerConnect: build.query<ConnectDescription, string>({
+      query: (token) =>
+        postRequest(apiEndpoints.channels.messengerConnect.describe, {
+          body: { token },
+        }),
+      transformResponse: (response: unknown) =>
+        connectDescriptionSchema.parse(response),
+      keepUnusedDataFor: 0,
+    }),
+    startMessengerConnect: build.mutation<string, string>({
+      query: (token) =>
+        postRequest(apiEndpoints.channels.messengerConnect.start, {
+          body: { token },
+        }),
+      transformResponse: (response: unknown) =>
+        connectStartSchema.parse(response).authorizeUrl,
+    }),
+    completeMessengerConnect: build.mutation<
+      ConnectPages,
+      Readonly<{ token: string; code: string; state: string }>
+    >({
+      query: (body) =>
+        postRequest(apiEndpoints.channels.messengerConnect.complete, { body }),
+      transformResponse: (response: unknown) =>
+        connectPagesSchema.parse(response),
+    }),
+    selectMessengerPage: build.mutation<
+      ConnectResult,
+      Readonly<{ token: string; selection: string; pageId: string }>
+    >({
+      query: (body) =>
+        postRequest(apiEndpoints.channels.messengerConnect.select, { body }),
+      transformResponse: (response: unknown) =>
+        connectResultSchema.parse(response),
     }),
     listConversations: build.query<
       ConversationPage,
@@ -146,6 +221,13 @@ export const {
   useConnectAgentChannelMutation,
   useUpdateAgentChannelMutation,
   useDeleteAgentChannelMutation,
+  useListConnectLinksQuery,
+  useCreateConnectLinkMutation,
+  useRevokeConnectLinkMutation,
+  useDescribeMessengerConnectQuery,
+  useStartMessengerConnectMutation,
+  useCompleteMessengerConnectMutation,
+  useSelectMessengerPageMutation,
   useListConversationsQuery,
   useGetConversationQuery,
   useReplyToConversationMutation,

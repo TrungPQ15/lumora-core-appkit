@@ -77,3 +77,13 @@ export function formatRelativeTime(
   }
   return formatter.format(0, "second")
 }
+
+/** A date and time in the reader's language, for example when a link stops working. */
+export function formatDateTime(isoDate: string, locale: Locale): string {
+  const timestamp = Date.parse(isoDate)
+  if (Number.isNaN(timestamp)) return ""
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(timestamp)
+}

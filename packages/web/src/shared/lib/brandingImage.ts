@@ -18,22 +18,45 @@ export class BrandingImageError extends Error {
   }
 }
 
-/** Avatars become a 256 px square (centre crop); logos keep their shape within 512 px. */
+/** A square part of the image, in the image's own pixels. */
+export type SquareCrop = Readonly<{ x: number; y: number; size: number }>
+
+/**
+ * Avatars become a 256 px square: the part the person chose, or the centre; logos keep their shape within 512 px.
+ * A chosen square is kept inside the image.
+ */
 export function targetSize(
   kind: BrandingImageKind,
   width: number,
-  height: number
+  height: number,
+  chosen?: SquareCrop | null
 ): {
   width: number
   height: number
-  crop: { x: number; y: number; size: number } | null
+  crop: SquareCrop | null
 } {
   if (kind === "avatar") {
-    const size = Math.min(width, height)
+    const largest = Math.min(width, height)
+    if (chosen) {
+      const size = Math.min(largest, Math.max(1, chosen.size))
+      return {
+        width: 256,
+        height: 256,
+        crop: {
+          x: Math.min(Math.max(0, chosen.x), width - size),
+          y: Math.min(Math.max(0, chosen.y), height - size),
+          size,
+        },
+      }
+    }
     return {
       width: 256,
       height: 256,
-      crop: { x: (width - size) / 2, y: (height - size) / 2, size },
+      crop: {
+        x: (width - largest) / 2,
+        y: (height - largest) / 2,
+        size: largest,
+      },
     }
   }
   const scale = Math.min(1, 512 / Math.max(width, height))
@@ -50,13 +73,14 @@ export function targetSize(
  */
 export async function prepareBrandingImage(
   file: File,
-  kind: BrandingImageKind
+  kind: BrandingImageKind,
+  crop?: SquareCrop | null
 ): Promise<Blob> {
   if (!(brandingImageTypes as readonly string[]).includes(file.type))
     throw new BrandingImageError("type")
   const bitmap = await createImageBitmap(file)
   try {
-    const size = targetSize(kind, bitmap.width, bitmap.height)
+    const size = targetSize(kind, bitmap.width, bitmap.height, crop)
     const canvas = document.createElement("canvas")
     canvas.width = size.width
     canvas.height = size.height

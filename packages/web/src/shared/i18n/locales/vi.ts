@@ -1470,6 +1470,7 @@ export const vi: Record<MessageKey, string> = {
   "agents.page.channels": "Kênh",
   "nav.inbox": "Hộp thư khách hàng",
   "notifications.customerHandoffTitle": "{customer} cần người hỗ trợ",
+  "notifications.channelConnectedTitle": "{page} đã kết nối với {agent}",
   "channels.title": "Kênh nhắn tin",
   "channels.description":
     "Agent trả lời khách hàng trên Telegram và Facebook Messenger. Khi khách cần người, cuộc trò chuyện chuyển sang Hộp thư khách hàng.",
@@ -1526,6 +1527,31 @@ export const vi: Record<MessageKey, string> = {
   "channels.invalidPageId": "ID của Page chỉ gồm chữ số.",
   "channels.invalidToken": "Token không đúng dạng của ứng dụng này.",
   "channels.tokenHint": "Token được kiểm tra với ứng dụng khi kết nối.",
+  "channels.link.mode": "Cách kết nối",
+  "channels.link.modeLink": "Gửi link cho khách",
+  "channels.link.modePaste": "Dán token",
+  "channels.link.intro":
+    "Gửi link này cho chủ Page. Họ đăng nhập Facebook và chọn Page của mình; bạn không cần mật khẩu hay token của họ.",
+  "channels.link.create": "Tạo link kết nối",
+  "channels.link.reconnect": "Tạo link kết nối lại",
+  "channels.link.reconnectNote":
+    "Agent này đã có Page. Link mới chỉ kết nối lại đúng Page đó và thay quyền truy cập; hội thoại và cài đặt được giữ nguyên.",
+  "channels.link.urlLabel": "Link kết nối",
+  "channels.link.copy": "Sao chép link",
+  "channels.link.copied": "Đã sao chép link",
+  "channels.link.copyFailed":
+    "Không sao chép được link. Hãy chọn và sao chép thủ công.",
+  "channels.link.expires": "Dùng được một lần, đến {time}.",
+  "channels.link.shownOnce":
+    "Link chỉ hiện lần này. Nếu làm mất, hãy tạo link mới; link cũ sẽ ngừng hoạt động.",
+  "channels.link.pending": "Đang chờ khách kết nối",
+  "channels.link.pendingDetail": "Link của {name}, dùng được đến {time}",
+  "channels.link.revoke": "Thu hồi",
+  "channels.link.revoked": "Đã thu hồi link",
+  "channels.link.failed": "Không tạo được link.",
+  "channels.link.unavailable":
+    "Máy chủ chưa thiết lập kết nối bằng Facebook. Hãy dán token.",
+  "channels.link.done": "Xong",
   "inbox.title": "Hộp thư khách hàng",
   "inbox.filters": "Cuộc trò chuyện",
   "inbox.filter.needsPerson": "Cần người",
@@ -1731,9 +1757,18 @@ export const vi: Record<MessageKey, string> = {
   "branding.upload": "Tải ảnh lên",
   "branding.replace": "Thay ảnh",
   "branding.remove": "Gỡ ảnh",
-  "branding.avatarHint": "PNG, JPEG hoặc WebP. Ảnh được cắt thành hình vuông.",
+  "branding.avatarHint": "PNG, JPEG hoặc WebP. Bạn tự chọn vùng ảnh hiển thị.",
   "branding.logoHint": "PNG, JPEG hoặc WebP, nên có nền trong suốt.",
   "branding.unsupported": "Hãy chọn ảnh PNG, JPEG hoặc WebP.",
+  "branding.crop.title": "Căn chỉnh ảnh đại diện",
+  "branding.crop.description":
+    "Kéo để di chuyển ảnh và dùng thanh trượt để phóng to. Vòng tròn là phần người khác nhìn thấy.",
+  "branding.crop.area":
+    "Vùng ảnh. Dùng phím mũi tên để di chuyển, + hoặc − để phóng to, thu nhỏ.",
+  "branding.crop.zoom": "Thu phóng",
+  "branding.crop.zoomIn": "Phóng to",
+  "branding.crop.zoomOut": "Thu nhỏ",
+  "branding.crop.save": "Lưu ảnh",
   "branding.tooLarge": "Ảnh vẫn quá lớn sau khi thu nhỏ (tối đa 1 MB).",
   "branding.uploadFailed": "Không tải ảnh lên được.",
   "branding.removeFailed": "Không gỡ ảnh được.",
@@ -4597,6 +4632,57 @@ export const vi: Record<MessageKey, string> = {
   "emailUnsubscribe.invalidTitle": "Link này không dùng được",
   "emailUnsubscribe.invalid": "Link không hợp lệ hoặc đã hết hiệu lực.",
   "emailUnsubscribe.failed": "Không lưu được lựa chọn của bạn.",
+  "connectMessenger.title": "Kết nối Page Facebook của bạn",
+  "connectMessenger.intro":
+    "{workspace} mời bạn kết nối một Page Facebook với trợ lý “{agent}”. Trợ lý sẽ trả lời tin nhắn khách gửi đến Page và chuyển cho nhân viên khi cần.",
+  "connectMessenger.reconnectIntro":
+    "{workspace} nhờ bạn kết nối lại Page “{page}” với trợ lý “{agent}”.",
+  "connectMessenger.privacyTitle": "Lumora được những gì",
+  "connectMessenger.privacy1":
+    "Danh sách Page bạn quản lý, để bạn chọn một Page.",
+  "connectMessenger.privacy2":
+    "Chỉ với Page bạn chọn: tin nhắn khách gửi đến và quyền trả lời.",
+  "connectMessenger.privacy3":
+    "Không có mật khẩu hay các Page khác của bạn. Bạn có thể gỡ quyền trong cài đặt Facebook bất cứ lúc nào.",
+  "connectMessenger.privacyLink": "Chính sách quyền riêng tư",
+  "connectMessenger.continue": "Tiếp tục với Facebook",
+  "connectMessenger.starting": "Đang mở Facebook…",
+  "connectMessenger.expires": "Link dùng được đến {time}.",
+  "connectMessenger.inAppHint":
+    "Nếu không mở được đăng nhập Facebook, ví dụ trong Zalo hoặc Messenger, hãy mở link này bằng Chrome hoặc Safari.",
+  "connectMessenger.copyLink": "Sao chép link",
+  "connectMessenger.linkCopied": "Đã sao chép link",
+  "connectMessenger.invalidTitle": "Link không dùng được",
+  "connectMessenger.invalid":
+    "Link không hợp lệ hoặc đã hết hiệu lực. Hãy xin link mới.",
+  "connectMessenger.failed": "Có lỗi xảy ra. Hãy thử lại.",
+  "connectMessenger.retry": "Thử lại",
+  "connectMessenger.loadingPages": "Đang đọc danh sách Page…",
+  "connectMessenger.cancelledTitle": "Bạn đã hủy",
+  "connectMessenger.cancelled":
+    "Chưa có gì được kết nối. Bạn có thể thử lại khi sẵn sàng.",
+  "connectMessenger.missingLinkTitle": "Hãy mở lại link",
+  "connectMessenger.missingLink":
+    "Trình duyệt này không còn giữ link bạn đã mở. Hãy mở lại link bạn nhận được.",
+  "connectMessenger.chooseTitle": "Chọn Page để kết nối",
+  "connectMessenger.chooseIntro": "Chọn một Page. Chỉ Page này được kết nối.",
+  "connectMessenger.pagesLabel": "Page của bạn",
+  "connectMessenger.search": "Tìm Page",
+  "connectMessenger.noMatch": "Không có Page nào khớp.",
+  "connectMessenger.truncated":
+    "Bạn quản lý nhiều Page hơn mức hiển thị; đang hiện {count} Page đầu.",
+  "connectMessenger.reason.missingTasks":
+    "Vai trò của bạn trên Page này không trả lời tin nhắn được.",
+  "connectMessenger.reason.notReconnectPage":
+    "Link này dùng để kết nối lại Page khác.",
+  "connectMessenger.reason.alreadyConnected": "Đã kết nối với trợ lý khác.",
+  "connectMessenger.connect": "Kết nối Page này",
+  "connectMessenger.doneTitle": "Đã kết nối",
+  "connectMessenger.done":
+    "“{page}” giờ trả lời bằng “{agent}”. Bạn có thể đóng trang này.",
+  "connectMessenger.reconnectedDone":
+    "“{page}” đã được kết nối lại với “{agent}”. Bạn có thể đóng trang này.",
+  "connectMessenger.startAgain": "Bắt đầu lại",
   "emailCampaigns.templateMissing": "Mẫu đã bị xóa",
   "emailCampaigns.templateHint":
     "Email sẽ được gửi: một trong các mẫu của workspace.",
@@ -5805,6 +5891,22 @@ export const vi: Record<MessageKey, string> = {
   "errors.code.CHANNEL_TOKEN_REJECTED":
     "Ứng dụng không chấp nhận token này. Hãy kiểm tra rồi thử lại.",
   "errors.code.CHANNEL_TOKEN_REQUIRED": "Hãy nhập token.",
+  "errors.code.CHANNEL_LINK_INVALID":
+    "Link không còn hiệu lực. Hãy xin link mới.",
+  "errors.code.CHANNEL_LINK_NOT_CONFIGURED":
+    "Chưa thiết lập kết nối bằng Facebook.",
+  "errors.code.CHANNEL_CONNECT_EXPIRED":
+    "Phiên đăng nhập Facebook đã hết hạn. Hãy bắt đầu lại.",
+  "errors.code.CHANNEL_FACEBOOK_FAILED":
+    "Facebook không phản hồi như mong đợi. Hãy thử lại sau ít phút.",
+  "errors.code.CHANNEL_NO_PAGES":
+    "Tài khoản Facebook này không quản lý Page nào kết nối được.",
+  "errors.code.CHANNEL_PAGE_NOT_ALLOWED":
+    "Không kết nối được Page này với quyền bạn đã cấp.",
+  "errors.code.CHANNEL_PAGE_MISMATCH":
+    "Link này dùng để kết nối lại Page khác. Hãy chọn đúng Page đó.",
+  "errors.code.CHANNEL_AGENT_HAS_PAGE":
+    "Agent này đã có Page Facebook. Hãy gỡ Page đó trước, hoặc gửi link kết nối lại.",
   "errors.code.CHANNEL_WEBHOOK_FAILED":
     "Ứng dụng không chấp nhận webhook. Vui lòng thử lại sau giây lát.",
   "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":
