@@ -4,15 +4,20 @@ import { useRef, useState, type ReactNode } from "react"
 import { ImageUp, RefreshCw, Trash2 } from "lucide-react"
 import { Button, Input } from "@trungpq15/lumora-core-web/components/controls"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
+import { AvatarCropDialog } from "@trungpq15/lumora-core-web/shared/components/avatarCropDialog"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import {
   BrandingImageError,
   brandingImageTypes,
   prepareBrandingImage,
   type BrandingImageKind,
+  type SquareCrop,
 } from "@trungpq15/lumora-core-web/shared/lib/brandingImage"
 
-/** Upload, replace or remove a logo or avatar; the preview is whatever the caller shows for the current image. */
+/**
+ * Upload, replace or remove a logo or avatar; the preview is whatever the caller shows for the current image. An
+ * avatar is framed first (2026-12-10): the person moves and zooms the picture inside a circle before it is saved.
+ */
 export function BrandingImageField({
   kind,
   label,
@@ -34,13 +39,23 @@ export function BrandingImageField({
   const input = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState<"upload" | "remove" | null>(null)
   const [error, setError] = useState("")
+  const [framing, setFraming] = useState<File | null>(null)
 
-  async function choose(file: File | undefined) {
+  function choose(file: File | undefined) {
     if (!file) return
     setError("")
+    if (!(brandingImageTypes as readonly string[]).includes(file.type)) {
+      setError(t("branding.unsupported"))
+      return
+    }
+    if (kind === "avatar") setFraming(file)
+    else void upload(file, null)
+  }
+
+  async function upload(file: File, crop: SquareCrop | null) {
     let image: Blob
     try {
-      image = await prepareBrandingImage(file, kind)
+      image = await prepareBrandingImage(file, kind, crop)
     } catch (problem: unknown) {
       setError(
         t(
@@ -84,7 +99,7 @@ export function BrandingImageField({
             className="hidden"
             disabled={disabled || busy !== null}
             onChange={(event) => {
-              void choose(event.target.files?.[0])
+              choose(event.target.files?.[0])
               event.target.value = ""
             }}
             ref={input}
@@ -131,6 +146,16 @@ export function BrandingImageField({
           </p>
         ) : null}
       </div>
+      {framing ? (
+        <AvatarCropDialog
+          file={framing}
+          onCancel={() => setFraming(null)}
+          onConfirm={(crop) => {
+            setFraming(null)
+            void upload(framing, crop)
+          }}
+        />
+      ) : null}
     </div>
   )
 }

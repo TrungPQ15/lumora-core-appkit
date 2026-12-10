@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import {
   Avatar,
   AvatarFallback,
+  AvatarImage,
   Badge,
   Card,
   CardContent,
@@ -12,11 +13,14 @@ import {
   fillMessage,
   roleLabelKey,
 } from "@trungpq15/lumora-core-web/features/dashboard/model/dashboardFormat"
+import { apiAssetUrl } from "@trungpq15/lumora-core-web/shared/api/apiAssetUrl"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 
 type DashboardWelcomeProps = Readonly<{
   name: string
   initials: string
+  /** The person's uploaded picture; the initials show until it loads, or when there is none. */
+  avatarUrl?: string | null
   roles: readonly string[]
   subtitle: string
   actions?: ReactNode
@@ -25,10 +29,12 @@ type DashboardWelcomeProps = Readonly<{
 export function DashboardWelcome({
   name,
   initials,
+  avatarUrl,
   roles,
   subtitle,
   actions,
 }: DashboardWelcomeProps) {
+  const avatar = apiAssetUrl(avatarUrl)
   const { locale, t } = useLocale()
   const today = new Intl.DateTimeFormat(locale, {
     weekday: "long",
@@ -41,6 +47,9 @@ export function DashboardWelcome({
       <CardContent className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 items-center gap-4">
           <Avatar className="size-12">
+            {avatar ? (
+              <AvatarImage alt="" className="object-cover" src={avatar} />
+            ) : null}
             <AvatarFallback className="bg-primary text-sm font-semibold text-primary-foreground">
               {initials}
             </AvatarFallback>
