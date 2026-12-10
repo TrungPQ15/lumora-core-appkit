@@ -1,7 +1,19 @@
 "use client"
 
 import { useState } from "react"
-import { MessageCircle, Pause, Play, Plus, Send, Trash2 } from "lucide-react"
+import {
+  Clock,
+  Copy,
+  Link2,
+  MessageCircle,
+  Pause,
+  Play,
+  Plus,
+  RefreshCw,
+  Send,
+  Trash2,
+  XCircle,
+} from "lucide-react"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,9 +45,12 @@ import {
 } from "@trungpq15/lumora-core-web/components/controls"
 import {
   useConnectAgentChannelMutation,
+  useCreateConnectLinkMutation,
   useDeleteAgentChannelMutation,
   useGetChannelSetupQuery,
   useListAgentChannelsQuery,
+  useListConnectLinksQuery,
+  useRevokeConnectLinkMutation,
   useUpdateAgentChannelMutation,
 } from "@trungpq15/lumora-core-web/features/channels/api/channelsApi"
 import {
@@ -43,6 +58,7 @@ import {
   telegramTokenPattern,
   type AgentChannel,
   type ChannelKind,
+  type ConnectLinkCreated,
 } from "@trungpq15/lumora-core-web/features/channels/model/channelContracts"
 import { useListDepartmentsQuery } from "@trungpq15/lumora-core-web/features/departments/api/departmentApi"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
@@ -50,11 +66,15 @@ import { RowActionsMenu } from "@trungpq15/lumora-core-web/shared/components/row
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import {
   fillMessage,
+  formatDateTime,
   formatRelativeTime,
 } from "@trungpq15/lumora-core-web/shared/lib/displayFormat"
 import { notify } from "@trungpq15/lumora-core-web/shared/lib/notify"
 
 const everyone = "everyone"
+
+type ConnectMode = "link" | "paste"
+type DialogStart = Readonly<{ kind: ChannelKind; mode?: ConnectMode }>
 
 /** The app's mark: a paper plane for Telegram, a speech bubble for Messenger. */
 export function ChannelIcon({
@@ -78,8 +98,27 @@ export function AgentChannelsPanel({ agentId }: Readonly<{ agentId: string }>) {
   const departments = useListDepartmentsQuery()
   const [update, updateState] = useUpdateAgentChannelMutation()
   const [remove, removeState] = useDeleteAgentChannelMutation()
-  const [connecting, setConnecting] = useState(false)
+  const setup = useGetChannelSetupQuery()
+  const links = useListConnectLinksQuery(agentId, {
+    skip: !setup.data?.messengerConnectLinkAvailable,
+  })
+  const [revoke, revokeState] = useRevokeConnectLinkMutation()
+  const [connecting, setConnecting] = useState<DialogStart | null>(null)
   const [removing, setRemoving] = useState<AgentChannel | null>(null)
+  const linkAvailable = Boolean(setup.data?.messengerConnectLinkAvailable)
+  const hasMessengerPage = (channels.data ?? []).some(
+    (channel) => channel.kind === "Messenger"
+  )
+  const pendingLinks = links.data ?? []
+
+  async function revokeLink(linkId: string) {
+    try {
+      await revoke({ agentId, linkId }).unwrap()
+      notify.success(t("channels.link.revoked"))
+    } catch (error: unknown) {
+      notify.error(getApiErrorMessage(error, t("channels.saveFailed")))
+    }
+  }
 
   async function save(
     channel: AgentChannel,
@@ -121,7 +160,11 @@ export function AgentChannelsPanel({ agentId }: Readonly<{ agentId: string }>) {
             {t("channels.description")}
           </p>
         </div>
-        <Button onClick={() => setConnecting(true)} size="sm" type="button">
+        <Button
+          onClick={() => setConnecting({ kind: "Telegram" })}
+          size="sm"
+          type="button"
+        >
           <Plus aria-hidden="true" />
           {t("channels.connect")}
         </Button>
@@ -147,7 +190,7 @@ export function AgentChannelsPanel({ agentId }: Readonly<{ agentId: string }>) {
             {t("dashboard.retry")}
           </Button>
         </div>
-      ) : (channels.data ?? []).length === 0 ? (
+      ) : (channels.data ?? []).length === 0 && pendingLinks.length === 0 ? (
         <p className="px-4 py-6 text-sm text-muted-foreground sm:px-5">
           {t("channels.empty")}
         </p>
@@ -252,6 +295,20 @@ export function AgentChannelsPanel({ agentId }: Readonly<{ agentId: string }>) {
                             onSelect: () =>
                               void save(channel, { isEnabled: true }),
                           },
+                      ...(channel.kind === "Messenger" && linkAvailable
+                        ? [
+                            {
+                              id: "reconnect",
+                              label: t("channels.link.reconnect"),
+                              icon: <RefreshCw aria-hidden="true" />,
+                              onSelect: () =>
+                                setConnecting({
+                                  kind: "Messenger",
+                                  mode: "link",
+                                }),
+                            },
+                          ]
+                        : []),
                       {
                         id: "remove",
                         label: t("channels.remove"),
@@ -268,17 +325,56 @@ export function AgentChannelsPanel({ agentId }: Readonly<{ agentId: string }>) {
               </li>
             )
           })}
+          {pendingLinks.map((link) => (
+            <li
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5"
+              key={link.id}
+            >
+              <Clock
+                aria-hidden="true"
+                className="size-4 shrink-0 text-muted-foreground"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+                  <span>{t("channels.link.pending")}</span>
+                  <Badge variant="muted">{t("channels.kind.Messenger")}</Badge>
+                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {fillMessage(t("channels.link.pendingDetail"), {
+                    name: link.createdByName ?? "—",
+                    time: formatDateTime(link.expiresAt, locale),
+                  })}
+                </p>
+              </div>
+              <RowActionsMenu
+                actions={[
+                  {
+                    id: "revoke",
+                    label: t("channels.link.revoke"),
+                    icon: <XCircle aria-hidden="true" />,
+                    destructive: true,
+                    onSelect: () => void revokeLink(link.id),
+                  },
+                ]}
+                busy={revokeState.isLoading}
+                label={`${t("channels.actions")}: ${t("channels.link.pending")}`}
+              />
+            </li>
+          ))}
         </ul>
       )}
       <p className="border-t border-border/70 px-4 py-3 text-xs leading-5 text-muted-foreground sm:px-5">
         {t("channels.safety")}
       </p>
 
-      <ConnectChannelDialog
-        agentId={agentId}
-        onClose={() => setConnecting(false)}
-        open={connecting}
-      />
+      {connecting ? (
+        <ConnectChannelDialog
+          agentId={agentId}
+          hasMessengerPage={hasMessengerPage}
+          onClose={() => setConnecting(null)}
+          start={connecting}
+        />
+      ) : null}
 
       <AlertDialog
         onOpenChange={(open) => {
@@ -318,17 +414,28 @@ export function AgentChannelsPanel({ agentId }: Readonly<{ agentId: string }>) {
 
 function ConnectChannelDialog({
   agentId,
-  open,
+  start,
+  hasMessengerPage,
   onClose,
-}: Readonly<{ agentId: string; open: boolean; onClose: () => void }>) {
+}: Readonly<{
+  agentId: string
+  start: DialogStart
+  hasMessengerPage: boolean
+  onClose: () => void
+}>) {
   const { t } = useLocale()
-  const setup = useGetChannelSetupQuery(undefined, { skip: !open })
+  const setup = useGetChannelSetupQuery()
   const [connect, connectState] = useConnectAgentChannelMutation()
-  const [kind, setKind] = useState<ChannelKind>("Telegram")
+  const [kind, setKind] = useState<ChannelKind>(start.kind)
+  const [chosenMode, setMode] = useState<ConnectMode | null>(start.mode ?? null)
   const [token, setToken] = useState("")
   const [pageId, setPageId] = useState("")
   const [error, setError] = useState<string | null>(null)
 
+  const linkAvailable = Boolean(setup.data?.messengerConnectLinkAvailable)
+  // Messenger offers the link first when the server can; pasting a token stays as the second way.
+  const mode: ConnectMode =
+    kind === "Messenger" && linkAvailable ? (chosenMode ?? "link") : "paste"
   const available =
     kind === "Telegram"
       ? setup.data?.telegramAvailable
@@ -368,7 +475,7 @@ function ConnectChannelDialog({
   }
 
   return (
-    <Dialog onOpenChange={(next) => (next ? undefined : close())} open={open}>
+    <Dialog onOpenChange={(next) => (next ? undefined : close())} open>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{t("channels.dialog.title")}</DialogTitle>
@@ -419,98 +526,253 @@ function ConnectChannelDialog({
             </p>
           ) : null}
 
-          <ol className="list-decimal space-y-1 pl-5 text-xs leading-5 text-muted-foreground">
-            {(kind === "Telegram"
-              ? ([
-                  "channels.telegram.step1",
-                  "channels.telegram.step2",
-                  "channels.telegram.step3",
-                ] as const)
-              : ([
-                  "channels.messenger.step1",
-                  "channels.messenger.step2",
-                  "channels.messenger.step3",
-                ] as const)
-            ).map((step) => (
-              <li key={step}>{t(step)}</li>
-            ))}
-          </ol>
-          {kind === "Messenger" && setup.data?.messengerWebhookUrl ? (
-            <p className="text-xs leading-5 text-muted-foreground">
-              {t("channels.messenger.webhook")}{" "}
-              <code className="rounded bg-muted px-1 py-0.5 text-[11px] break-all text-foreground">
-                {setup.data.messengerWebhookUrl}
-              </code>
-            </p>
+          {kind === "Messenger" && linkAvailable ? (
+            <Tabs
+              onValueChange={(value) => {
+                setMode(value as ConnectMode)
+                setError(null)
+              }}
+              value={mode}
+            >
+              <TabsList
+                aria-label={t("channels.link.mode")}
+                className="h-8 w-full"
+              >
+                <TabsTrigger className="flex-1 gap-1.5 text-xs" value="link">
+                  <Link2 aria-hidden="true" />
+                  {t("channels.link.modeLink")}
+                </TabsTrigger>
+                <TabsTrigger className="flex-1 text-xs" value="paste">
+                  {t("channels.link.modePaste")}
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
           ) : null}
 
-          {kind === "Messenger" ? (
-            <div className="space-y-1.5">
-              <Label htmlFor="channel-page">
-                {t("channels.messenger.pageId")}
-              </Label>
-              <Input
-                autoComplete="off"
-                id="channel-page"
-                inputMode="numeric"
-                onChange={(event) => setPageId(event.target.value)}
-                value={pageId}
-              />
-              {pageId.trim() && !pageValid ? (
-                <p className="text-xs text-destructive">
-                  {t("channels.invalidPageId")}
+          {mode === "link" ? (
+            <ConnectLinkSection
+              agentId={agentId}
+              hasMessengerPage={hasMessengerPage}
+              onDone={close}
+            />
+          ) : (
+            <>
+              <ol className="list-decimal space-y-1 pl-5 text-xs leading-5 text-muted-foreground">
+                {(kind === "Telegram"
+                  ? ([
+                      "channels.telegram.step1",
+                      "channels.telegram.step2",
+                      "channels.telegram.step3",
+                    ] as const)
+                  : ([
+                      "channels.messenger.step1",
+                      "channels.messenger.step2",
+                      "channels.messenger.step3",
+                    ] as const)
+                ).map((step) => (
+                  <li key={step}>{t(step)}</li>
+                ))}
+              </ol>
+              {kind === "Messenger" && setup.data?.messengerWebhookUrl ? (
+                <p className="text-xs leading-5 text-muted-foreground">
+                  {t("channels.messenger.webhook")}{" "}
+                  <code className="rounded bg-muted px-1 py-0.5 text-[11px] break-all text-foreground">
+                    {setup.data.messengerWebhookUrl}
+                  </code>
                 </p>
               ) : null}
-            </div>
-          ) : null}
-          <div className="space-y-1.5">
-            <Label htmlFor="channel-token">
-              {t(
-                kind === "Telegram"
-                  ? "channels.telegram.token"
-                  : "channels.messenger.token"
-              )}
-            </Label>
-            <Input
-              autoComplete="off"
-              id="channel-token"
-              onChange={(event) => setToken(event.target.value)}
-              spellCheck={false}
-              type="password"
-              value={token}
-            />
-            {token.trim() && !tokenValid ? (
-              <p className="text-xs text-destructive">
-                {t("channels.invalidToken")}
-              </p>
-            ) : (
-              <p className="text-xs text-muted-foreground">
-                {t("channels.tokenHint")}
-              </p>
-            )}
-          </div>
-          {error ? (
-            <p
-              className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"
-              role="alert"
-            >
-              {error}
-            </p>
-          ) : null}
-          <DialogFooter>
-            <Button onClick={close} type="button" variant="outline">
-              {t("common.cancel")}
-            </Button>
-            <Button
-              disabled={!valid || connectState.isLoading}
-              loading={connectState.isLoading}
-              type="submit"
-            >
-              {t("channels.connect")}
-            </Button>
-          </DialogFooter>
+
+              {kind === "Messenger" ? (
+                <div className="space-y-1.5">
+                  <Label htmlFor="channel-page">
+                    {t("channels.messenger.pageId")}
+                  </Label>
+                  <Input
+                    autoComplete="off"
+                    id="channel-page"
+                    inputMode="numeric"
+                    onChange={(event) => setPageId(event.target.value)}
+                    value={pageId}
+                  />
+                  {pageId.trim() && !pageValid ? (
+                    <p className="text-xs text-destructive">
+                      {t("channels.invalidPageId")}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+              <div className="space-y-1.5">
+                <Label htmlFor="channel-token">
+                  {t(
+                    kind === "Telegram"
+                      ? "channels.telegram.token"
+                      : "channels.messenger.token"
+                  )}
+                </Label>
+                <Input
+                  autoComplete="off"
+                  id="channel-token"
+                  onChange={(event) => setToken(event.target.value)}
+                  spellCheck={false}
+                  type="password"
+                  value={token}
+                />
+                {token.trim() && !tokenValid ? (
+                  <p className="text-xs text-destructive">
+                    {t("channels.invalidToken")}
+                  </p>
+                ) : (
+                  <p className="text-xs text-muted-foreground">
+                    {t("channels.tokenHint")}
+                  </p>
+                )}
+              </div>
+              {error ? (
+                <p
+                  className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+                  role="alert"
+                >
+                  {error}
+                </p>
+              ) : null}
+              <DialogFooter>
+                <Button onClick={close} type="button" variant="outline">
+                  {t("common.cancel")}
+                </Button>
+                <Button
+                  disabled={!valid || connectState.isLoading}
+                  loading={connectState.isLoading}
+                  type="submit"
+                >
+                  {t("channels.connect")}
+                </Button>
+              </DialogFooter>
+            </>
+          )}
         </form>
       </DialogContent>
     </Dialog>
+  )
+}
+
+/**
+ * The "send a link" way (2026-12-10): the admin makes a link and sends it; the customer signs in with Facebook and
+ * picks their Page. The address is shown once (only its hash is kept), with its expiry.
+ */
+function ConnectLinkSection({
+  agentId,
+  hasMessengerPage,
+  onDone,
+}: Readonly<{
+  agentId: string
+  hasMessengerPage: boolean
+  onDone: () => void
+}>) {
+  const { t, locale } = useLocale()
+  const [create, createState] = useCreateConnectLinkMutation()
+  const [created, setCreated] = useState<ConnectLinkCreated | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  async function make() {
+    setError(null)
+    try {
+      setCreated(await create(agentId).unwrap())
+    } catch (failure: unknown) {
+      setError(getApiErrorMessage(failure, t("channels.link.failed")))
+    }
+  }
+
+  async function copy(url: string) {
+    try {
+      await navigator.clipboard.writeText(url)
+      notify.success(t("channels.link.copied"))
+    } catch {
+      notify.error(t("channels.link.copyFailed"))
+    }
+  }
+
+  return (
+    <div className="space-y-3">
+      <p className="text-xs leading-5 text-muted-foreground">
+        {t("channels.link.intro")}
+      </p>
+      {hasMessengerPage ? (
+        <p
+          className="rounded-md border border-border bg-muted/40 px-3 py-2 text-xs leading-5 text-muted-foreground"
+          role="note"
+        >
+          {t("channels.link.reconnectNote")}
+        </p>
+      ) : null}
+      {created ? (
+        <div className="space-y-2">
+          <Label htmlFor="channel-connect-link">
+            {t("channels.link.urlLabel")}
+          </Label>
+          <div className="flex gap-2">
+            <Input
+              className="font-mono text-xs"
+              id="channel-connect-link"
+              onFocus={(event) => event.currentTarget.select()}
+              readOnly
+              value={created.url}
+            />
+            <Button
+              onClick={() => void copy(created.url)}
+              type="button"
+              variant="outline"
+            >
+              <Copy aria-hidden="true" />
+              {t("channels.link.copy")}
+            </Button>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            {fillMessage(t("channels.link.expires"), {
+              time: formatDateTime(created.expiresAt, locale),
+            })}
+          </p>
+          <p
+            className="rounded-md border border-warning/30 bg-warning/10 px-3 py-2 text-xs leading-5 text-warning-foreground"
+            role="status"
+          >
+            {t("channels.link.shownOnce")}
+          </p>
+        </div>
+      ) : null}
+      {error ? (
+        <p
+          className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+          role="alert"
+        >
+          {error}
+        </p>
+      ) : null}
+      <DialogFooter>
+        {created ? (
+          <Button onClick={onDone} type="button">
+            {t("channels.link.done")}
+          </Button>
+        ) : (
+          <>
+            <Button onClick={onDone} type="button" variant="outline">
+              {t("common.cancel")}
+            </Button>
+            <Button
+              disabled={createState.isLoading}
+              loading={createState.isLoading}
+              onClick={() => void make()}
+              type="button"
+            >
+              <Link2 aria-hidden="true" />
+              {t(
+                hasMessengerPage
+                  ? "channels.link.reconnect"
+                  : "channels.link.create"
+              )}
+            </Button>
+          </>
+        )}
+      </DialogFooter>
+    </div>
   )
 }
