@@ -1482,6 +1482,7 @@ export const ja: Record<MessageKey, string> = {
   "agents.page.channels": "チャネル",
   "nav.inbox": "顧客受信箱",
   "notifications.customerHandoffTitle": "{customer} さんが担当者を待っています",
+  "notifications.channelConnectedTitle": "{page} が {agent} に接続されました",
   "channels.title": "メッセージチャネル",
   "channels.description":
     "エージェントが Telegram と Facebook Messenger で顧客に返信します。担当者が必要になると、会話は顧客受信箱に移ります。",
@@ -1539,6 +1540,31 @@ export const ja: Record<MessageKey, string> = {
   "channels.invalidPageId": "ページ ID は数字だけです。",
   "channels.invalidToken": "このアプリのトークンの形ではありません。",
   "channels.tokenHint": "接続時にアプリで確認されます。",
+  "channels.link.mode": "接続方法",
+  "channels.link.modeLink": "リンクを送る",
+  "channels.link.modePaste": "トークンを貼り付け",
+  "channels.link.intro":
+    "このリンクをページの所有者に送ってください。所有者が Facebook にログインしてページを選びます。パスワードやトークンは不要です。",
+  "channels.link.create": "接続リンクを作成",
+  "channels.link.reconnect": "再接続リンクを作成",
+  "channels.link.reconnectNote":
+    "このエージェントにはすでにページがあります。新しいリンクはそのページだけを再接続してアクセスを置き換えます。会話と設定はそのままです。",
+  "channels.link.urlLabel": "接続リンク",
+  "channels.link.copy": "リンクをコピー",
+  "channels.link.copied": "リンクをコピーしました",
+  "channels.link.copyFailed":
+    "リンクをコピーできませんでした。選択して手動でコピーしてください。",
+  "channels.link.expires": "1 回だけ、{time} まで使えます。",
+  "channels.link.shownOnce":
+    "このリンクは今だけ表示されます。紛失した場合は新しいリンクを作成してください。古いリンクは使えなくなります。",
+  "channels.link.pending": "顧客の接続を待っています",
+  "channels.link.pendingDetail": "{name} が作成、{time} まで有効",
+  "channels.link.revoke": "取り消す",
+  "channels.link.revoked": "リンクを取り消しました",
+  "channels.link.failed": "リンクを作成できませんでした。",
+  "channels.link.unavailable":
+    "サーバーで Facebook 接続がまだ設定されていません。トークンを貼り付けてください。",
+  "channels.link.done": "完了",
   "inbox.title": "顧客受信箱",
   "inbox.filters": "会話",
   "inbox.filter.needsPerson": "担当者が必要",
@@ -4619,6 +4645,59 @@ export const ja: Record<MessageKey, string> = {
   "emailUnsubscribe.invalidTitle": "このリンクは使えません",
   "emailUnsubscribe.invalid": "リンクが無効か、有効期限が切れています。",
   "emailUnsubscribe.failed": "選択を保存できませんでした。",
+  "connectMessenger.title": "Facebook ページを接続",
+  "connectMessenger.intro":
+    "{workspace} から、Facebook ページをアシスタント「{agent}」に接続するよう招待されています。アシスタントはページに届いたメッセージに返信し、必要に応じて担当者に引き継ぎます。",
+  "connectMessenger.reconnectIntro":
+    "{workspace} から、ページ「{page}」をアシスタント「{agent}」に再接続するよう依頼されています。",
+  "connectMessenger.privacyTitle": "Lumora が受け取るもの",
+  "connectMessenger.privacy1":
+    "ページを選べるように、管理しているページの一覧。",
+  "connectMessenger.privacy2":
+    "選んだページのみ：届いたメッセージと、それに返信する権限。",
+  "connectMessenger.privacy3":
+    "パスワードやほかのページは受け取りません。アクセスは Facebook の設定からいつでも削除できます。",
+  "connectMessenger.privacyLink": "プライバシーポリシー",
+  "connectMessenger.continue": "Facebook で続ける",
+  "connectMessenger.starting": "Facebook を開いています…",
+  "connectMessenger.expires": "このリンクは {time} まで有効です。",
+  "connectMessenger.inAppHint":
+    "Zalo や Messenger の中などで Facebook のログインが開かない場合は、このリンクを Chrome または Safari で開いてください。",
+  "connectMessenger.copyLink": "リンクをコピー",
+  "connectMessenger.linkCopied": "リンクをコピーしました",
+  "connectMessenger.invalidTitle": "このリンクは使えません",
+  "connectMessenger.invalid":
+    "リンクが無効か、有効期限が切れています。新しいリンクを依頼してください。",
+  "connectMessenger.failed": "問題が発生しました。もう一度お試しください。",
+  "connectMessenger.retry": "再試行",
+  "connectMessenger.loadingPages": "ページを読み込んでいます…",
+  "connectMessenger.cancelledTitle": "キャンセルしました",
+  "connectMessenger.cancelled":
+    "何も接続されていません。準備ができたらもう一度お試しください。",
+  "connectMessenger.missingLinkTitle": "リンクをもう一度開いてください",
+  "connectMessenger.missingLink":
+    "このブラウザーには最初に開いたリンクが残っていません。受け取ったリンクをもう一度開いてください。",
+  "connectMessenger.chooseTitle": "接続するページを選択",
+  "connectMessenger.chooseIntro":
+    "ページを 1 つ選んでください。選んだページだけが接続されます。",
+  "connectMessenger.pagesLabel": "あなたのページ",
+  "connectMessenger.search": "ページを検索",
+  "connectMessenger.noMatch": "一致するページがありません。",
+  "connectMessenger.truncated":
+    "表示できる数を超えるページを管理しています。最初の {count} 件を表示しています。",
+  "connectMessenger.reason.missingTasks":
+    "このページでのあなたの役割ではメッセージに返信できません。",
+  "connectMessenger.reason.notReconnectPage":
+    "このリンクは別のページを再接続するためのものです。",
+  "connectMessenger.reason.alreadyConnected":
+    "すでに別のアシスタントに接続されています。",
+  "connectMessenger.connect": "このページを接続",
+  "connectMessenger.doneTitle": "接続しました",
+  "connectMessenger.done":
+    "「{page}」は「{agent}」で返信するようになりました。このページを閉じてかまいません。",
+  "connectMessenger.reconnectedDone":
+    "「{page}」を「{agent}」に再接続しました。このページを閉じてかまいません。",
+  "connectMessenger.startAgain": "最初からやり直す",
   "emailCampaigns.templateMissing": "テンプレートは削除されました",
   "emailCampaigns.templateHint":
     "送信するメール: ワークスペース独自のテンプレートです。",
@@ -5891,6 +5970,22 @@ export const ja: Record<MessageKey, string> = {
   "errors.code.CHANNEL_TOKEN_REJECTED":
     "アプリがこのトークンを受け付けませんでした。確認してもう一度お試しください。",
   "errors.code.CHANNEL_TOKEN_REQUIRED": "トークンを入力してください。",
+  "errors.code.CHANNEL_LINK_INVALID":
+    "このリンクは無効になっています。新しいリンクを依頼してください。",
+  "errors.code.CHANNEL_LINK_NOT_CONFIGURED":
+    "Facebook 接続はまだ設定されていません。",
+  "errors.code.CHANNEL_CONNECT_EXPIRED":
+    "Facebook のログインの有効期限が切れました。最初からやり直してください。",
+  "errors.code.CHANNEL_FACEBOOK_FAILED":
+    "Facebook から想定どおりの応答がありませんでした。しばらくしてからお試しください。",
+  "errors.code.CHANNEL_NO_PAGES":
+    "この Facebook アカウントには接続できるページがありません。",
+  "errors.code.CHANNEL_PAGE_NOT_ALLOWED":
+    "許可されたアクセスではこのページを接続できません。",
+  "errors.code.CHANNEL_PAGE_MISMATCH":
+    "このリンクは別のページを再接続するためのものです。そのページを選んでください。",
+  "errors.code.CHANNEL_AGENT_HAS_PAGE":
+    "このエージェントにはすでに Facebook ページがあります。先に削除するか、再接続リンクを送ってください。",
   "errors.code.CHANNEL_WEBHOOK_FAILED":
     "アプリが Webhook を受け付けませんでした。少し待ってからもう一度お試しください。",
   "errors.code.DEPARTMENT_MEMBER_ELSEWHERE":

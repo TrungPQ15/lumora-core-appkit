@@ -33,6 +33,17 @@ export const apiEndpoints = {
     ofAgent: (agentId: string) => `agents/${agentId}/channels`,
     one: (agentId: string, channelId: string) =>
       `agents/${agentId}/channels/${channelId}`,
+    // Connect links (2026-12-10): the customer connects their own Facebook Page.
+    connectLinks: (agentId: string) =>
+      `agents/${agentId}/channels/connect-links`,
+    connectLink: (agentId: string, linkId: string) =>
+      `agents/${agentId}/channels/connect-links/${linkId}`,
+    messengerConnect: {
+      describe: "channels/messenger/connect/describe",
+      start: "channels/messenger/connect/start",
+      complete: "channels/messenger/connect/complete",
+      select: "channels/messenger/connect/select",
+    },
   },
   inbox: {
     list: "inbox/conversations",

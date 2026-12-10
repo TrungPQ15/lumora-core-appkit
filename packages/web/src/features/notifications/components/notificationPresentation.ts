@@ -71,6 +71,16 @@ export function getNotificationText(
       body: notification.body,
     }
   }
+  // A customer connected their Facebook Page through a connect link (2026-12-10).
+  if (data?.kind === "channelConnected") {
+    return {
+      title: fillMessage(t("notifications.channelConnectedTitle"), {
+        page: data.page || notification.body,
+        agent: data.agent ?? "",
+      }),
+      body: notification.body,
+    }
+  }
   // The body of a support notification is the learner's own request subject.
   if (notification.type === NotificationType.Support) {
     return { title: t("notifications.supportTitle"), body: notification.body }
