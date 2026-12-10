@@ -1,3 +1,11 @@
+# [1.3.0](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.2.0...v1.3.0) (2026-12-10)
+
+
+### Features
+
+* **channels:** connect link for customers' own Facebook Pages ([d6d63c4](https://github.com/TrungPQ15/lumora-core-appkit/commit/d6d63c4fcac1e0d031d74ab5857f404b18be1fae))
+* **profile:** frame the avatar before saving and show it everywhere ([a5f38f7](https://github.com/TrungPQ15/lumora-core-appkit/commit/a5f38f7bef6cfcc0eff0ad9d3537248023d7cb81))
+
 # [1.2.0](https://github.com/TrungPQ15/lumora-core-appkit/compare/v1.1.1...v1.2.0) (2026-12-08)
 
 
