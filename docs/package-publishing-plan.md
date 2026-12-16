@@ -6,14 +6,22 @@ The workspace root remains private. Do not change package visibility to Public.
 
 The `main-release` workflow runs semantic-release on pushes to `main` and can also be dispatched
 manually from that branch. It creates a GitHub Release/tag and publishes the package with restricted
-access. Before the first release:
+access.
+
+Changes reach `main` only through pull requests: work branch -> `develop` -> `staging` -> `main`
+(the `lumora-main` ruleset requires a pull request and the checks). The release therefore pushes
+nothing to `main` (2026-12-16): the version is written into `packages/web/package.json` only in the
+release job's checkout before the build, the tag records the released version, and the release notes
+are on the GitHub Release. The manifest's version in the repository stays at the last committed
+value and is not the released version; `CHANGELOG.md` keeps the history up to 1.3.0.
+
+Before the first release:
 
 1. Confirm the private package versions resolved from the root `resolutions` and the workspace
    `devDependencies` in `packages/web/package.json` are available from GitHub Packages.
 2. Configure the repository secret `GH_PACKAGES_TOKEN` with `read:packages` access for those
    packages. The release workflow uses its `packages: write` `GITHUB_TOKEN` permission to publish.
-3. Review the package version in `packages/web/package.json`; increment it before publishing a
-   version that already exists.
+3. Review the latest `v*` tag: semantic-release computes the next version from it.
 4. Review the release tags and expected semantic version before merging release-worthy changes to
    `main`. If no baseline tag exists, semantic-release may calculate its first stable release as
    `1.0.0` rather than the manifest's current version.
