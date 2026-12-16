@@ -77,8 +77,7 @@ import { AgentSessionSetupField } from "./agentSessionSetupField"
 // The Select needs a value for "no category"; the request sends null.
 const noCategory = "none"
 // File types agent knowledge accepts; the API decides the type from the extension and checks the bytes (2026-12-16).
-const knowledgeFileAccept =
-  ".jpg,.jpeg,.png,.webp,.pdf,.docx,.pptx,.xlsx,.csv,.md,.markdown,.txt,.json"
+const knowledgeFileAccept = ".pdf,.docx,.pptx,.md,.markdown,.txt,.json"
 
 export const visibilityLabels: Record<AgentVisibility, MessageKey> = {
   [AgentVisibility.Private]: "agents.visibility.private",
