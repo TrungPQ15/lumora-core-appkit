@@ -9,12 +9,15 @@ import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiErr
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import { fillMessage } from "@trungpq15/lumora-core-web/shared/lib/displayFormat"
 
-// Types agent knowledge accepts; the backend checks the type, the user's access and the file again.
+// Types agent knowledge accepts (2026-12-16: PowerPoint and JSON too; spreadsheets and images stay chat files); the
+// backend checks the type, the user's access and the file again.
 const knowledgeTypes: ReadonlySet<string> = new Set([
   "application/pdf",
   "text/plain",
   "text/markdown",
+  "application/json",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 ])
 
 export function canAddToKnowledge(

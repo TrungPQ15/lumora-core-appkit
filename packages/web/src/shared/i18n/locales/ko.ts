@@ -1962,7 +1962,7 @@ export const ko: Record<MessageKey, string> = {
   "agents.knowledgeFiles": "지식 파일",
   "agents.knowledgeDescription": "이 에이전트가 참조할 파일을 추가하세요.",
   "agents.uploadFiles": "파일 업로드",
-  "agents.fileTypes": "PDF, TXT, Markdown, DOCX",
+  "agents.fileTypes": "PDF, Word, PowerPoint, Markdown, TXT, JSON",
   "agents.fileUploadApiNote":
     "파일은 비공개로 저장되며, Microsoft Foundry에서 인덱싱을 완료한 후 검색할 수 있습니다.",
   "agents.knowledgeArchived":
