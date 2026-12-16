@@ -549,6 +549,10 @@ export function WorkspaceShell({
           ? isListed(routeLink, permissions, managesAgents)
           : canOpen(routeLink, permissions))
   const chatLayout = routeLink?.href === "/chat" && hasAccess
+  // 2026-12-16: the inbox keeps the page still and scrolls its own lists (the conversations and the messages), like
+  // the chat, but keeps the page padding. Its composer sits where the floating chat button would cover it.
+  const inboxLayout = routeLink?.href === "/inbox" && hasAccess
+  const fixedLayout = chatLayout || inboxLayout
   const pageLabel =
     routeLink?.label ??
     (pathname === "/profile" ? "profile.title" : "nav.workspace")
@@ -562,7 +566,7 @@ export function WorkspaceShell({
     // People lists anywhere in the workspace look up departments through this one provider (one request per screen).
     <PersonDepartmentsProvider key={session.tenantId ?? "none"}>
       <div
-        className={`${chatLayout ? "h-svh overflow-hidden" : "min-h-svh"} bg-background md:grid ${sidebarCollapsed ? "md:grid-cols-[64px_minmax(0,1fr)]" : "md:grid-cols-[240px_minmax(0,1fr)]"}`}
+        className={`${fixedLayout ? "h-svh overflow-hidden" : "min-h-svh"} bg-background md:grid ${sidebarCollapsed ? "md:grid-cols-[64px_minmax(0,1fr)]" : "md:grid-cols-[240px_minmax(0,1fr)]"}`}
       >
         <div className="workspace-shell-sidebar sticky top-0 hidden h-svh md:block">
           <WorkspaceSidebar
@@ -579,7 +583,7 @@ export function WorkspaceShell({
         </div>
 
         <div
-          className={`min-w-0 ${chatLayout ? "flex h-full min-h-0 flex-col" : ""}`}
+          className={`min-w-0 ${fixedLayout ? "flex h-full min-h-0 flex-col" : ""}`}
         >
           <header className="sticky top-0 z-30 flex h-[68px] shrink-0 items-center gap-2 border-b border-border bg-background/95 px-4 backdrop-blur sm:gap-4 sm:px-6 lg:px-8">
             <WorkspaceMobileNavigation
@@ -656,13 +660,15 @@ export function WorkspaceShell({
           </header>
 
           <div
-            className={`flex flex-col ${chatLayout ? "min-h-0 flex-1" : "min-h-[calc(100svh-68px)]"}`}
+            className={`flex flex-col ${fixedLayout ? "min-h-0 flex-1" : "min-h-[calc(100svh-68px)]"}`}
           >
             <main
               className={
                 chatLayout
                   ? "flex min-h-0 flex-1 flex-col overflow-hidden"
-                  : "mx-auto w-full max-w-[1500px] flex-1 px-4 pt-4 pb-20 sm:px-6 sm:pt-5 lg:px-8"
+                  : inboxLayout
+                    ? "mx-auto flex min-h-0 w-full max-w-[1500px] flex-1 flex-col overflow-hidden px-4 py-4 sm:px-6 sm:py-5 lg:px-8"
+                    : "mx-auto w-full max-w-[1500px] flex-1 px-4 pt-4 pb-20 sm:px-6 sm:pt-5 lg:px-8"
               }
             >
               {accessPending ? (
@@ -675,7 +681,7 @@ export function WorkspaceShell({
                 <StatusPage embedded kind={StatusPageKind.Forbidden} />
               )}
             </main>
-            {!chatLayout ? (
+            {!fixedLayout ? (
               <footer className="flex items-center justify-between border-t border-border bg-card px-4 py-3 text-xs text-muted-foreground sm:px-6 lg:px-8">
                 <span>{t("shell.footerWorkspace")}</span>
               </footer>
@@ -685,7 +691,7 @@ export function WorkspaceShell({
 
         {permissions.has(PermissionCode.AgentChat) ? (
           <FloatingAgentChat
-            hidden={chatLayout || focusMode}
+            hidden={fixedLayout || focusMode}
             key={`${session.tenantId}:${session.id}`}
             storageKey={`lumora-chat-popup:${session.tenantId}:${session.id}`}
           />
