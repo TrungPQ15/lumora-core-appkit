@@ -1968,7 +1968,7 @@ export const vi: Record<MessageKey, string> = {
   "agents.knowledgeFiles": "Tệp kiến thức",
   "agents.knowledgeDescription": "Thêm tài liệu tham khảo cho agent này.",
   "agents.uploadFiles": "Tải tệp lên",
-  "agents.fileTypes": "PDF, TXT, Markdown và DOCX",
+  "agents.fileTypes": "Ảnh (JPG, PNG, WEBP), PDF, Word, PowerPoint, Excel, CSV, Markdown, TXT và JSON",
   "agents.fileUploadApiNote":
     "Tệp được lưu riêng tư và Microsoft Foundry sẽ lập chỉ mục trước khi agent tra cứu.",
   "agents.knowledgeArchived":

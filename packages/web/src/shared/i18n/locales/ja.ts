@@ -1981,7 +1981,7 @@ export const ja: Record<MessageKey, string> = {
   "agents.knowledgeDescription":
     "このエージェントが参照するファイルを追加します。",
   "agents.uploadFiles": "ファイルをアップロード",
-  "agents.fileTypes": "PDF、TXT、Markdown、DOCX",
+  "agents.fileTypes": "画像（JPG、PNG、WEBP）、PDF、Word、PowerPoint、Excel、CSV、Markdown、TXT、JSON",
   "agents.fileUploadApiNote":
     "ファイルは非公開で保存され、Microsoft Foundry がインデックスを作成してから検索できます。",
   "agents.knowledgeArchived":
