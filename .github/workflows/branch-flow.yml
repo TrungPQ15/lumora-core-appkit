@@ -1,7 +1,7 @@
 name: branch-flow
 
 # The release flow, checked on every pull request into a long-lived branch (a required check once branch rules are on):
-#   work branch -> develop -> main, then main is merged back.
+#   work branch -> develop -> staging -> main, then main is merged back.
 # A pull request in any other direction fails, so nothing reaches main (the published packages) without going through the flow.
 
 on:
@@ -20,8 +20,8 @@ jobs:
         env:
           SOURCE: ${{ github.head_ref }}
           TARGET: ${{ github.base_ref }}
-          # The only branch merged into main.
-          MAIN_FROM: develop
+          # The only branch merged into main (2026-12-16: develop -> staging -> main, like the apps).
+          MAIN_FROM: staging
         run: |
           ok=""
           case "$TARGET:$SOURCE" in
