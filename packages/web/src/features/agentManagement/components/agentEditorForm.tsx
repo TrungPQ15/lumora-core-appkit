@@ -76,6 +76,8 @@ import { AgentSessionSetupField } from "./agentSessionSetupField"
 
 // The Select needs a value for "no category"; the request sends null.
 const noCategory = "none"
+// File types agent knowledge accepts; the API decides the type from the extension and checks the bytes (2026-12-16).
+const knowledgeFileAccept = ".pdf,.docx,.pptx,.md,.markdown,.txt,.json"
 
 export const visibilityLabels: Record<AgentVisibility, MessageKey> = {
   [AgentVisibility.Private]: "agents.visibility.private",
@@ -737,7 +739,7 @@ export function AgentEditorForm({
                     <div className="flex flex-col gap-2 sm:flex-row">
                       <div className="min-w-0 flex-1">
                         <FilePicker
-                          accept=".pdf,.txt,.md,.markdown,.docx"
+                          accept={knowledgeFileAccept}
                           file={knowledgeFile}
                           id="agent-knowledge-file"
                           key={fileInputKey}

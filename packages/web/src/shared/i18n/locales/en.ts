@@ -1968,7 +1968,7 @@ export const en = {
   "agents.knowledgeFiles": "Knowledge files",
   "agents.knowledgeDescription": "Add reference files used by this agent.",
   "agents.uploadFiles": "Upload files",
-  "agents.fileTypes": "PDF, TXT, Markdown, and DOCX",
+  "agents.fileTypes": "PDF, Word, PowerPoint, Markdown, TXT, and JSON",
   "agents.fileUploadApiNote":
     "Files are stored privately and indexed by Microsoft Foundry before they are searchable.",
   "agents.knowledgeArchived":
