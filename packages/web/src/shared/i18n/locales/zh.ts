@@ -1850,7 +1850,7 @@ export const zh: Record<MessageKey, string> = {
   "agents.knowledgeFiles": "知识文件",
   "agents.knowledgeDescription": "添加此智能体使用的参考文件。",
   "agents.uploadFiles": "上传文件",
-  "agents.fileTypes": "PDF、TXT、Markdown 和 DOCX",
+  "agents.fileTypes": "PDF、Word、PowerPoint、Markdown、TXT 和 JSON",
   "agents.fileUploadApiNote":
     "文件会私密保存，并由 Microsoft Foundry 建立索引后供智能体检索。",
   "agents.knowledgeArchived":
