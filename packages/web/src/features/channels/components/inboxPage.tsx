@@ -73,7 +73,8 @@ export function InboxPage() {
   return (
     <>
       <PageHeading title={t("inbox.title")} />
-      <div className="grid min-h-[calc(100svh-9rem)] gap-4 lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)]">
+      {/* The shell gives the inbox the screen's height (2026-12-16): each pane scrolls inside, never the page. */}
+      <div className="grid min-h-[24rem] flex-1 grid-rows-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(300px,380px)_minmax(0,1fr)]">
         <section
           aria-label={t("inbox.title")}
           className={cn(
@@ -132,7 +133,7 @@ export function InboxPage() {
               />
             </div>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
             {list.isLoading ? (
               <div aria-busy="true" className="space-y-2 p-3" role="status">
                 {[0, 1, 2, 3].map((index) => (
@@ -284,12 +285,14 @@ function ConversationView({
   const [change, changeState] = useChangeConversationMutation()
   const [text, setText] = useState("")
   const [error, setError] = useState<string | null>(null)
-  const end = useRef<HTMLDivElement>(null)
+  const thread = useRef<HTMLDivElement>(null)
   const messages = detail.data?.messages ?? []
   const lastId = messages.at(-1)?.id
 
   useEffect(() => {
-    end.current?.scrollIntoView({ block: "end" })
+    // Scrolls the message list only: scrollIntoView would also scroll the page.
+    const list = thread.current
+    if (list) list.scrollTop = list.scrollHeight
   }, [lastId])
 
   if (detail.isLoading)
@@ -422,12 +425,12 @@ function ConversationView({
 
       <div
         aria-live="polite"
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-muted/20 px-4 py-4 sm:px-5"
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-muted/20 px-4 py-4 sm:px-5"
+        ref={thread}
       >
         {messages.map((message) => (
           <MessageBubble key={message.id} message={message} />
         ))}
-        <div ref={end} />
       </div>
 
       <form
