@@ -46,6 +46,8 @@ import { FloatingAgentChat } from "@trungpq15/lumora-core-web/features/agentChat
 import { useListAgentsQuery } from "@trungpq15/lumora-core-web/features/agentManagement"
 import { NotificationBell } from "@trungpq15/lumora-core-web/features/notifications"
 import { TenantSwitcher } from "@trungpq15/lumora-core-web/features/tenantManagement"
+import { useCurrentTenantDisplayName } from "@trungpq15/lumora-core-web/features/tenantManagement/hooks/useTenantDisplayName"
+import { DocumentTitle } from "@trungpq15/lumora-core-web/shared/components/documentTitle"
 import { useIsFocusMode } from "@trungpq15/lumora-core-web/shared/hooks/useFocusMode"
 import {
   isBoolean,
@@ -492,6 +494,10 @@ export function WorkspaceShell({
   )
   const managesAgents =
     needsManagedAgents && (managedAgentsQuery.data?.length ?? 0) > 0
+  // The tab reads "Page | Tenant": the tenant's display name, never the product's.
+  const tenantName = useCurrentTenantDisplayName(session?.tenantId ?? null, {
+    skip: !session,
+  })
 
   useEffect(() => {
     if (!session && currentProfileQuery.data) {
@@ -519,7 +525,12 @@ export function WorkspaceShell({
   ])
 
   if (!hasHydrated || (!session && currentProfileQuery.isLoading) || !session) {
-    return <SplashScreen label={t("common.loading")} />
+    return (
+      <>
+        <DocumentTitle page={t("common.loading")} site={tenantName} />
+        <SplashScreen label={t("common.loading")} />
+      </>
+    )
   }
 
   const sessionName =
@@ -565,6 +576,7 @@ export function WorkspaceShell({
   return (
     // People lists anywhere in the workspace look up departments through this one provider (one request per screen).
     <PersonDepartmentsProvider key={session.tenantId ?? "none"}>
+      <DocumentTitle page={t(pageLabel)} site={tenantName} />
       <div
         className={`${fixedLayout ? "h-svh overflow-hidden" : "min-h-svh"} bg-background md:grid ${sidebarCollapsed ? "md:grid-cols-[64px_minmax(0,1fr)]" : "md:grid-cols-[240px_minmax(0,1fr)]"}`}
       >
