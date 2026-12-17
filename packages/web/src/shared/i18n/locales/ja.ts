@@ -1603,6 +1603,17 @@ export const ja: Record<MessageKey, string> = {
   "inbox.author.agent": "エージェント",
   "inbox.author.staff": "スタッフ",
   "inbox.failed": "未送信",
+  "inbox.failure.token":
+    "チャネルの接続が無効です（トークンが変更されたか期限切れ）。チャネルを再接続してください",
+  "inbox.failure.blocked":
+    "お客様がこのチャネルをブロックしたか、メッセージを受け付けていません",
+  "inbox.failure.rateLimited":
+    "送信が速すぎて一時的にブロックされました。数分後に再試行してください",
+  "inbox.failure.window":
+    "お客様の最後のメッセージから 24 時間を過ぎたため、Messenger では返信できません",
+  "inbox.failure.network":
+    "プラットフォームに接続できませんでした。後で再試行してください",
+  "inbox.failure.rejected": "プラットフォームがメッセージを拒否しました",
   "inbox.attachment": "[顧客がファイルかスタンプを送りました]",
   "inbox.handoff.agentAsked": "エージェントが担当者に引き継ぎました",
   "inbox.handoff.empty": "エージェントが回答しませんでした",
@@ -3575,6 +3586,12 @@ export const ja: Record<MessageKey, string> = {
   "billing.scheduledChange": "{date} に {plan} へ切り替わります。",
   "billing.extendPlan": "延長",
   "billing.extendPlanTitle": "{plan} を延長",
+  "billing.extendHint":
+    "このプランは自動更新されません。延長すると 1 期間分を追加購入でき、新しい期間は {date} の後から始まるため、日数は無駄になりません。",
+  "billing.renewLaterHint":
+    "このプランは一回払いで、自動更新されません。{date}（終了の 7 日前）から、ここに延長ボタンが表示され、1 期間分を追加購入できます。新しい期間は現在の終了日の後から始まります。",
+  "billing.extendDescription":
+    "現在のプランを 1 期間分追加購入します。新しい期間は現在の終了日の後から始まるため、日数は無駄になりません。",
   "billing.paidManually": "管理者が設定",
   "billing.usage.title": "利用状況",
   "billing.usage.hint":

@@ -1590,6 +1590,15 @@ export const vi: Record<MessageKey, string> = {
   "inbox.author.agent": "Agent",
   "inbox.author.staff": "Nhân viên",
   "inbox.failed": "Không gửi được",
+  "inbox.failure.token":
+    "kết nối kênh không còn hợp lệ (token bị đổi hoặc hết hạn), hãy kết nối lại kênh",
+  "inbox.failure.blocked": "khách đã chặn hoặc không nhận tin từ kênh này",
+  "inbox.failure.rateLimited":
+    "gửi quá nhanh nên bị tạm chặn, thử lại sau ít phút",
+  "inbox.failure.window":
+    "đã quá 24 giờ từ tin cuối của khách, Messenger không cho trả lời nữa",
+  "inbox.failure.network": "không kết nối được tới nền tảng, thử lại sau",
+  "inbox.failure.rejected": "nền tảng từ chối tin nhắn",
   "inbox.attachment": "[Khách gửi tệp hoặc nhãn dán]",
   "inbox.handoff.agentAsked": "Agent đề nghị chuyển cho người",
   "inbox.handoff.empty": "Agent không đưa ra câu trả lời",
@@ -3554,6 +3563,12 @@ export const vi: Record<MessageKey, string> = {
   "billing.scheduledChange": "Chuyển sang {plan} vào {date}.",
   "billing.extendPlan": "Gia hạn",
   "billing.extendPlanTitle": "Gia hạn {plan}",
+  "billing.extendHint":
+    "Gói này không tự gia hạn. Gia hạn là thanh toán thêm một kỳ: thời gian mới được cộng tiếp sau ngày {date}, nên bạn không mất ngày nào.",
+  "billing.renewLaterHint":
+    "Gói này thanh toán một lần và không tự gia hạn. Từ ngày {date} (7 ngày trước khi hết hạn), nút Gia hạn sẽ hiện ở đây để bạn thanh toán thêm một kỳ; thời gian mới được cộng tiếp sau ngày hết hạn hiện tại.",
+  "billing.extendDescription":
+    "Thanh toán thêm một kỳ cho gói hiện tại. Thời gian mới bắt đầu sau ngày hết hạn hiện tại, nên bạn không mất ngày nào.",
   "billing.paidManually": "Do quản trị viên thiết lập",
   "billing.usage.title": "Mức sử dụng",
   "billing.usage.hint":

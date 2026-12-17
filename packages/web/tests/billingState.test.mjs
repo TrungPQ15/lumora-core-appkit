@@ -30,7 +30,12 @@ const {
     "./billingContracts": contracts,
   })
 )
-const { describeAccessDate, describeBillingStatus } = await import(
+const {
+  describeAccessDate,
+  describeBillingStatus,
+  isRenewalOpen,
+  renewalOpensAt,
+} = await import(
   await moduleUrl("../src/features/billing/model/billingPresentation.ts", {
     "./billingContracts": contracts,
   })
@@ -136,4 +141,23 @@ test("status labels distinguish renewal, scheduled cancellation and payment prob
     true
   )
   assert.equal(isSubscriptionProcessing(active), false)
+})
+
+test("renewing by transfer opens in the last seven days of a plan", () => {
+  const expiresAt = "2027-01-17T05:52:00.000Z"
+  assert.equal(
+    renewalOpensAt(expiresAt).toISOString(),
+    "2027-01-10T05:52:00.000Z"
+  )
+  assert.equal(
+    isRenewalOpen(expiresAt, new Date("2026-12-17T07:00:00Z")),
+    false
+  )
+  assert.equal(
+    isRenewalOpen(expiresAt, new Date("2027-01-10T05:51:59Z")),
+    false
+  )
+  assert.equal(isRenewalOpen(expiresAt, new Date("2027-01-10T05:52:00Z")), true)
+  assert.equal(isRenewalOpen(expiresAt, new Date("2027-01-17T05:52:00Z")), true)
+  assert.equal(isRenewalOpen(null), true)
 })

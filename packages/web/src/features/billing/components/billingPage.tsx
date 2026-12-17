@@ -58,6 +58,10 @@ import {
 } from "@trungpq15/lumora-core-web/features/billing/model/billingContracts"
 import { comparePlanFeatures } from "@trungpq15/lumora-core-web/features/billing/model/billingPlans"
 import {
+  isRenewalOpen,
+  renewalOpensAt,
+} from "@trungpq15/lumora-core-web/features/billing/model/billingPresentation"
+import {
   blocksBankTransfer,
   blocksNewCheckout,
 } from "@trungpq15/lumora-core-web/features/billing/model/billingState"
@@ -343,6 +347,9 @@ export function BillingPage() {
     current?.canManageBilling === true &&
     blocksNewCheckout(current) &&
     !!current.billingStatus
+  // A plan paid by transfer does not renew itself; another period can be bought in its last days (2026-12-17).
+  const renewsByTransfer = isPaid && !viaStripe && canTransfer
+  const renewalOpen = renewsByTransfer && isRenewalOpen(current?.expiresAt)
   const tierName = t(tierNames[tier])
 
   return (
@@ -390,8 +397,13 @@ export function BillingPage() {
             }
             isRetrying={subscription.isFetching}
             onExtend={
-              isPaid && !viaStripe && canTransfer
+              renewalOpen
                 ? () => openCheckout(currentTier as PaidTier, "transfer")
+                : null
+            }
+            renewalOpensOn={
+              renewsByTransfer && !renewalOpen && current?.expiresAt
+                ? renewalOpensAt(current.expiresAt).toISOString()
                 : null
             }
             onManage={canSubscribe && current?.canManageBilling ? portal : null}
@@ -460,7 +472,11 @@ export function BillingPage() {
               ).replace("{plan}", tierName)}
             </DialogTitle>
             <DialogDescription>
-              {t("billing.checkoutDescription")}
+              {t(
+                isPaid && tier === currentTier
+                  ? "billing.extendDescription"
+                  : "billing.checkoutDescription"
+              )}
             </DialogDescription>
           </DialogHeader>
           <PlanCheckout
