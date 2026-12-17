@@ -1987,6 +1987,22 @@ export const ko: Record<MessageKey, string> = {
   "agents.fileStatusIndexed": "채팅에서 사용 가능",
   "agents.fileStatusFailed": "인덱싱 실패",
   "agents.fileStatusDeleted": "삭제됨",
+  "agents.fileFailure.upload":
+    "Microsoft Foundry가 파일을 받지 않았습니다. 관리자가 Foundry 접근 권한을 확인한 뒤 파일을 다시 업로드하세요.",
+  "agents.fileFailure.indexing":
+    "Foundry가 파일 내용을 읽지 못했습니다. 파일을 확인한 뒤 다시 업로드하세요.",
+  "agents.fileFailure.timeout":
+    "인덱싱이 너무 오래 걸렸습니다. 파일을 다시 업로드하세요.",
+  "agents.fileFailure.notConfigured":
+    "Microsoft Foundry 연결이 설정되지 않았습니다. 관리자에게 문의하세요.",
+  "agents.fileFailure.storeNotReady":
+    "에이전트의 지식 저장소가 아직 준비되지 않았습니다. 몇 분 후 다시 시도하세요.",
+  "agents.fileFailure.unsupportedAgent":
+    "이 유형의 에이전트는 지식 파일을 사용하지 않습니다.",
+  "agents.fileFailure.fileMissing":
+    "저장된 파일을 찾을 수 없습니다. 파일을 다시 업로드하세요.",
+  "agents.fileFailure.unknown":
+    "파일을 인덱싱하지 못했습니다. 파일을 제거한 뒤 다시 업로드하세요.",
   "agents.viewFile": "파일 보기",
   "agents.renameFile": "파일 이름 변경",
   "agents.deleteFile": "파일 제거",

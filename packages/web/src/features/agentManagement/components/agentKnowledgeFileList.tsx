@@ -25,6 +25,24 @@ const statusLabels: Record<AgentKnowledgeFileStatus, MessageKey> = {
   [AgentKnowledgeFileStatus.Deleted]: "agents.fileStatusDeleted",
 }
 
+// Core keeps a stable code in errorMessage when indexing fails (KnowledgeIngestionFailures); any other value,
+// including the text older Core versions stored, gets the general message.
+const failureMessages: Readonly<Record<string, MessageKey>> = {
+  ProviderFileUploadFailed: "agents.fileFailure.upload",
+  ProviderFileIndexingFailed: "agents.fileFailure.indexing",
+  ProviderFileIndexingTimeout: "agents.fileFailure.timeout",
+  ProviderNotConfigured: "agents.fileFailure.notConfigured",
+  KnowledgeStoreNotReady: "agents.fileFailure.storeNotReady",
+  UnsupportedAgent: "agents.fileFailure.unsupportedAgent",
+  StoredFileMissing: "agents.fileFailure.fileMissing",
+}
+
+function failureMessage(errorMessage: string | null | undefined): MessageKey {
+  return errorMessage && Object.hasOwn(failureMessages, errorMessage)
+    ? failureMessages[errorMessage]
+    : "agents.fileFailure.unknown"
+}
+
 type AgentKnowledgeFileListProps = {
   agentId: AgentId
   files: readonly AgentKnowledgeFileResponse[]
@@ -96,7 +114,7 @@ export function AgentKnowledgeFileList({
                       </p>
                       {file.status === AgentKnowledgeFileStatus.Failed ? (
                         <p className="mt-1 text-[11px] text-destructive">
-                          {t("agents.fileUploadFailed")}
+                          {t(failureMessage(file.errorMessage))}
                         </p>
                       ) : null}
                     </div>
