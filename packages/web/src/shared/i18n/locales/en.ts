@@ -1588,6 +1588,16 @@ export const en = {
   "inbox.author.agent": "Agent",
   "inbox.author.staff": "Colleague",
   "inbox.failed": "Not delivered",
+  "inbox.failure.token":
+    "the channel's connection is no longer valid (its token changed or expired); reconnect the channel",
+  "inbox.failure.blocked":
+    "the customer blocked this channel or does not accept its messages",
+  "inbox.failure.rateLimited":
+    "sent too fast and briefly blocked; try again in a few minutes",
+  "inbox.failure.window":
+    "more than 24 hours since the customer's last message; Messenger no longer allows a reply",
+  "inbox.failure.network": "the platform could not be reached; try again later",
+  "inbox.failure.rejected": "the platform refused the message",
   "inbox.attachment": "[The customer sent a file or sticker]",
   "inbox.handoff.agentAsked": "The agent asked for a person",
   "inbox.handoff.empty": "The agent gave no answer",
@@ -3560,6 +3570,12 @@ export const en = {
   "billing.scheduledChange": "Switches to {plan} on {date}.",
   "billing.extendPlan": "Extend",
   "billing.extendPlanTitle": "Extend {plan}",
+  "billing.extendHint":
+    "This plan does not renew itself. Extending buys one more period: the new time starts after {date}, so you lose no days.",
+  "billing.renewLaterHint":
+    "This plan is a one-time payment and does not renew itself. From {date} (7 days before it ends), an Extend button appears here to buy one more period; the new time starts after the current end date.",
+  "billing.extendDescription":
+    "Buy one more period of your current plan. The new time starts after the current end date, so you lose no days.",
   "billing.paidManually": "Set by an administrator",
   "billing.usage.title": "Usage",
   "billing.usage.hint":

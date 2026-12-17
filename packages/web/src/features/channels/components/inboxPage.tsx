@@ -36,6 +36,7 @@ import {
   type Conversation,
   type InboxFilter,
 } from "@trungpq15/lumora-core-web/features/channels/model/channelContracts"
+import { deliveryFailureKey } from "@trungpq15/lumora-core-web/features/channels/model/deliveryFailure"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { PageHeading } from "@trungpq15/lumora-core-web/shared/components/pageHeading"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
@@ -497,6 +498,8 @@ function MessageBubble({ message }: Readonly<{ message: ChannelMessage }>) {
       </p>
     )
   const fromCustomer = message.author === "Customer"
+  const failureKey =
+    message.delivery === "Failed" ? deliveryFailureKey(message.error) : null
   const author =
     message.author === "Customer"
       ? t("inbox.author.customer")
@@ -529,8 +532,15 @@ function MessageBubble({ message }: Readonly<{ message: ChannelMessage }>) {
           {messageText(message.kind, message.text, t)}
         </p>
         {message.delivery === "Failed" ? (
-          <p className="text-right text-[11px] text-destructive">
+          <p
+            className="text-right text-[11px] leading-4 text-destructive"
+            title={message.error ?? undefined}
+          >
             {t("inbox.failed")}
+            {failureKey ? ` · ${t(failureKey)}` : null}
+            {message.error ? (
+              <span className="text-muted-foreground"> ({message.error})</span>
+            ) : null}
           </p>
         ) : null}
       </div>

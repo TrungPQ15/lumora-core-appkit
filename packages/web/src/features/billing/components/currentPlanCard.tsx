@@ -38,8 +38,10 @@ type CurrentPlanCardProps = Readonly<{
   /** Opens the Stripe portal; null when the account has no Stripe subscription or may not manage it. */
   onManage: (() => void) | null
   isRedirectingToPortal: boolean
-  /** Buys another period of the current plan by bank transfer; null when not offered. */
+  /** Buys another period of the current plan by bank transfer; null when not offered (yet). */
   onExtend: (() => void) | null
+  /** When a plan paid by transfer can be renewed, if that is still ahead; null otherwise. */
+  renewalOpensOn?: string | null
 }>
 
 /** The plan in force: its name, period, status, the next date, how it is paid, and what to do with it. */
@@ -52,6 +54,7 @@ export function CurrentPlanCard({
   onManage,
   isRedirectingToPortal,
   onExtend,
+  renewalOpensOn = null,
 }: CurrentPlanCardProps) {
   const { locale, t } = useLocale()
   const date = (value: string) =>
@@ -188,6 +191,22 @@ export function CurrentPlanCard({
           {onManage ? (
             <p className="text-xs leading-5 text-muted-foreground">
               {t("billing.manageHint")}
+            </p>
+          ) : null}
+          {onExtend && subscription.expiresAt ? (
+            <p className="text-xs leading-5 text-muted-foreground">
+              {t("billing.extendHint").replace(
+                "{date}",
+                date(subscription.expiresAt)
+              )}
+            </p>
+          ) : null}
+          {!onExtend && renewalOpensOn ? (
+            <p className="text-xs leading-5 text-muted-foreground">
+              {t("billing.renewLaterHint").replace(
+                "{date}",
+                date(renewalOpensOn)
+              )}
             </p>
           ) : null}
         </>
