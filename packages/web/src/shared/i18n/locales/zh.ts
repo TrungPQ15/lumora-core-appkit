@@ -1499,6 +1499,13 @@ export const zh: Record<MessageKey, string> = {
   "inbox.author.agent": "智能体",
   "inbox.author.staff": "同事",
   "inbox.failed": "未送达",
+  "inbox.failure.token": "渠道连接已失效（令牌已更改或过期），请重新连接渠道",
+  "inbox.failure.blocked": "客户已屏蔽此渠道或不接收其消息",
+  "inbox.failure.rateLimited": "发送过快被暂时限制，请几分钟后重试",
+  "inbox.failure.window":
+    "距客户最后一条消息已超过 24 小时，Messenger 不再允许回复",
+  "inbox.failure.network": "无法连接到平台，请稍后重试",
+  "inbox.failure.rejected": "平台拒绝了此消息",
   "inbox.attachment": "[客户发送了文件或贴纸]",
   "inbox.handoff.agentAsked": "智能体请求人工",
   "inbox.handoff.empty": "智能体没有给出回答",
@@ -3325,6 +3332,12 @@ export const zh: Record<MessageKey, string> = {
   "billing.scheduledChange": "将于 {date} 切换到 {plan}。",
   "billing.extendPlan": "续期",
   "billing.extendPlanTitle": "续期 {plan}",
+  "billing.extendHint":
+    "此套餐不会自动续期。续期即再购买一个周期：新时间从 {date} 之后开始计算，不会浪费任何天数。",
+  "billing.renewLaterHint":
+    "此套餐为一次性付款，不会自动续期。从 {date}（到期前 7 天）起，这里会出现续期按钮，可再购买一个周期；新时间从当前到期日之后开始计算。",
+  "billing.extendDescription":
+    "为当前套餐再购买一个周期。新时间从当前到期日之后开始计算，不会浪费任何天数。",
   "billing.paidManually": "由管理员设置",
   "billing.usage.title": "用量",
   "billing.usage.hint":
