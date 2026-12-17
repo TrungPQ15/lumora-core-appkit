@@ -1992,6 +1992,22 @@ export const en = {
   "agents.fileStatusIndexed": "Ready for chat",
   "agents.fileStatusFailed": "Indexing failed",
   "agents.fileStatusDeleted": "Deleted",
+  "agents.fileFailure.upload":
+    "Microsoft Foundry did not accept the file. An administrator needs to check Foundry's access, then upload the file again.",
+  "agents.fileFailure.indexing":
+    "Foundry could not read the file's content. Check the file, then upload it again.",
+  "agents.fileFailure.timeout":
+    "Indexing took too long. Upload the file again.",
+  "agents.fileFailure.notConfigured":
+    "The Microsoft Foundry connection is not configured. Contact your administrator.",
+  "agents.fileFailure.storeNotReady":
+    "The agent's knowledge store is not ready yet. Try again in a few minutes.",
+  "agents.fileFailure.unsupportedAgent":
+    "This kind of agent does not use knowledge files.",
+  "agents.fileFailure.fileMissing":
+    "The stored copy of the file was not found. Upload the file again.",
+  "agents.fileFailure.unknown":
+    "The file could not be indexed. Remove it, then upload it again.",
   "agents.viewFile": "View file",
   "agents.renameFile": "Rename file",
   "agents.deleteFile": "Remove file",

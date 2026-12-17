@@ -1872,6 +1872,18 @@ export const zh: Record<MessageKey, string> = {
   "agents.fileStatusIndexed": "可用于聊天",
   "agents.fileStatusFailed": "索引失败",
   "agents.fileStatusDeleted": "已删除",
+  "agents.fileFailure.upload":
+    "Microsoft Foundry 未接受该文件。请管理员检查 Foundry 的访问权限，然后重新上传文件。",
+  "agents.fileFailure.indexing":
+    "Foundry 无法读取文件内容。请检查文件后重新上传。",
+  "agents.fileFailure.timeout": "索引耗时过长。请重新上传文件。",
+  "agents.fileFailure.notConfigured":
+    "尚未配置 Microsoft Foundry 连接。请联系管理员。",
+  "agents.fileFailure.storeNotReady":
+    "智能体的知识库尚未就绪。请几分钟后重试。",
+  "agents.fileFailure.unsupportedAgent": "此类智能体不使用知识文件。",
+  "agents.fileFailure.fileMissing": "找不到已存储的文件。请重新上传文件。",
+  "agents.fileFailure.unknown": "无法为文件建立索引。请移除文件后重新上传。",
   "agents.viewFile": "查看文件",
   "agents.renameFile": "重命名文件",
   "agents.deleteFile": "移除文件",
