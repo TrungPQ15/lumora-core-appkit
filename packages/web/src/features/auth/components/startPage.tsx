@@ -5,13 +5,19 @@ import { useRouter } from "next/navigation"
 import { useCurrentProfileQuery } from "@trungpq15/lumora-core-web/features/auth/api/authApi"
 import { startAuthSession } from "@trungpq15/lumora-core-web/features/auth/model/authSession"
 import { isMaintenanceError } from "@trungpq15/lumora-core-web/shared/api/maintenance"
+import { DocumentTitle } from "@trungpq15/lumora-core-web/shared/components/documentTitle"
 import { SplashScreen } from "@trungpq15/lumora-core-web/shared/components/splashScreen"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 
 /** The front door's splash on its own: the fallback of the Suspense boundary a product puts around <StartPage>. */
 export function StartSplash() {
   const { t } = useLocale()
-  return <SplashScreen label={t("common.loading")} />
+  return (
+    <>
+      <DocumentTitle site={t("brand.name")} />
+      <SplashScreen label={t("common.loading")} />
+    </>
+  )
 }
 
 /**

@@ -421,6 +421,11 @@ export const en = {
   "dashboard.noDataAccess":
     "Your role does not grant access to data summaries. Use the available shortcuts.",
   "brand.name": "Lumora",
+  "auth.pageTitle.login": "Sign in",
+  "auth.pageTitle.register": "Sign up",
+  "auth.pageTitle.forgotPassword": "Forgot password",
+  "auth.pageTitle.verifyEmail": "Verify email",
+  "auth.pageTitle.acceptInvitation": "Accept invitation",
   "nav.billing": "Billing",
   "billing.subtitle": "Your Premium subscription, renewal and payment method.",
   "billing.currentPlan": "Current plan",

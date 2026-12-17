@@ -3,6 +3,7 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { FileQuestion, ShieldX, Wrench } from "lucide-react"
+import { DocumentTitle } from "@trungpq15/lumora-core-web/shared/components/documentTitle"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import type { MessageKey } from "@trungpq15/lumora-core-web/shared/i18n"
 import { StatusPageKind } from "./statusPageKind"
@@ -48,6 +49,10 @@ export function StatusPage({
 
   return (
     <Container className="grid min-h-svh place-items-center bg-background px-6 py-16">
+      {/* Embedded inside the workspace, the shell already titles the tab. */}
+      {embedded ? null : (
+        <DocumentTitle page={t(content.title)} site={t("brand.name")} />
+      )}
       <section className="w-full max-w-lg rounded-lg border border-border bg-card p-8 text-center shadow-sm sm:p-10">
         <span className="mx-auto grid size-14 place-items-center rounded-xl bg-muted text-primary">
           <Icon aria-hidden="true" className="size-7" />

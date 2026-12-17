@@ -423,6 +423,11 @@ export const ko: Record<MessageKey, string> = {
   "dashboard.noDataAccess":
     "역할에 데이터 요약 접근 권한이 없습니다. 사용 가능한 바로가기를 이용하세요.",
   "brand.name": "Lumora",
+  "auth.pageTitle.login": "로그인",
+  "auth.pageTitle.register": "회원가입",
+  "auth.pageTitle.forgotPassword": "비밀번호 찾기",
+  "auth.pageTitle.verifyEmail": "이메일 인증",
+  "auth.pageTitle.acceptInvitation": "초대 수락",
   "nav.billing": "결제",
   "billing.subtitle": "Premium 구독, 갱신 및 결제 수단을 확인하세요.",
   "billing.currentPlan": "현재 플랜",
