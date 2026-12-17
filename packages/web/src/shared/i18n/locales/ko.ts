@@ -1585,6 +1585,16 @@ export const ko: Record<MessageKey, string> = {
   "inbox.author.agent": "에이전트",
   "inbox.author.staff": "동료",
   "inbox.failed": "전송 실패",
+  "inbox.failure.token":
+    "채널 연결이 더 이상 유효하지 않습니다(토큰 변경 또는 만료). 채널을 다시 연결하세요",
+  "inbox.failure.blocked": "고객이 이 채널을 차단했거나 메시지를 받지 않습니다",
+  "inbox.failure.rateLimited":
+    "너무 빠르게 보내 잠시 차단되었습니다. 몇 분 후 다시 시도하세요",
+  "inbox.failure.window":
+    "고객의 마지막 메시지 후 24시간이 지나 Messenger에서 더 이상 답장할 수 없습니다",
+  "inbox.failure.network":
+    "플랫폼에 연결할 수 없습니다. 나중에 다시 시도하세요",
+  "inbox.failure.rejected": "플랫폼이 메시지를 거부했습니다",
   "inbox.attachment": "[고객이 파일 또는 스티커를 보냈습니다]",
   "inbox.handoff.agentAsked": "에이전트가 상담원을 요청했습니다",
   "inbox.handoff.empty": "에이전트가 답하지 않았습니다",
@@ -3539,6 +3549,12 @@ export const ko: Record<MessageKey, string> = {
   "billing.scheduledChange": "{date}에 {plan}(으)로 전환됩니다.",
   "billing.extendPlan": "연장",
   "billing.extendPlanTitle": "{plan} 연장",
+  "billing.extendHint":
+    "이 플랜은 자동으로 갱신되지 않습니다. 연장하면 한 기간을 더 구매하며, 새 기간은 {date} 이후에 시작되므로 남은 날이 사라지지 않습니다.",
+  "billing.renewLaterHint":
+    "이 플랜은 일회성 결제이며 자동으로 갱신되지 않습니다. {date}(종료 7일 전)부터 여기에 연장 버튼이 표시되어 한 기간을 더 구매할 수 있습니다. 새 기간은 현재 종료일 이후에 시작됩니다.",
+  "billing.extendDescription":
+    "현재 플랜을 한 기간 더 구매합니다. 새 기간은 현재 종료일 이후에 시작되므로 남은 날이 사라지지 않습니다.",
   "billing.paidManually": "관리자가 설정",
   "billing.usage.title": "사용량",
   "billing.usage.hint":

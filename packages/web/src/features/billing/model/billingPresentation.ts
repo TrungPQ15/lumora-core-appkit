@@ -61,3 +61,22 @@ export function receiptShortfall(
     ? Math.max(receipt.payment.expectedAmount - receipt.amount, 0)
     : 0
 }
+
+/** Days before the end of a plan paid by transfer when another period can be bought (2026-12-17). */
+export const RENEWAL_WINDOW_DAYS = 7
+
+const dayMs = 24 * 60 * 60 * 1000
+
+/** When renewing a plan that ends at `expiresAt` becomes possible: {@link RENEWAL_WINDOW_DAYS} days before. */
+export function renewalOpensAt(expiresAt: string): Date {
+  return new Date(new Date(expiresAt).getTime() - RENEWAL_WINDOW_DAYS * dayMs)
+}
+
+/** Whether a plan ending at `expiresAt` is in its last {@link RENEWAL_WINDOW_DAYS} days (or has no end date). */
+export function isRenewalOpen(
+  expiresAt: string | null | undefined,
+  now: Date = new Date()
+): boolean {
+  if (!expiresAt) return true
+  return now.getTime() >= renewalOpensAt(expiresAt).getTime()
+}
