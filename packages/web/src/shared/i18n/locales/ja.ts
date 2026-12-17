@@ -2006,6 +2006,22 @@ export const ja: Record<MessageKey, string> = {
   "agents.fileStatusIndexed": "チャットで利用可能",
   "agents.fileStatusFailed": "インデックス作成に失敗",
   "agents.fileStatusDeleted": "削除済み",
+  "agents.fileFailure.upload":
+    "Microsoft Foundry がファイルを受け付けませんでした。管理者が Foundry のアクセス権を確認してから、もう一度アップロードしてください。",
+  "agents.fileFailure.indexing":
+    "Foundry がファイルの内容を読み取れませんでした。ファイルを確認して、もう一度アップロードしてください。",
+  "agents.fileFailure.timeout":
+    "インデックス作成に時間がかかりすぎました。もう一度アップロードしてください。",
+  "agents.fileFailure.notConfigured":
+    "Microsoft Foundry への接続が設定されていません。管理者に連絡してください。",
+  "agents.fileFailure.storeNotReady":
+    "エージェントのナレッジストアの準備ができていません。数分後にもう一度お試しください。",
+  "agents.fileFailure.unsupportedAgent":
+    "この種類のエージェントはナレッジファイルを使用しません。",
+  "agents.fileFailure.fileMissing":
+    "保存されたファイルが見つかりません。もう一度アップロードしてください。",
+  "agents.fileFailure.unknown":
+    "ファイルのインデックスを作成できませんでした。ファイルを削除して、もう一度アップロードしてください。",
   "agents.viewFile": "ファイルを表示",
   "agents.renameFile": "ファイル名を変更",
   "agents.deleteFile": "ファイルを削除",
