@@ -2,12 +2,24 @@
 
 import type { ReactNode } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Check } from "lucide-react"
+import { useHostTenantDisplayName } from "@trungpq15/lumora-core-web/features/tenantManagement/hooks/useTenantDisplayName"
+import { DocumentTitle } from "@trungpq15/lumora-core-web/shared/components/documentTitle"
 import { LumoraMark } from "@trungpq15/lumora-core-web/shared/components/lumoraMark"
 import { LocaleSwitcher } from "@trungpq15/lumora-core-web/shared/components/localeSwitcher"
 import { ThemeSwitcher } from "@trungpq15/lumora-core-web/shared/components/themeSwitcher"
 import type { MessageKey } from "@trungpq15/lumora-core-web/shared/i18n"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
+
+// The tab title of each page this frame wraps, by its route.
+const pageTitles: Readonly<Record<string, MessageKey>> = {
+  "/login": "auth.pageTitle.login",
+  "/register": "auth.pageTitle.register",
+  "/forgot-password": "auth.pageTitle.forgotPassword",
+  "/verify-email": "auth.pageTitle.verifyEmail",
+  "/accept-invitation": "auth.pageTitle.acceptInvitation",
+}
 
 const highlights: readonly MessageKey[] = [
   "auth.side.point1",
@@ -42,9 +54,16 @@ function BrandMark({ inverted = false }: Readonly<{ inverted?: boolean }>) {
  */
 export function AuthFrame({ children }: Readonly<{ children: ReactNode }>) {
   const { t } = useLocale()
+  const pathname = usePathname()
+  // Before sign-in the tab names the tenant this host belongs to; a host mapped to no tenant shows the brand.
+  const tenantName = useHostTenantDisplayName()
+  const pageTitle = Object.hasOwn(pageTitles, pathname)
+    ? t(pageTitles[pathname])
+    : undefined
 
   return (
     <main className="grid min-h-svh bg-background lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <DocumentTitle page={pageTitle} site={tenantName ?? t("brand.name")} />
       <aside className="relative hidden overflow-hidden bg-primary text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-10 xl:p-12">
         {/* Soft light shapes in the brand colour only; no imagery to keep the form the focus. */}
         <span

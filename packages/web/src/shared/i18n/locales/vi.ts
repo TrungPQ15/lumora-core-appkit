@@ -424,6 +424,11 @@ export const vi: Record<MessageKey, string> = {
   "dashboard.noDataAccess":
     "Vai trò của bạn chưa có quyền xem dữ liệu tổng hợp. Hãy dùng các lối tắt được cấp quyền.",
   "brand.name": "Lumora",
+  "auth.pageTitle.login": "Đăng nhập",
+  "auth.pageTitle.register": "Đăng ký",
+  "auth.pageTitle.forgotPassword": "Quên mật khẩu",
+  "auth.pageTitle.verifyEmail": "Xác minh email",
+  "auth.pageTitle.acceptInvitation": "Nhận lời mời",
   "nav.billing": "Thanh toán",
   "billing.subtitle": "Gói Premium, gia hạn và phương thức thanh toán của bạn.",
   "billing.currentPlan": "Gói hiện tại",
