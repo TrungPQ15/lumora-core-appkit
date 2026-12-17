@@ -1991,6 +1991,22 @@ export const vi: Record<MessageKey, string> = {
   "agents.fileStatusIndexed": "Sẵn sàng chat",
   "agents.fileStatusFailed": "Lập chỉ mục thất bại",
   "agents.fileStatusDeleted": "Đã xóa",
+  "agents.fileFailure.upload":
+    "Microsoft Foundry không nhận tệp. Quản trị viên cần kiểm tra quyền truy cập của Foundry, rồi tải tệp lên lại.",
+  "agents.fileFailure.indexing":
+    "Foundry không đọc được nội dung tệp. Hãy kiểm tra tệp rồi tải lên lại.",
+  "agents.fileFailure.timeout":
+    "Lập chỉ mục mất quá nhiều thời gian. Hãy tải tệp lên lại.",
+  "agents.fileFailure.notConfigured":
+    "Kết nối Microsoft Foundry chưa được cấu hình. Hãy liên hệ quản trị viên.",
+  "agents.fileFailure.storeNotReady":
+    "Kho kiến thức của agent chưa sẵn sàng. Hãy thử lại sau ít phút.",
+  "agents.fileFailure.unsupportedAgent":
+    "Loại agent này không dùng tệp kiến thức.",
+  "agents.fileFailure.fileMissing":
+    "Không tìm thấy bản lưu của tệp. Hãy tải tệp lên lại.",
+  "agents.fileFailure.unknown":
+    "Không lập chỉ mục được tệp. Hãy gỡ tệp rồi tải lên lại.",
   "agents.viewFile": "Xem tệp",
   "agents.renameFile": "Đổi tên tệp",
   "agents.deleteFile": "Gỡ tệp",
