@@ -432,6 +432,11 @@ export const ja: Record<MessageKey, string> = {
   "dashboard.noDataAccess":
     "データ概要の閲覧権限がありません。利用可能なショートカットをご利用ください。",
   "brand.name": "Lumora",
+  "auth.pageTitle.login": "ログイン",
+  "auth.pageTitle.register": "新規登録",
+  "auth.pageTitle.forgotPassword": "パスワードをお忘れの場合",
+  "auth.pageTitle.verifyEmail": "メールアドレスの確認",
+  "auth.pageTitle.acceptInvitation": "招待を承諾",
   "nav.billing": "お支払い",
   "billing.subtitle": "Premium サブスクリプション、更新、支払い方法。",
   "billing.currentPlan": "現在のプラン",

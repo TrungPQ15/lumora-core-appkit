@@ -403,6 +403,11 @@ export const zh: Record<MessageKey, string> = {
   "dashboard.noDataAccess":
     "您的角色没有查看数据摘要的权限。请使用可用的快捷入口。",
   "brand.name": "Lumora",
+  "auth.pageTitle.login": "登录",
+  "auth.pageTitle.register": "注册",
+  "auth.pageTitle.forgotPassword": "忘记密码",
+  "auth.pageTitle.verifyEmail": "验证邮箱",
+  "auth.pageTitle.acceptInvitation": "接受邀请",
   "nav.billing": "账单",
   "billing.subtitle": "你的 Premium 订阅、续订和付款方式。",
   "billing.currentPlan": "当前套餐",
