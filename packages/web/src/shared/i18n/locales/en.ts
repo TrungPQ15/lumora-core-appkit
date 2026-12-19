@@ -745,6 +745,10 @@ export const en = {
   "users.rolesSaveFailed": "We could not save this user's roles.",
   "users.platformRoles": "Platform roles (whole account)",
   "users.tenantRoles": "Roles in this workspace",
+  "users.roleAboveYou":
+    "This role has permissions you don't have, so you can't give or take it.",
+  "users.personAboveYou":
+    "This person has permissions you don't have, so you can only view their roles.",
   "users.invite": "Invite user",
   "users.name": "Name",
   "users.lastActive": "Last active",
@@ -776,6 +780,8 @@ export const en = {
   "permissions.deleted": "Role deleted.",
   "permissions.deleteFailed": "We could not delete this role.",
   "permissions.readOnly": "Read-only",
+  "permissions.notHeld":
+    "You don't have this permission, so you can't give it to a role.",
   "permissions.platformRoleHelp":
     "Applies to the whole account in every workspace and takes only platform permissions. Leave unchecked for a role of this workspace.",
   "permissions.platformRole": "Platform role",
@@ -3845,6 +3851,9 @@ export const en = {
   "audit.subject.ontologyActionProposal": "Action proposal",
   "audit.subject.ontologyActionLogEntry": "Action log entry",
   "audit.subject.platform": "Platform",
+  "audit.subject.rolePermission": "Role permissions",
+  "audit.subject.userRole": "User role",
+  "audit.subject.role": "Role",
   "audit.verb.created": "created",
   "audit.verb.updated": "updated",
   "audit.verb.deleted": "deleted",
@@ -3882,6 +3891,8 @@ export const en = {
   "audit.verb.queued": "queued",
   "audit.verb.upserted": "saved",
   "audit.verb.moved": "moved",
+  "audit.verb.deactivated": "turned off",
+  "audit.verb.activated": "turned on",
   "audit.whole.platformSystemEvent": "Platform event",
   "audit.whole.manualGrant": "Plan granted manually",
   "agents.inUse": "In use",

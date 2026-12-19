@@ -749,6 +749,10 @@ export const vi: Record<MessageKey, string> = {
   "users.rolesSaveFailed": "Không thể lưu vai trò của người dùng này.",
   "users.platformRoles": "Vai trò nền tảng (cả tài khoản)",
   "users.tenantRoles": "Vai trò trong workspace này",
+  "users.roleAboveYou":
+    "Vai trò này có quyền mà bạn không có, nên bạn không gán hay gỡ được.",
+  "users.personAboveYou":
+    "Người này có quyền mà bạn không có, nên bạn chỉ xem được vai trò của họ.",
   "users.invite": "Mời người dùng",
   "users.name": "Tên",
   "users.lastActive": "Hoạt động gần nhất",
@@ -780,6 +784,8 @@ export const vi: Record<MessageKey, string> = {
   "permissions.deleted": "Đã xóa vai trò.",
   "permissions.deleteFailed": "Không thể xóa vai trò này.",
   "permissions.readOnly": "Chỉ đọc",
+  "permissions.notHeld":
+    "Bạn không có quyền này nên không cấp được cho vai trò.",
   "permissions.platformRoleHelp":
     "Áp dụng cho cả tài khoản ở mọi workspace và chỉ nhận quyền nền tảng. Bỏ chọn nếu đây là vai trò của workspace này.",
   "permissions.platformRole": "Vai trò nền tảng",
@@ -3840,6 +3846,9 @@ export const vi: Record<MessageKey, string> = {
   "audit.subject.ontologyActionProposal": "đề xuất thao tác",
   "audit.subject.ontologyActionLogEntry": "nhật ký thao tác",
   "audit.subject.platform": "nền tảng",
+  "audit.subject.rolePermission": "quyền của vai trò",
+  "audit.subject.userRole": "vai trò của người dùng",
+  "audit.subject.role": "vai trò",
   "audit.verb.created": "Đã tạo",
   "audit.verb.updated": "Đã cập nhật",
   "audit.verb.deleted": "Đã xoá",
@@ -3877,6 +3886,8 @@ export const vi: Record<MessageKey, string> = {
   "audit.verb.queued": "Đã xếp hàng",
   "audit.verb.upserted": "Đã lưu",
   "audit.verb.moved": "Đã chuyển",
+  "audit.verb.deactivated": "Đã tắt",
+  "audit.verb.activated": "Đã bật",
   "audit.whole.platformSystemEvent": "Sự kiện hệ thống",
   "audit.whole.manualGrant": "Cấp gói thủ công",
   "agents.inUse": "Đang dùng",

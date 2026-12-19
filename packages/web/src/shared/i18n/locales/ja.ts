@@ -756,6 +756,10 @@ export const ja: Record<MessageKey, string> = {
   "users.rolesSaveFailed": "このユーザーのロールを保存できませんでした。",
   "users.platformRoles": "プラットフォームロール（アカウント全体）",
   "users.tenantRoles": "このワークスペースのロール",
+  "users.roleAboveYou":
+    "このロールにはあなたにない権限があるため、付与も解除もできません。",
+  "users.personAboveYou":
+    "この人はあなたにない権限を持っているため、ロールは表示のみできます。",
   "users.invite": "ユーザーを招待",
   "users.name": "名前",
   "users.lastActive": "最終アクセス",
@@ -786,6 +790,8 @@ export const ja: Record<MessageKey, string> = {
   "permissions.deleted": "ロールを削除しました。",
   "permissions.deleteFailed": "このロールを削除できませんでした。",
   "permissions.readOnly": "読み取り専用",
+  "permissions.notHeld":
+    "あなたはこの権限を持っていないため、ロールに付与できません。",
   "permissions.platformRoleHelp":
     "すべてのワークスペースでアカウント全体に適用され、プラットフォーム権限のみを持ちます。このワークスペースのロールにする場合はチェックしないでください。",
   "permissions.platformRole": "プラットフォームロール",
@@ -3861,6 +3867,9 @@ export const ja: Record<MessageKey, string> = {
   "audit.subject.ontologyActionProposal": "アクションの提案",
   "audit.subject.ontologyActionLogEntry": "アクションの記録",
   "audit.subject.platform": "プラットフォーム",
+  "audit.subject.rolePermission": "ロールの権限",
+  "audit.subject.userRole": "ユーザーのロール",
+  "audit.subject.role": "ロール",
   "audit.verb.created": "作成",
   "audit.verb.updated": "更新",
   "audit.verb.deleted": "削除",
@@ -3898,6 +3907,8 @@ export const ja: Record<MessageKey, string> = {
   "audit.verb.queued": "キューに追加",
   "audit.verb.upserted": "保存",
   "audit.verb.moved": "移動",
+  "audit.verb.deactivated": "無効化",
+  "audit.verb.activated": "有効化",
   "audit.whole.platformSystemEvent": "システムイベント",
   "audit.whole.manualGrant": "プランを手動で付与",
   "agents.inUse": "使用中",

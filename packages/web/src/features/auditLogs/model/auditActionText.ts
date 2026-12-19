@@ -60,6 +60,9 @@ const subjects = {
   OntologyActionProposal: "audit.subject.ontologyActionProposal",
   OntologyActionLogEntry: "audit.subject.ontologyActionLogEntry",
   Platform: "audit.subject.platform",
+  Role: "audit.subject.role",
+  UserRole: "audit.subject.userRole",
+  RolePermissions: "audit.subject.rolePermission",
 } as const satisfies Record<string, MessageKey>
 
 const verbs = {
@@ -100,6 +103,8 @@ const verbs = {
   Queued: "audit.verb.queued",
   Upserted: "audit.verb.upserted",
   Moved: "audit.verb.moved",
+  Activated: "audit.verb.activated",
+  Deactivated: "audit.verb.deactivated",
 } as const satisfies Record<string, MessageKey>
 
 const wholes = {

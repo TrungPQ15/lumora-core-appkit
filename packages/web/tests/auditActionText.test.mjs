@@ -55,6 +55,21 @@ test("Core and product audit actions read as Vietnamese phrases", () => {
     "Đã chuyển thành viên phòng ban"
   )
   assert.equal(auditSubjectText("DepartmentMember", t), "Thành viên phòng ban")
+  // 2026-12-19 roles and who holds them
+  assert.equal(
+    auditActionText("UserRoleAssigned", t),
+    "Đã giao vai trò của người dùng"
+  )
+  assert.equal(
+    auditActionText("UserRoleRemoved", t),
+    "Đã gỡ vai trò của người dùng"
+  )
+  assert.equal(
+    auditActionText("RolePermissionsUpdated", t),
+    "Đã cập nhật quyền của vai trò"
+  )
+  assert.equal(auditActionText("RoleDeactivated", t), "Đã tắt vai trò")
+  assert.equal(auditActionText("RoleActivated", t), "Đã bật vai trò")
 })
 
 test("unknown actions stay readable and entity types start with a capital", () => {

@@ -745,6 +745,10 @@ export const ko: Record<MessageKey, string> = {
   "users.rolesSaveFailed": "이 사용자의 역할을 저장할 수 없습니다.",
   "users.platformRoles": "플랫폼 역할 (계정 전체)",
   "users.tenantRoles": "이 워크스페이스의 역할",
+  "users.roleAboveYou":
+    "이 역할에는 내가 없는 권한이 있어 부여하거나 해제할 수 없습니다.",
+  "users.personAboveYou":
+    "이 사람은 내가 없는 권한을 가지고 있어 역할을 보기만 할 수 있습니다.",
   "users.invite": "사용자 초대",
   "users.name": "이름",
   "users.lastActive": "최근 활동",
@@ -775,6 +779,7 @@ export const ko: Record<MessageKey, string> = {
   "permissions.deleted": "역할이 삭제되었습니다.",
   "permissions.deleteFailed": "이 역할을 삭제할 수 없습니다.",
   "permissions.readOnly": "읽기 전용",
+  "permissions.notHeld": "이 권한이 없어서 역할에 부여할 수 없습니다.",
   "permissions.platformRoleHelp":
     "모든 워크스페이스에서 계정 전체에 적용되며 플랫폼 권한만 가집니다. 이 워크스페이스의 역할이라면 선택하지 마세요.",
   "permissions.platformRole": "플랫폼 역할",
@@ -3821,6 +3826,9 @@ export const ko: Record<MessageKey, string> = {
   "audit.subject.ontologyActionProposal": "작업 제안",
   "audit.subject.ontologyActionLogEntry": "작업 기록",
   "audit.subject.platform": "플랫폼",
+  "audit.subject.rolePermission": "역할 권한",
+  "audit.subject.userRole": "사용자 역할",
+  "audit.subject.role": "역할",
   "audit.verb.created": "생성됨",
   "audit.verb.updated": "업데이트됨",
   "audit.verb.deleted": "삭제됨",
@@ -3858,6 +3866,8 @@ export const ko: Record<MessageKey, string> = {
   "audit.verb.queued": "대기열에 추가됨",
   "audit.verb.upserted": "저장됨",
   "audit.verb.moved": "이동됨",
+  "audit.verb.deactivated": "꺼짐",
+  "audit.verb.activated": "켜짐",
   "audit.whole.platformSystemEvent": "시스템 이벤트",
   "audit.whole.manualGrant": "요금제 수동 부여",
   "agents.inUse": "사용 중",
