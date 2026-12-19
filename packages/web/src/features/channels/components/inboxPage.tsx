@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Bot,
   CircleCheck,
+  FileX,
   Hand,
   Inbox,
   Search,
@@ -23,6 +24,12 @@ import {
   Textarea,
 } from "@trungpq15/lumora-core-web/components/controls"
 import {
+  ChatAttachmentComposer,
+  ChatAttachmentList,
+  ChatAttachmentPicker,
+  type ChatAttachmentDownloads,
+} from "@trungpq15/lumora-core-web/features/agentChat"
+import {
   useChangeConversationMutation,
   useGetConversationQuery,
   useListConversationsQuery,
@@ -32,11 +39,16 @@ import { ChannelIcon } from "@trungpq15/lumora-core-web/features/channels/compon
 import {
   inboxFilters,
   maxReplyLength,
+  type ChannelAttachment,
   type ChannelMessage,
   type Conversation,
   type InboxFilter,
 } from "@trungpq15/lumora-core-web/features/channels/model/channelContracts"
 import { deliveryFailureKey } from "@trungpq15/lumora-core-web/features/channels/model/deliveryFailure"
+import {
+  useInboxAttachmentDownloads,
+  useInboxAttachments,
+} from "@trungpq15/lumora-core-web/features/channels/hooks/useInboxAttachments"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { PageHeading } from "@trungpq15/lumora-core-web/shared/components/pageHeading"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
@@ -286,6 +298,8 @@ function ConversationView({
   const [change, changeState] = useChangeConversationMutation()
   const [text, setText] = useState("")
   const [error, setError] = useState<string | null>(null)
+  const drafts = useInboxAttachments(conversationId, setError)
+  const downloads = useInboxAttachmentDownloads(conversationId)
   const thread = useRef<HTMLDivElement>(null)
   const messages = detail.data?.messages ?? []
   const lastId = messages.at(-1)?.id
@@ -316,12 +330,23 @@ function ConversationView({
 
   const conversation = detail.data.conversation
   const busy = replyState.isLoading || changeState.isLoading
+  // Text, files, or both; never while a file is still uploading.
+  const canSend =
+    (text.trim().length > 0 || drafts.items.length > 0) &&
+    conversation.canReply &&
+    !busy &&
+    !drafts.busy
 
   async function send() {
     setError(null)
     try {
-      await reply({ conversationId, text: text.trim() }).unwrap()
+      await reply({
+        conversationId,
+        text: text.trim(),
+        attachmentIds: drafts.items.map((item) => item.id),
+      }).unwrap()
       setText("")
+      drafts.sent()
     } catch (failure: unknown) {
       setError(getApiErrorMessage(failure, t("inbox.sendFailed")))
     }
@@ -430,7 +455,11 @@ function ConversationView({
         ref={thread}
       >
         {messages.map((message) => (
-          <MessageBubble key={message.id} message={message} />
+          <MessageBubble
+            downloads={downloads}
+            key={message.id}
+            message={message}
+          />
         ))}
       </div>
 
@@ -438,7 +467,7 @@ function ConversationView({
         className="space-y-2 border-t border-border/70 p-3 sm:p-4"
         onSubmit={(event) => {
           event.preventDefault()
-          if (text.trim() && conversation.canReply) void send()
+          if (canSend) void send()
         }}
       >
         {!conversation.canReply ? (
@@ -446,6 +475,12 @@ function ConversationView({
             {t("inbox.windowClosed")}
           </p>
         ) : null}
+        <ChatAttachmentComposer
+          attachments={drafts.items}
+          disabled={busy}
+          onRemove={(id) => void drafts.discard(id)}
+          progress={drafts.progress}
+        />
         <Textarea
           aria-label={t("inbox.reply")}
           disabled={!conversation.canReply || busy}
@@ -454,7 +489,7 @@ function ConversationView({
           onKeyDown={(event) => {
             if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
               event.preventDefault()
-              if (text.trim() && conversation.canReply) void send()
+              if (canSend) void send()
             }
           }}
           placeholder={t("inbox.replyPlaceholder")}
@@ -467,15 +502,26 @@ function ConversationView({
           </p>
         ) : null}
         <div className="flex items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground">
-            {conversation.status === "Agent"
-              ? t("inbox.replyHint")
-              : fillMessage(t("inbox.lastCustomerMessage"), {
-                  time: formatRelativeTime(conversation.lastInboundAt, locale),
-                })}
-          </p>
+          <div className="flex min-w-0 items-center gap-2">
+            <ChatAttachmentPicker
+              compact
+              disabled={!conversation.canReply || busy || drafts.busy}
+              id={`inbox-files-${conversationId}`}
+              onAdd={(files) => void drafts.add(files)}
+            />
+            <p className="text-xs text-muted-foreground">
+              {conversation.status === "Agent"
+                ? t("inbox.replyHint")
+                : fillMessage(t("inbox.lastCustomerMessage"), {
+                    time: formatRelativeTime(
+                      conversation.lastInboundAt,
+                      locale
+                    ),
+                  })}
+            </p>
+          </div>
           <Button
-            disabled={!text.trim() || !conversation.canReply || busy}
+            disabled={!canSend}
             loading={replyState.isLoading}
             size="sm"
             type="submit"
@@ -489,7 +535,10 @@ function ConversationView({
   )
 }
 
-function MessageBubble({ message }: Readonly<{ message: ChannelMessage }>) {
+function MessageBubble({
+  message,
+  downloads,
+}: Readonly<{ message: ChannelMessage; downloads: ChatAttachmentDownloads }>) {
   const { t, locale } = useLocale()
   if (message.kind === "Note")
     return (
@@ -498,6 +547,9 @@ function MessageBubble({ message }: Readonly<{ message: ChannelMessage }>) {
       </p>
     )
   const fromCustomer = message.author === "Customer"
+  const files = message.attachments ?? []
+  const kept = files.filter((file) => file.status === "Ready")
+  const notKept = files.filter((file) => file.status !== "Ready")
   const failureKey =
     message.delivery === "Failed" ? deliveryFailureKey(message.error) : null
   const author =
@@ -519,18 +571,45 @@ function MessageBubble({ message }: Readonly<{ message: ChannelMessage }>) {
         >
           {author} · {formatRelativeTime(message.createdAt, locale)}
         </p>
-        <p
-          className={cn(
-            "rounded-lg px-3 py-2 text-sm leading-6 break-words whitespace-pre-wrap",
-            fromCustomer
-              ? "border border-border bg-card text-foreground"
-              : message.author === "Agent"
-                ? "bg-primary/10 text-foreground"
-                : "bg-primary text-primary-foreground"
-          )}
-        >
-          {messageText(message.kind, message.text, t)}
-        </p>
+        {/* A message with its files listed needs a bubble only for its words. */}
+        {!files.length || message.text.trim() ? (
+          <p
+            className={cn(
+              "rounded-lg px-3 py-2 text-sm leading-6 break-words whitespace-pre-wrap",
+              fromCustomer
+                ? "border border-border bg-card text-foreground"
+                : message.author === "Agent"
+                  ? "bg-primary/10 text-foreground"
+                  : "bg-primary text-primary-foreground"
+            )}
+          >
+            {files.length
+              ? message.text
+              : messageText(message.kind, message.text, t)}
+          </p>
+        ) : null}
+        {kept.length ? (
+          <ChatAttachmentList
+            attachments={kept}
+            downloads={downloads}
+            inlineImages
+          />
+        ) : null}
+        {notKept.map((file) => (
+          <p
+            className={cn(
+              "flex items-center gap-1.5 text-xs text-muted-foreground",
+              fromCustomer ? "justify-start" : "justify-end"
+            )}
+            key={file.id}
+          >
+            <FileX aria-hidden="true" className="size-3.5 shrink-0" />
+            <span className="max-w-48 truncate" title={file.fileName}>
+              {fileLabel(file, t)}
+            </span>
+            <span>· {t(`inbox.fileNotKept.${notKeptReason(file)}`)}</span>
+          </p>
+        ))}
         {message.delivery === "Failed" ? (
           <p
             className="text-right text-[11px] leading-4 text-destructive"
@@ -548,7 +627,23 @@ function MessageBubble({ message }: Readonly<{ message: ChannelMessage }>) {
   )
 }
 
-/** An attachment shows as such, with its caption when it has one. */
+// Files that were not kept are named by the server after their kind when the app gave no name.
+const fileKinds = ["photo", "file", "sticker", "video", "audio", "voice"] as const
+
+function fileLabel(file: ChannelAttachment, t: Translate): string {
+  const kind = fileKinds.find((item) => item === file.fileName)
+  return kind ? t(`inbox.fileKind.${kind}`) : file.fileName
+}
+
+function notKeptReason(
+  file: ChannelAttachment
+): "Unsupported" | "TooLarge" | "Failed" {
+  return file.status === "TooLarge" || file.status === "Failed"
+    ? file.status
+    : "Unsupported"
+}
+
+/** An attachment from before files were kept (2026-12-19) shows as such, with its caption when it has one. */
 function messageText(kind: ChannelMessage["kind"], text: string, t: Translate) {
   if (kind !== "Attachment") return text
   return text.trim()

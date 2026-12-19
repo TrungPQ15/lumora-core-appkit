@@ -50,6 +50,15 @@ export const apiEndpoints = {
     one: (conversationId: string) => `inbox/conversations/${conversationId}`,
     reply: (conversationId: string) =>
       `inbox/conversations/${conversationId}/reply`,
+    // A person's files for a reply, and links to every kept file (2026-12-19).
+    attachments: (conversationId: string) =>
+      `inbox/conversations/${conversationId}/attachments`,
+    attachment: (conversationId: string, attachmentId: string) =>
+      `inbox/conversations/${conversationId}/attachments/${attachmentId}`,
+    verifyAttachment: (conversationId: string, attachmentId: string) =>
+      `inbox/conversations/${conversationId}/attachments/${attachmentId}/verify`,
+    attachmentLink: (conversationId: string, attachmentId: string) =>
+      `inbox/conversations/${conversationId}/attachments/${attachmentId}/link`,
     takeOver: (conversationId: string) =>
       `inbox/conversations/${conversationId}/take-over`,
     returnToAgent: (conversationId: string) =>
