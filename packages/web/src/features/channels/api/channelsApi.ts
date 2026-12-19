@@ -12,6 +12,10 @@ import {
 } from "@trungpq15/lumora-core-web/shared/api/requestBuilders"
 import {
   agentChannelSchema,
+  attachmentLinkSchema,
+  attachmentUploadSchema,
+  channelAttachmentSchema,
+  type ChannelAttachment,
   channelSetupSchema,
   connectDescriptionSchema,
   connectLinkCreatedSchema,
@@ -183,11 +187,15 @@ export const channelsApi = baseApi.injectEndpoints({
     }),
     replyToConversation: build.mutation<
       ConversationDetail,
-      Readonly<{ conversationId: string; text: string }>
+      Readonly<{
+        conversationId: string
+        text: string
+        attachmentIds?: readonly string[]
+      }>
     >({
-      query: ({ conversationId, text }) =>
+      query: ({ conversationId, text, attachmentIds }) =>
         postRequest(apiEndpoints.inbox.reply(conversationId), {
-          body: { text },
+          body: { text, attachmentIds },
         }),
       transformResponse: (response: unknown) =>
         conversationDetailSchema.parse(response),
@@ -195,6 +203,59 @@ export const channelsApi = baseApi.injectEndpoints({
         { type: ApiTag.Inbox, id: conversationId },
         { type: ApiTag.Inbox, id: ApiTagId.List },
       ],
+    }),
+    createInboxAttachment: build.mutation<
+      Readonly<{ id: string; uploadUrl: string; expiresAt: string }>,
+      Readonly<{
+        conversationId: string
+        body: Readonly<{
+          fileName: string
+          contentType: string
+          sizeBytes: number
+        }>
+      }>
+    >({
+      query: ({ conversationId, body }) =>
+        postRequest(apiEndpoints.inbox.attachments(conversationId), { body }),
+      transformResponse: (response: unknown) =>
+        attachmentUploadSchema.parse(response),
+    }),
+    verifyInboxAttachment: build.mutation<
+      ChannelAttachment,
+      Readonly<{ conversationId: string; attachmentId: string }>
+    >({
+      query: ({ conversationId, attachmentId }) =>
+        postRequest(
+          apiEndpoints.inbox.verifyAttachment(conversationId, attachmentId)
+        ),
+      transformResponse: (response: unknown) =>
+        channelAttachmentSchema.parse(response),
+    }),
+    deleteInboxAttachment: build.mutation<
+      void,
+      Readonly<{ conversationId: string; attachmentId: string }>
+    >({
+      query: ({ conversationId, attachmentId }) =>
+        deleteRequest(
+          apiEndpoints.inbox.attachment(conversationId, attachmentId)
+        ),
+    }),
+    // A mutation, as in chat: a new link is asked for each time a file is opened.
+    getInboxAttachmentLink: build.mutation<
+      Readonly<{
+        url: string
+        fileName: string
+        contentType: string
+        expiresAt: string
+      }>,
+      Readonly<{ conversationId: string; attachmentId: string }>
+    >({
+      query: ({ conversationId, attachmentId }) =>
+        getRequest(
+          apiEndpoints.inbox.attachmentLink(conversationId, attachmentId)
+        ),
+      transformResponse: (response: unknown) =>
+        attachmentLinkSchema.parse(response),
     }),
     changeConversation: build.mutation<
       ConversationDetail,
@@ -231,5 +292,9 @@ export const {
   useListConversationsQuery,
   useGetConversationQuery,
   useReplyToConversationMutation,
+  useCreateInboxAttachmentMutation,
+  useVerifyInboxAttachmentMutation,
+  useDeleteInboxAttachmentMutation,
+  useGetInboxAttachmentLinkMutation,
   useChangeConversationMutation,
 } = channelsApi
