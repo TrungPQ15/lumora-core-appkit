@@ -166,6 +166,18 @@ export function AiModelDeploymentDetailsDialog({
                 label={t("aiModels.cacheWritePrice")}
                 value={price(deployment.cacheWriteUsdPerMillionTokens)}
               />
+              {deployment.type === AiModelType.RealtimeAudio ? (
+                <>
+                  <DetailItem
+                    label={t("aiModels.audioInputPrice")}
+                    value={price(deployment.audioInputUsdPerMillionTokens)}
+                  />
+                  <DetailItem
+                    label={t("aiModels.audioOutputPrice")}
+                    value={price(deployment.audioOutputUsdPerMillionTokens)}
+                  />
+                </>
+              ) : null}
               <DetailItem
                 label={t("aiModels.isDefault")}
                 value={

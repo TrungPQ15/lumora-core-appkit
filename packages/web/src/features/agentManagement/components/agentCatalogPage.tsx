@@ -1,13 +1,11 @@
 "use client"
 
-import { useId, useState, type ReactNode, type SubmitEvent } from "react"
+import { useState, type ReactNode } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { skipToken } from "@reduxjs/toolkit/query"
 import {
   Archive,
   AlertCircle,
-  AudioLines,
   BookOpen,
   History,
   FlaskConical,
@@ -33,12 +31,6 @@ import {
   DialogHeader,
   DialogTitle,
   Input,
-  Label,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
   Skeleton,
   Table,
   TableBody,
@@ -50,12 +42,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@trungpq15/lumora-core-web/components/controls"
-import { AgentVoicePriceFields } from "@trungpq15/lumora-core-web/features/agentManagement/components/agentVoicePriceFields"
-import {
-  toVoicePriceDraft,
-  toVoicePrices,
-  type VoicePriceDraft,
-} from "@trungpq15/lumora-core-web/features/agentManagement/model/agentVoicePrices"
 import {
   hasPermission,
   PermissionCode,
@@ -63,18 +49,14 @@ import {
 import {
   useArchiveAgentMutation,
   useDeleteAgentMutation,
-  useGetAgentQuery,
   useListAgentsQuery,
-  useProvisionAgentMutation,
   usePublishAgentMutation,
 } from "@trungpq15/lumora-core-web/features/agentManagement/api/agentManagementApi"
 import {
-  AgentInteractionMode,
   AgentStatus,
   AgentVisibility,
   type AgentId,
   type AgentListItemResponse,
-  type AgentProvisionRequest,
 } from "@trungpq15/lumora-core-web/features/agentManagement/model/agentContracts"
 import { useAuthSession } from "@trungpq15/lumora-core-web/features/auth"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
@@ -206,28 +188,11 @@ export function AgentCatalogPage() {
   const rights = useAgentRights()
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState("")
-  const [voiceTarget, setVoiceTarget] = useState<AgentListItemResponse | null>(
-    null
-  )
-  const [voiceOverrides, setVoiceOverrides] = useState<{
-    agentId: AgentId | null
-    interactionMode?: AgentInteractionMode
-    voiceAgentName?: string
-    voiceAgentVersion?: string
-    voicePrices?: VoicePriceDraft
-  }>({ agentId: null })
-  const interactionModeId = useId()
-  const voiceAgentNameId = useId()
-  const voiceAgentVersionId = useId()
-  const voiceDetailQuery = useGetAgentQuery(voiceTarget?.id ?? skipToken, {
-    refetchOnMountOrArgChange: true,
-  })
   const agentsQuery = useListAgentsQuery({
     searchTerm: searchTerm.trim() || undefined,
   })
   const [publishAgent, publishState] = usePublishAgentMutation()
   const [archiveAgent, archiveState] = useArchiveAgentMutation()
-  const [saveVoiceBinding, voiceBindingState] = useProvisionAgentMutation()
   const [deleteAgent, deleteState] = useDeleteAgentMutation()
   const [deleteTarget, setDeleteTarget] =
     useState<AgentListItemResponse | null>(null)
@@ -241,40 +206,9 @@ export function AgentCatalogPage() {
   )
   const pagination = useClientPagination(visibleAgents)
   const isActionLoading =
-    publishState.isLoading ||
-    archiveState.isLoading ||
-    voiceBindingState.isLoading ||
-    deleteState.isLoading
+    publishState.isLoading || archiveState.isLoading || deleteState.isLoading
   const countOf = (status: AgentStatus) =>
     agents.filter((agent) => agent.status === status).length
-  const currentVoiceDetail =
-    voiceDetailQuery.currentData?.id === voiceTarget?.id
-      ? voiceDetailQuery.currentData
-      : undefined
-  const currentVoiceBinding = currentVoiceDetail?.providerBindings.find(
-    (item) => item.provider === "MicrosoftFoundry" && item.isActive
-  )
-  const voiceInteractionMode =
-    voiceOverrides.agentId === voiceTarget?.id &&
-    voiceOverrides.interactionMode !== undefined
-      ? voiceOverrides.interactionMode
-      : (currentVoiceBinding?.interactionMode ?? AgentInteractionMode.Text)
-  const voiceAgentName =
-    voiceOverrides.agentId === voiceTarget?.id &&
-    voiceOverrides.voiceAgentName !== undefined
-      ? voiceOverrides.voiceAgentName
-      : (currentVoiceBinding?.providerAgentName ?? "")
-  const voicePrices =
-    voiceOverrides.agentId === voiceTarget?.id &&
-    voiceOverrides.voicePrices !== undefined
-      ? voiceOverrides.voicePrices
-      : toVoicePriceDraft(currentVoiceBinding?.voicePrices)
-  const voicePricesRequest = toVoicePrices(voicePrices)
-  const voiceAgentVersion =
-    voiceOverrides.agentId === voiceTarget?.id &&
-    voiceOverrides.voiceAgentVersion !== undefined
-      ? voiceOverrides.voiceAgentVersion
-      : (currentVoiceBinding?.providerAgentVersion ?? "")
 
   // Since 2026-11-20 an agent opens on its own page (/agents/{id}); evaluations, sessions and members are its tabs.
   function openNewAgent() {
@@ -322,39 +256,6 @@ export function AgentCatalogPage() {
       notify.success(t("agents.actionSaved"))
     } catch (error: unknown) {
       notify.error(getApiErrorMessage(error, t("agents.archiveFailed")))
-    }
-  }
-
-  function openVoiceDialog(agent: AgentListItemResponse) {
-    if (!rights(agent).provision || agent.status === AgentStatus.Archived)
-      return
-    setVoiceOverrides({ agentId: agent.id })
-    setVoiceTarget(agent)
-  }
-
-  async function submitVoiceBinding(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!voiceTarget || !rights(voiceTarget).provision) return
-    const request: AgentProvisionRequest =
-      voiceInteractionMode === AgentInteractionMode.Voice
-        ? {
-            interactionMode: AgentInteractionMode.Voice,
-            providerAgentName: voiceAgentName.trim(),
-            providerAgentVersion: voiceAgentVersion.trim() || null,
-            voicePrices: voicePricesRequest,
-          }
-        : { interactionMode: AgentInteractionMode.Text }
-    try {
-      const binding = await saveVoiceBinding({
-        agentId: voiceTarget.id,
-        body: request,
-      }).unwrap()
-      notify.success(
-        `${t("agents.agentReady")}: ${voiceTarget.name} (${binding.modelDeploymentName})`
-      )
-      setVoiceTarget(null)
-    } catch (error: unknown) {
-      notify.error(getApiErrorMessage(error, t("agents.voiceBindingFailed")))
     }
   }
 
@@ -532,15 +433,6 @@ export function AgentCatalogPage() {
                         label: t("agents.sessions.open"),
                         icon: <History aria-hidden="true" />,
                         onSelect: () => openAgent(agent, "sessions"),
-                      })
-                    // Text or voice mode of a working agent; there is nothing to provision.
-                    if (can.provision && live)
-                      actions.push({
-                        id: "provision",
-                        separatorBefore: true,
-                        label: t("agents.configureVoice"),
-                        icon: <AudioLines aria-hidden="true" />,
-                        onSelect: () => openVoiceDialog(agent),
                       })
                     if (agent.status === AgentStatus.Published) {
                       if (can.archive)
@@ -760,160 +652,6 @@ export function AgentCatalogPage() {
               {t("common.delete")}
             </Button>
           </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog
-        onOpenChange={(open) => {
-          if (!open && !voiceBindingState.isLoading) setVoiceTarget(null)
-        }}
-        open={voiceTarget !== null}
-      >
-        <DialogContent size="sm">
-          <DialogHeader>
-            <DialogTitle>{t("agents.voiceBindingTitle")}</DialogTitle>
-            <DialogDescription>
-              {t("agents.voiceBindingDescription")}
-            </DialogDescription>
-          </DialogHeader>
-          {voiceDetailQuery.isFetching ? (
-            <p className="text-sm text-muted-foreground" role="status">
-              {t("common.loading")}
-            </p>
-          ) : null}
-          {voiceDetailQuery.isError ? (
-            <p className="text-sm text-destructive" role="alert">
-              {getApiErrorMessage(
-                voiceDetailQuery.error,
-                t("agents.loadFailed")
-              )}
-            </p>
-          ) : null}
-          {voiceBindingState.error ? (
-            <p className="text-sm text-destructive" role="alert">
-              {getApiErrorMessage(
-                voiceBindingState.error,
-                t("agents.voiceBindingFailed")
-              )}
-            </p>
-          ) : null}
-          <form className="space-y-4" onSubmit={submitVoiceBinding}>
-            <div className="space-y-2">
-              <Label htmlFor={interactionModeId}>
-                {t("agents.interactionMode")}
-              </Label>
-              <Select
-                value={voiceInteractionMode}
-                onValueChange={(value) => {
-                  if (
-                    Object.values(AgentInteractionMode).includes(
-                      value as AgentInteractionMode
-                    )
-                  )
-                    setVoiceOverrides((current) => ({
-                      ...current,
-                      agentId: voiceTarget?.id ?? null,
-                      interactionMode: value as AgentInteractionMode,
-                    }))
-                }}
-              >
-                <SelectTrigger id={interactionModeId}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={AgentInteractionMode.Text}>
-                    {t("agents.textAgent")}
-                  </SelectItem>
-                  <SelectItem value={AgentInteractionMode.Voice}>
-                    {t("agents.voiceAgent")}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            {voiceInteractionMode === AgentInteractionMode.Voice ? (
-              <>
-                <div className="space-y-2">
-                  <Label htmlFor={voiceAgentNameId}>
-                    {t("agents.providerVoiceAgentName")}
-                  </Label>
-                  <Input
-                    autoComplete="off"
-                    id={voiceAgentNameId}
-                    maxLength={200}
-                    onChange={(event) =>
-                      setVoiceOverrides((current) => ({
-                        ...current,
-                        agentId: voiceTarget?.id ?? null,
-                        interactionMode: voiceInteractionMode,
-                        voiceAgentName: event.target.value,
-                      }))
-                    }
-                    required
-                    value={voiceAgentName}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor={voiceAgentVersionId}>
-                    {t("agents.providerVoiceAgentVersion")}
-                  </Label>
-                  <Input
-                    autoComplete="off"
-                    id={voiceAgentVersionId}
-                    maxLength={64}
-                    onChange={(event) =>
-                      setVoiceOverrides((current) => ({
-                        ...current,
-                        agentId: voiceTarget?.id ?? null,
-                        interactionMode: voiceInteractionMode,
-                        voiceAgentVersion: event.target.value,
-                      }))
-                    }
-                    value={voiceAgentVersion}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    {t("agents.providerVoiceAgentVersionHint")}
-                  </p>
-                </div>
-                <AgentVoicePriceFields
-                  idPrefix="agent-voice-price"
-                  value={voicePrices}
-                  onChange={(next) =>
-                    setVoiceOverrides((current) => ({
-                      ...current,
-                      agentId: voiceTarget?.id ?? null,
-                      interactionMode: voiceInteractionMode,
-                      voicePrices: next,
-                    }))
-                  }
-                />
-              </>
-            ) : null}
-            <DialogFooter>
-              <Button
-                disabled={voiceBindingState.isLoading}
-                onClick={() => setVoiceTarget(null)}
-                type="button"
-                variant="ghost"
-              >
-                {t("common.cancel")}
-              </Button>
-              <Button
-                disabled={
-                  voiceBindingState.isLoading ||
-                  voiceDetailQuery.isFetching ||
-                  voiceDetailQuery.isError ||
-                  (voiceInteractionMode === AgentInteractionMode.Voice &&
-                    (!voiceAgentName.trim() || !voicePricesRequest))
-                }
-                type="submit"
-              >
-                {voiceBindingState.isLoading ? (
-                  <RefreshCw aria-hidden="true" className="animate-spin" />
-                ) : null}
-                {t("common.save")}
-              </Button>
-            </DialogFooter>
-          </form>
         </DialogContent>
       </Dialog>
     </>

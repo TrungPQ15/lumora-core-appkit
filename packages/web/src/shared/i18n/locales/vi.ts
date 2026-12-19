@@ -852,28 +852,7 @@ export const vi: Record<MessageKey, string> = {
     "Hãy khởi tạo agent trước. Chỉ agent sẵn sàng mới có thể phát hành.",
   "agents.chatRequiresReady":
     "Hãy khởi tạo agent trước. Chỉ agent sẵn sàng mới có thể trò chuyện.",
-  "agents.configureVoice": "Cấu hình voice agent",
-  "agents.voiceBindingTitle": "Kết nối voice agent Foundry",
-  "agents.voiceBindingDescription":
-    "Dùng voice-based prompt agent đã có trong cùng Foundry project. Model, instructions, giọng nói và tools đã lưu vẫn được quản lý trong Foundry.",
-  "agents.interactionMode": "Chế độ tương tác",
-  "agents.textAgent": "Văn bản",
-  "agents.voiceAgent": "Giọng nói",
-  "agents.providerVoiceAgentName": "Tên voice agent Foundry",
-  "agents.providerVoiceAgentVersion": "Version đã kiểm thử (không bắt buộc)",
-  "agents.providerVoiceAgentVersionHint":
-    "Để trống sẽ dùng version đang active trên Foundry. Hãy pin version đã kiểm thử để so sánh ổn định.",
-  "agents.voicePrice.title": "Giá voice (USD / 1M token)",
-  "agents.voicePrice.hint":
-    "Lấy từ bảng giá của nhà cung cấp cho model mà agent voice này đang chạy. Trò chuyện giọng nói trừ vào hạn mức của gói theo các giá này; để trống giá cache thì tính như giá chữ vào.",
-  "agents.voicePrice.textInput": "Chữ vào",
-  "agents.voicePrice.cachedInput": "Đầu vào cache",
-  "agents.voicePrice.textOutput": "Chữ ra",
-  "agents.voicePrice.audioInput": "Âm thanh vào",
-  "agents.voicePrice.audioOutput": "Âm thanh ra",
   "agents.agentReady": "Agent đã sẵn sàng",
-  "agents.voiceBindingFailed":
-    "Không lưu được kết nối voice agent. Kiểm tra tên voice agent có trong Foundry project không.",
   "agents.archiveFailed": "Không thể lưu trữ agent.",
   "agents.deleteTitle": "Xóa agent",
   "agents.deleteConfirm":
@@ -1181,10 +1160,11 @@ export const vi: Record<MessageKey, string> = {
   "chat.stop": "Dừng",
   "chat.voice.title": "Giọng nói",
   "chat.voice.start": "Bắt đầu trò chuyện bằng giọng nói",
-  "chat.voice.connecting": "Đang kết nối agent giọng nói…",
+  "chat.voice.connecting": "Đang kết nối…",
   "chat.voice.listening": "Đang nghe…",
   "chat.voice.speaking": "Đang nói…",
   "chat.voice.thinking": "Đang chờ trả lời…",
+  "chat.voice.lookingUp": "Đang tra cứu…",
   "chat.voice.muted": "Đã tắt micro",
   "chat.voice.error": "Đã tạm dừng giọng nói",
   "chat.voice.mute": "Tắt micro",
@@ -1193,7 +1173,7 @@ export const vi: Record<MessageKey, string> = {
   "chat.voice.exit": "Kết thúc trò chuyện giọng nói",
   "chat.voice.language": "Ngôn ngữ nói",
   "chat.voice.consent":
-    "Âm thanh micro được truyền đến voice agent Microsoft Foundry đã cấu hình. Lumora lưu bản chép lời đã xác nhận; Foundry cũng có thể lưu audio nếu agent bật cài đặt đó.",
+    "Giọng nói của bạn được gửi đến dịch vụ AI để agent nghe và trả lời. Lumora lưu cuộc trò chuyện dưới dạng chữ, không lưu âm thanh.",
   "chat.voice.unsupported":
     "Chưa hỗ trợ giọng nói. Hãy dùng Chrome hoặc Safari có hỗ trợ qua HTTPS hoặc localhost. Bạn vẫn có thể chat bằng chữ.",
   "chat.voice.permission":
@@ -1204,12 +1184,11 @@ export const vi: Record<MessageKey, string> = {
     "Kết nối giọng nói bị ngắt. Hãy kiểm tra mạng rồi thử lại.",
   "chat.voice.playback":
     "Không phát được âm thanh. Câu trả lời vẫn có trong cuộc trò chuyện. Hãy thử lại để tiếp tục voice.",
-  "chat.voice.agentNotConfigured":
-    "Lumora agent này chưa được cấu hình voice. Hãy kết nối Foundry Voice agent trong Agent Catalog rồi thử lại.",
-  "chat.voice.agentNotReady":
-    "Agent chưa sẵn sàng chat. Hãy đợi provision hoàn tất rồi thử lại.",
+  "chat.voice.unavailable":
+    "Agent này hiện chưa hỗ trợ giọng nói. Bạn vẫn có thể chat bằng chữ.",
+  "chat.voice.agentNotReady": "Agent chưa sẵn sàng. Hãy thử lại sau ít phút.",
   "chat.voice.providerUnavailable":
-    "Foundry không khởi động được voice session. Hãy kiểm tra quyền truy cập Foundry của backend cùng tên và version agent đã cấu hình.",
+    "Chưa thể bắt đầu trò chuyện bằng giọng nói. Hãy thử lại sau ít phút hoặc tiếp tục chat bằng chữ.",
   "chat.voice.usageLimit":
     "Bạn đã dùng hết hạn mức chat của gói nên cuộc trò chuyện giọng nói đã kết thúc. Xem gói của bạn để biết khi nào hạn mức đặt lại.",
   "chat.stopped":
@@ -2244,7 +2223,7 @@ export const vi: Record<MessageKey, string> = {
   "aiModels.type.image": "Image",
   "aiModels.type.transcription": "Transcription",
   "aiModels.type.textToSpeech": "Text to speech",
-  "aiModels.type.realtimeAudio": "Realtime audio",
+  "aiModels.type.realtimeAudio": "Giọng nói (thời gian thực)",
   "aiModels.type.moderation": "Moderation",
   "errors.forbiddenTitle": "Không có quyền truy cập",
   "errors.forbiddenDescription":
@@ -3929,6 +3908,11 @@ export const vi: Record<MessageKey, string> = {
   "aiModels.cacheWritePrice": "Ghi cache (USD / 1 triệu token)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 trở lên có thể tính phí token ghi vào prompt cache. Để trống: tính như input.",
+  "aiModels.audioInputPrice": "Âm thanh vào (USD / 1 triệu token)",
+  "aiModels.audioOutputPrice": "Âm thanh ra (USD / 1 triệu token)",
+  "aiModels.audioPriceHint":
+    "Trò chuyện bằng giọng nói được tính phí theo âm thanh model nghe và nói. Lấy hai giá này từ bảng giá Azure của model.",
+  "aiModels.audioPriceRequired": "Nhập giá âm thanh vào và ra.",
   "agents.page.sections": "Các mục của agent",
   "agents.page.notFound": "Agent này không tồn tại hoặc bạn không có quyền mở.",
   "nav.jobSchedule": "Lịch chạy job",

@@ -803,28 +803,7 @@ export const zh: Record<MessageKey, string> = {
   "agents.publishRequiresReady": "请先配置此智能体。只有就绪的智能体才能发布。",
   "agents.chatRequiresReady":
     "请先配置此智能体。只有就绪的智能体才能用于对话。",
-  "agents.configureVoice": "配置语音智能体",
-  "agents.voiceBindingTitle": "连接 Foundry 语音智能体",
-  "agents.voiceBindingDescription":
-    "使用同一 Foundry 项目中已有的语音提示智能体。已保存的模型、指令、语音和工具仍由 Foundry 管理。",
-  "agents.interactionMode": "交互模式",
-  "agents.textAgent": "文本",
-  "agents.voiceAgent": "语音",
-  "agents.providerVoiceAgentName": "Foundry 语音智能体名称",
-  "agents.providerVoiceAgentVersion": "已测试版本（可选）",
-  "agents.providerVoiceAgentVersionHint":
-    "留空将使用 Foundry 当前活动版本。为保证比较结果可复现，请固定已测试的版本。",
-  "agents.voicePrice.title": "语音价格（美元 / 100 万 token）",
-  "agents.voicePrice.hint":
-    "请按照此语音智能体所用模型，从提供商价格表中填写。语音对话按这些价格计入方案额度；缓存输入留空时按文本输入价格计算。",
-  "agents.voicePrice.textInput": "文本输入",
-  "agents.voicePrice.cachedInput": "缓存输入",
-  "agents.voicePrice.textOutput": "文本输出",
-  "agents.voicePrice.audioInput": "音频输入",
-  "agents.voicePrice.audioOutput": "音频输出",
   "agents.agentReady": "智能体已就绪",
-  "agents.voiceBindingFailed":
-    "无法保存语音智能体连接。请检查该语音智能体名称是否存在于 Foundry 项目中。",
   "agents.archiveFailed": "无法归档此智能体。",
   "agents.deleteTitle": "删除智能体",
   "agents.deleteConfirm":
@@ -1117,10 +1096,11 @@ export const zh: Record<MessageKey, string> = {
   "chat.stop": "停止",
   "chat.voice.title": "语音",
   "chat.voice.start": "开始语音对话",
-  "chat.voice.connecting": "正在连接语音代理…",
+  "chat.voice.connecting": "正在连接…",
   "chat.voice.listening": "正在聆听…",
   "chat.voice.speaking": "正在朗读…",
   "chat.voice.thinking": "正在等待回复…",
+  "chat.voice.lookingUp": "正在查找…",
   "chat.voice.muted": "麦克风已静音",
   "chat.voice.error": "语音已暂停",
   "chat.voice.mute": "麦克风静音",
@@ -1129,18 +1109,17 @@ export const zh: Record<MessageKey, string> = {
   "chat.voice.exit": "结束语音对话",
   "chat.voice.language": "口语语言",
   "chat.voice.consent":
-    "麦克风音频会传输到已配置的 Microsoft Foundry 语音代理。Lumora 会保存已确认的转录；如果代理启用了相关设置，Foundry 也可能保存会话音频。",
+    "你的语音会发送到 AI 服务，以便代理听到并回答你。Lumora 以文字形式保存对话，不保存音频。",
   "chat.voice.unsupported":
     "语音不可用。请通过HTTPS或localhost使用受支持的Chrome或Safari。仍可使用文字聊天。",
   "chat.voice.permission": "麦克风权限被拒绝。请在浏览器设置中允许后重试。",
   "chat.voice.device": "找不到麦克风。请检查音频设备后重试。",
   "chat.voice.network": "语音连接已断开。请检查网络后重试。",
   "chat.voice.playback": "音频播放失败。回复仍保留在对话中。请重试语音以继续。",
-  "chat.voice.agentNotConfigured":
-    "此 Lumora agent 尚未配置语音。请先在 Agent Catalog 中连接 Foundry Voice agent，然后重试。",
-  "chat.voice.agentNotReady": "此 agent 尚未准备好聊天。请等待配置完成后重试。",
+  "chat.voice.unavailable": "此代理目前不支持语音对话。你仍可以使用文字聊天。",
+  "chat.voice.agentNotReady": "此代理尚未准备好。请稍后重试。",
   "chat.voice.providerUnavailable":
-    "Foundry 无法启动语音会话。请检查后端的 Foundry 项目访问权限以及已配置的 agent 名称和版本。",
+    "暂时无法开始语音对话。请稍后重试，或继续使用文字聊天。",
   "chat.voice.usageLimit":
     "你已用完方案的聊天额度，语音对话已结束。请在方案页面查看额度何时重置。",
   "chat.stopped": "已停止回复。未完成的文本不会保存到历史记录。",
@@ -2108,7 +2087,7 @@ export const zh: Record<MessageKey, string> = {
   "aiModels.type.image": "Image",
   "aiModels.type.transcription": "Transcription",
   "aiModels.type.textToSpeech": "Text to speech",
-  "aiModels.type.realtimeAudio": "Realtime audio",
+  "aiModels.type.realtimeAudio": "语音（实时）",
   "aiModels.type.moderation": "Moderation",
   "errors.forbiddenTitle": "访问被拒绝",
   "errors.forbiddenDescription":
@@ -3682,6 +3661,11 @@ export const zh: Record<MessageKey, string> = {
   "aiModels.cacheWritePrice": "缓存写入（美元 / 100 万令牌）",
   "aiModels.cacheWriteHint":
     "GPT-5.6 及更高版本可能对写入提示缓存的令牌计费。留空：按输入计费。",
+  "aiModels.audioInputPrice": "音频输入（美元 / 100 万令牌）",
+  "aiModels.audioOutputPrice": "音频输出（美元 / 100 万令牌）",
+  "aiModels.audioPriceHint":
+    "语音对话按模型听到和说出的音频计费。请按模型的 Azure 价格填写这两个价格。",
+  "aiModels.audioPriceRequired": "请输入音频输入和输出价格。",
   "agents.page.sections": "智能体分区",
   "agents.page.notFound": "该智能体不存在或您无法打开。",
   "nav.jobSchedule": "作业计划",

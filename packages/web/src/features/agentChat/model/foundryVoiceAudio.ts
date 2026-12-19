@@ -1,4 +1,5 @@
 import { clientEnv } from "@trungpq15/lumora-core-web/shared/config/clientEnv"
+import { currentLocale } from "@trungpq15/lumora-core-web/shared/i18n/currentLocale"
 import {
   mapVoiceServerFailure,
   VoiceFailure,
@@ -15,6 +16,7 @@ interface VoiceServerMessage {
     | "UserTranscript"
     | "AssistantTranscript"
     | "ResponseFinished"
+    | "ToolStarted"
     | "Error"
   sessionId?: string
   text?: string
@@ -67,6 +69,9 @@ export function createFoundryVoiceAudio(): VoiceAudio {
       let outputItemId: string | undefined
       let outputContentIndex: number | undefined
       let pendingAssistantTranscript = ""
+      // A function call ends its response; the agent answers in the next one, so the lookup lasts until then.
+      let lookingUp = false
+      let toolResponsePending = false
       const playbackSources = new Set<AudioBufferSourceNode>()
       let processServerMessage: ((data: string) => void) | undefined
       const pendingServerMessages: string[] = []
@@ -91,7 +96,14 @@ export function createFoundryVoiceAudio(): VoiceAudio {
         rejectSocketOpen = rejectOpen
         socket.onopen = () => {
           try {
-            socket.send(JSON.stringify({ type: "Authenticate", ticket }))
+            // The app's language picks speech recognition and the agent's voice.
+            socket.send(
+              JSON.stringify({
+                type: "Authenticate",
+                ticket,
+                language: currentLocale(),
+              })
+            )
             window.clearTimeout(timeout)
             if (rejectSocketOpen === rejectOpen) rejectSocketOpen = undefined
             resolve()
@@ -136,6 +148,13 @@ export function createFoundryVoiceAudio(): VoiceAudio {
         }
         pendingServerMessages.push(data)
       }
+
+      const waitingPhase = () =>
+        muted
+          ? VoicePhase.Muted
+          : lookingUp
+            ? VoicePhase.LookingUp
+            : VoicePhase.Listening
 
       const stopPlayback = () => {
         for (const playback of playbackSources) {
@@ -233,7 +252,7 @@ export function createFoundryVoiceAudio(): VoiceAudio {
             playbackSources.delete(playback)
             playback.disconnect()
             if (responseFinished && playbackSources.size === 0)
-              callbacks.phase(muted ? VoicePhase.Muted : VoicePhase.Listening)
+              callbacks.phase(waitingPhase())
           }
         }
 
@@ -258,6 +277,7 @@ export function createFoundryVoiceAudio(): VoiceAudio {
               break
             case "OutputAudioDelta":
               if (message.audioBase64) {
+                if (!toolResponsePending) lookingUp = false
                 try {
                   playAudio(
                     message.audioBase64,
@@ -272,7 +292,14 @@ export function createFoundryVoiceAudio(): VoiceAudio {
               break
             case "SpeechStarted":
               stopPlayback()
-              callbacks.phase(muted ? VoicePhase.Muted : VoicePhase.Listening)
+              lookingUp = false
+              toolResponsePending = false
+              callbacks.phase(waitingPhase())
+              break
+            case "ToolStarted":
+              lookingUp = true
+              toolResponsePending = true
+              if (playbackSources.size === 0) callbacks.phase(waitingPhase())
               break
             case "UserTranscript":
               if (message.text) callbacks.transcript("user", message.text)
@@ -288,8 +315,12 @@ export function createFoundryVoiceAudio(): VoiceAudio {
                 callbacks.transcript("assistant", pendingAssistantTranscript)
               pendingAssistantTranscript = ""
               responseFinished = true
-              if (playbackSources.size === 0)
-                callbacks.phase(muted ? VoicePhase.Muted : VoicePhase.Listening)
+              // The response that called a function is followed by the answer, unless it was cut short.
+              if (toolResponsePending) {
+                toolResponsePending = false
+                if (message.responseStatus !== "Completed") lookingUp = false
+              } else lookingUp = false
+              if (playbackSources.size === 0) callbacks.phase(waitingPhase())
               break
             case "Error":
               callbacks.failed(mapVoiceServerFailure(message.errorCode))

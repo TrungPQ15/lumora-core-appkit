@@ -19,6 +19,7 @@ const api = inlineModule(`
     ...result, data: state.agents, isLoading: state.loading, isError: state.error,
   });
   export const useListChatPluginsQuery = () => ({ data: [], isSuccess: true });
+  export const useGetAgentVoiceAvailabilityQuery = () => ({ data: { available: true } });
   export const useListChatModelsQuery = () => ({ ...result, currentData: [
     { aiModelDeploymentId: "model-1", displayName: "Tutor model", isDefault: true },
   ] });

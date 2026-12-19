@@ -51,6 +51,11 @@ import {
 
 type EditorMode = "create" | "edit"
 
+/** Chat and voice models are billed per token and may set a reasoning effort. */
+function isPricedType(type: AiModelType): boolean {
+  return type === AiModelType.Chat || type === AiModelType.RealtimeAudio
+}
+
 type FormValues = {
   displayName: string
   type: AiModelType
@@ -61,6 +66,8 @@ type FormValues = {
   cachedInputPrice: string
   outputPrice: string
   cacheWritePrice: string
+  audioInputPrice: string
+  audioOutputPrice: string
   isDefault: boolean
   isEnabled: boolean
   isVisibleToAdmins: boolean
@@ -78,6 +85,8 @@ const emptyForm: FormValues = {
   cachedInputPrice: "",
   outputPrice: "",
   cacheWritePrice: "",
+  audioInputPrice: "",
+  audioOutputPrice: "",
   isDefault: false,
   isEnabled: true,
   isVisibleToAdmins: true,
@@ -103,6 +112,8 @@ function getInitialFormValues(
     cachedInputPrice: priceText(deployment.cachedInputUsdPerMillionTokens),
     outputPrice: priceText(deployment.outputUsdPerMillionTokens),
     cacheWritePrice: priceText(deployment.cacheWriteUsdPerMillionTokens),
+    audioInputPrice: priceText(deployment.audioInputUsdPerMillionTokens),
+    audioOutputPrice: priceText(deployment.audioOutputUsdPerMillionTokens),
     isDefault: deployment.isDefault,
     isEnabled: deployment.isEnabled,
     isVisibleToAdmins: deployment.isVisibleToAdmins,
@@ -252,9 +263,10 @@ export function AiModelDeploymentEditorDialog({
         : {
             ...current,
             type: nextType,
-            // Reasoning applies to chat models only; only chat models are offered to agents.
-            reasoningEffort:
-              nextType === AiModelType.Chat ? current.reasoningEffort : null,
+            // Reasoning applies to chat and voice models; only chat models are offered to agents.
+            reasoningEffort: isPricedType(nextType)
+              ? current.reasoningEffort
+              : null,
             isVisibleToAdmins: nextType === AiModelType.Chat,
           }
     )
@@ -283,21 +295,31 @@ export function AiModelDeploymentEditorDialog({
     }
 
     const isChat = form.type === AiModelType.Chat
+    const isVoice = form.type === AiModelType.RealtimeAudio
+    const priced = isPricedType(form.type)
     const inputPrice = parsePrice(form.inputPrice)
     const cachedInputPrice = parsePrice(form.cachedInputPrice)
     const outputPrice = parsePrice(form.outputPrice)
     const cacheWritePrice = parsePrice(form.cacheWritePrice)
+    const audioInputPrice = isVoice ? parsePrice(form.audioInputPrice) : null
+    const audioOutputPrice = isVoice ? parsePrice(form.audioOutputPrice) : null
     if (
       inputPrice === undefined ||
       cachedInputPrice === undefined ||
       outputPrice === undefined ||
-      cacheWritePrice === undefined
+      cacheWritePrice === undefined ||
+      audioInputPrice === undefined ||
+      audioOutputPrice === undefined
     ) {
       setNotice(t("aiModels.priceInvalid"))
       return
     }
-    if (isChat && (inputPrice === null || outputPrice === null)) {
+    if (priced && (inputPrice === null || outputPrice === null)) {
       setNotice(t("aiModels.priceRequired"))
+      return
+    }
+    if (isVoice && (audioInputPrice === null || audioOutputPrice === null)) {
+      setNotice(t("aiModels.audioPriceRequired"))
       return
     }
     if (
@@ -317,11 +339,13 @@ export function AiModelDeploymentEditorDialog({
       isDefault: form.isDefault,
       isVisibleToAdmins: isChat && form.isVisibleToAdmins,
       metadata,
-      reasoningEffort: isChat ? form.reasoningEffort : null,
+      reasoningEffort: priced ? form.reasoningEffort : null,
       inputUsdPerMillionTokens: inputPrice,
       cachedInputUsdPerMillionTokens: cachedInputPrice,
       outputUsdPerMillionTokens: outputPrice,
       cacheWriteUsdPerMillionTokens: cacheWritePrice,
+      audioInputUsdPerMillionTokens: audioInputPrice,
+      audioOutputUsdPerMillionTokens: audioOutputPrice,
     }
 
     if (mode === "create") {
@@ -485,7 +509,7 @@ export function AiModelDeploymentEditorDialog({
               </FieldLabel>
               <div className="relative">
                 <Select
-                  disabled={form.type !== AiModelType.Chat}
+                  disabled={!isPricedType(form.type)}
                   onValueChange={(value) =>
                     updateField(
                       "reasoningEffort",
@@ -516,7 +540,7 @@ export function AiModelDeploymentEditorDialog({
                     ))}
                   </SelectContent>
                 </Select>
-                {form.reasoningEffort && form.type === AiModelType.Chat ? (
+                {form.reasoningEffort && isPricedType(form.type) ? (
                   <Button
                     aria-label={t("aiModels.reasoningClear")}
                     className="absolute top-1/2 right-8 -translate-y-1/2 text-muted-foreground hover:text-foreground"
@@ -566,7 +590,7 @@ export function AiModelDeploymentEditorDialog({
               <div className="space-y-1.5">
                 <FieldLabel
                   htmlFor="ai-model-input-price"
-                  required={form.type === AiModelType.Chat}
+                  required={isPricedType(form.type)}
                 >
                   {t("aiModels.inputPrice")}
                 </FieldLabel>
@@ -579,7 +603,7 @@ export function AiModelDeploymentEditorDialog({
                     updateField("inputPrice", event.target.value)
                   }
                   placeholder="2.5"
-                  required={form.type === AiModelType.Chat}
+                  required={isPricedType(form.type)}
                   value={form.inputPrice}
                 />
               </div>
@@ -602,7 +626,7 @@ export function AiModelDeploymentEditorDialog({
               <div className="space-y-1.5">
                 <FieldLabel
                   htmlFor="ai-model-output-price"
-                  required={form.type === AiModelType.Chat}
+                  required={isPricedType(form.type)}
                 >
                   {t("aiModels.outputPrice")}
                 </FieldLabel>
@@ -615,7 +639,7 @@ export function AiModelDeploymentEditorDialog({
                     updateField("outputPrice", event.target.value)
                   }
                   placeholder="15"
-                  required={form.type === AiModelType.Chat}
+                  required={isPricedType(form.type)}
                   value={form.outputPrice}
                 />
               </div>
@@ -643,6 +667,48 @@ export function AiModelDeploymentEditorDialog({
                 </p>
               </div>
             </div>
+            {/* A voice conversation is billed for the audio it hears and speaks. */}
+            {form.type === AiModelType.RealtimeAudio ? (
+              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="space-y-1.5">
+                  <FieldLabel htmlFor="ai-model-audio-input-price" required>
+                    {t("aiModels.audioInputPrice")}
+                  </FieldLabel>
+                  <Input
+                    autoComplete="off"
+                    className="tabular-nums"
+                    id="ai-model-audio-input-price"
+                    inputMode="decimal"
+                    onChange={(event) =>
+                      updateField("audioInputPrice", event.target.value)
+                    }
+                    placeholder="10"
+                    required
+                    value={form.audioInputPrice}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <FieldLabel htmlFor="ai-model-audio-output-price" required>
+                    {t("aiModels.audioOutputPrice")}
+                  </FieldLabel>
+                  <Input
+                    autoComplete="off"
+                    className="tabular-nums"
+                    id="ai-model-audio-output-price"
+                    inputMode="decimal"
+                    onChange={(event) =>
+                      updateField("audioOutputPrice", event.target.value)
+                    }
+                    placeholder="20"
+                    required
+                    value={form.audioOutputPrice}
+                  />
+                </div>
+                <p className="text-xs leading-5 text-muted-foreground sm:col-span-2">
+                  {t("aiModels.audioPriceHint")}
+                </p>
+              </div>
+            ) : null}
           </section>
 
           <section

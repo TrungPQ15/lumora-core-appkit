@@ -102,6 +102,7 @@ import {
 } from "@trungpq15/lumora-core-web/components/controls"
 import {
   subscribeToAgentChatStream,
+  useGetAgentVoiceAvailabilityQuery,
   useLazyListChatMessagesQuery,
   useListChatAgentsQuery,
   useListChatMessagesQuery,
@@ -347,6 +348,10 @@ function ChatConversation({
     { skip: !savedSessionId }
   )
   const modelsQuery = useListChatModelsQuery(agentId)
+  // Voice is offered only where it works: a voice model is set up and the agent asks for no inputs first.
+  const voiceAvailable =
+    useGetAgentVoiceAvailabilityQuery(agentId, { skip: !agentId }).data
+      ?.available === true
   // 2026-11-27: the agent's plugins for the "@" picker, and the ones picked for the next message.
   const pluginsQuery = useListChatPluginsQuery({
     agentId,
@@ -1854,11 +1859,13 @@ function ChatConversation({
                     ) : null}
                   </ChatComposerTools>
                   <ChatComposerActions>
-                    <ChatVoiceButton
-                      consent={t("chat.voice.consent")}
-                      disabled={voiceDisabled}
-                      onStart={() => void voice.start(agentId)}
-                    />
+                    {voiceAvailable ? (
+                      <ChatVoiceButton
+                        consent={t("chat.voice.consent")}
+                        disabled={voiceDisabled}
+                        onStart={() => void voice.start(agentId)}
+                      />
+                    ) : null}
                     {isStreaming ? (
                       <ChatComposerStop onStop={stopResponse} />
                     ) : (

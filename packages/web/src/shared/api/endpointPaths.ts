@@ -162,6 +162,9 @@ export const apiEndpoints = {
     byId: (agentId: string) => `agents/${agentId}`,
     provision: (agentId: string) => `agents/${agentId}/provision`,
     chat: (agentId: string) => `agents/${agentId}/chat`,
+    // Whether the person can talk with the agent by voice (2026-12-19).
+    voiceAvailability: (agentId: string) =>
+      `agents/${agentId}/chat/voice-availability`,
     chatAvailable: "agents/chat-available",
     knowledgeFiles: (agentId: string) => `agents/${agentId}/knowledge-files`,
     publish: (agentId: string) => `agents/${agentId}/publish`,

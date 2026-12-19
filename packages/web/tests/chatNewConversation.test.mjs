@@ -53,6 +53,7 @@ const api = inlineModule(`
     { id: "agent-1", name: "Rental helper", status: "Ready", starterPrompts: ["Rent a bike"] },
   ] });
   export const useListChatPluginsQuery = () => ({ data: [] });
+  export const useGetAgentVoiceAvailabilityQuery = () => ({ data: { available: true } });
   export const useListChatModelsQuery = () => ({ ...result, currentData: [
     { aiModelDeploymentId: "model-1", displayName: "Rental model", isDefault: true },
   ] });

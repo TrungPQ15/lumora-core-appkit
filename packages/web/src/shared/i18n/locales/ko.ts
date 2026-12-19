@@ -848,28 +848,7 @@ export const ko: Record<MessageKey, string> = {
     "먼저 이 에이전트를 프로비저닝하세요. 준비된 에이전트만 게시할 수 있습니다.",
   "agents.chatRequiresReady":
     "먼저 이 에이전트를 프로비저닝하세요. 준비된 에이전트만 채팅에 사용할 수 있습니다.",
-  "agents.configureVoice": "음성 에이전트 설정",
-  "agents.voiceBindingTitle": "Foundry 음성 에이전트 연결",
-  "agents.voiceBindingDescription":
-    "같은 Foundry 프로젝트의 기존 음성 기반 프롬프트 에이전트를 사용합니다. 저장된 모델, 지침, 음성 및 도구는 Foundry에서 관리됩니다.",
-  "agents.interactionMode": "상호작용 모드",
-  "agents.textAgent": "텍스트",
-  "agents.voiceAgent": "음성",
-  "agents.providerVoiceAgentName": "Foundry 음성 에이전트 이름",
-  "agents.providerVoiceAgentVersion": "테스트 버전 (선택 사항)",
-  "agents.providerVoiceAgentVersionHint":
-    "비워두면 Foundry의 활성 버전을 사용합니다. 테스트한 버전을 고정하여 반복 비교에 활용하세요.",
-  "agents.voicePrice.title": "음성 가격 (USD / 100만 토큰)",
-  "agents.voicePrice.hint":
-    "이 음성 에이전트가 사용하는 모델의 제공업체 가격표에서 가져오세요. 음성 대화는 이 가격으로 요금제 한도에서 차감되며, 캐시 입력을 비워 두면 텍스트 입력 가격으로 계산합니다.",
-  "agents.voicePrice.textInput": "텍스트 입력",
-  "agents.voicePrice.cachedInput": "캐시 입력",
-  "agents.voicePrice.textOutput": "텍스트 출력",
-  "agents.voicePrice.audioInput": "오디오 입력",
-  "agents.voicePrice.audioOutput": "오디오 출력",
   "agents.agentReady": "에이전트가 준비되었습니다",
-  "agents.voiceBindingFailed":
-    "음성 에이전트 연결을 저장할 수 없습니다. Foundry 프로젝트에 해당 음성 에이전트 이름이 있는지 확인하세요.",
   "agents.archiveFailed": "이 에이전트를 보관할 수 없습니다.",
   "agents.deleteTitle": "에이전트 삭제",
   "agents.deleteConfirm":
@@ -1176,10 +1155,11 @@ export const ko: Record<MessageKey, string> = {
   "chat.stop": "중지",
   "chat.voice.title": "음성",
   "chat.voice.start": "음성 대화 시작",
-  "chat.voice.connecting": "음성 에이전트에 연결 중…",
+  "chat.voice.connecting": "연결 중…",
   "chat.voice.listening": "듣는 중…",
   "chat.voice.speaking": "말하는 중…",
   "chat.voice.thinking": "답변을 기다리는 중…",
+  "chat.voice.lookingUp": "찾아보는 중…",
   "chat.voice.muted": "마이크 음소거됨",
   "chat.voice.error": "음성 일시 중지됨",
   "chat.voice.mute": "마이크 음소거",
@@ -1188,7 +1168,7 @@ export const ko: Record<MessageKey, string> = {
   "chat.voice.exit": "음성 대화 종료",
   "chat.voice.language": "음성 언어",
   "chat.voice.consent":
-    "마이크 오디오는 설정된 Microsoft Foundry 음성 에이전트로 전송됩니다. Lumora는 확정된 대화 내용을 텍스트로 저장하며, 에이전트 설정에 따라 Foundry에서도 대화 오디오를 저장할 수 있습니다.",
+    "에이전트가 듣고 답할 수 있도록 음성이 AI 서비스로 전송됩니다. Lumora는 대화를 텍스트로 저장하며 오디오는 저장하지 않습니다.",
   "chat.voice.unsupported":
     "음성 기능을 사용할 수 없습니다. HTTPS 또는 localhost에서 지원되는 Chrome이나 Safari 브라우저를 사용하세요. 텍스트 채팅은 계속 이용할 수 있습니다.",
   "chat.voice.permission":
@@ -1199,12 +1179,12 @@ export const ko: Record<MessageKey, string> = {
     "음성 연결이 끊어졌습니다. 네트워크를 확인한 후 다시 시도하세요.",
   "chat.voice.playback":
     "오디오 재생에 실패했습니다. 답변은 대화에 남아 있습니다. 음성 기능을 다시 시도해 계속하세요.",
-  "chat.voice.agentNotConfigured":
-    "이 Lumora 에이전트는 음성 기능이 설정되어 있지 않습니다. 에이전트 카탈로그에서 Foundry Voice 에이전트를 연결한 후 다시 시도하세요.",
+  "chat.voice.unavailable":
+    "이 에이전트는 현재 음성 대화를 지원하지 않습니다. 텍스트 채팅은 계속 이용할 수 있습니다.",
   "chat.voice.agentNotReady":
-    "이 에이전트는 아직 채팅 준비가 되지 않았습니다. 프로비저닝이 완료될 때까지 기다린 후 다시 시도하세요.",
+    "이 에이전트는 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.",
   "chat.voice.providerUnavailable":
-    "Foundry가 음성 세션을 시작하지 못했습니다. 백엔드의 Foundry 프로젝트 접근 권한과 설정된 에이전트 이름 및 버전을 확인하세요.",
+    "지금은 음성 대화를 시작할 수 없습니다. 잠시 후 다시 시도하거나 텍스트로 채팅하세요.",
   "chat.voice.usageLimit":
     "요금제의 채팅 한도를 모두 사용하여 음성 대화가 종료되었습니다. 한도가 재설정되는 시간은 요금제에서 확인하세요.",
   "chat.stopped":
@@ -2242,7 +2222,7 @@ export const ko: Record<MessageKey, string> = {
   "aiModels.type.image": "이미지",
   "aiModels.type.transcription": "음성 텍스트 변환",
   "aiModels.type.textToSpeech": "텍스트 음성 변환",
-  "aiModels.type.realtimeAudio": "실시간 오디오",
+  "aiModels.type.realtimeAudio": "음성 (실시간)",
   "aiModels.type.moderation": "모더레이션",
   "errors.forbiddenTitle": "접근 권한 없음",
   "errors.forbiddenDescription":
@@ -3909,6 +3889,11 @@ export const ko: Record<MessageKey, string> = {
   "aiModels.cacheWritePrice": "캐시 쓰기 (USD / 100만 토큰)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 이상은 프롬프트 캐시에 쓴 토큰을 과금할 수 있습니다. 비워 두면 입력으로 과금합니다.",
+  "aiModels.audioInputPrice": "오디오 입력 (USD / 100만 토큰)",
+  "aiModels.audioOutputPrice": "오디오 출력 (USD / 100만 토큰)",
+  "aiModels.audioPriceHint":
+    "음성 대화는 모델이 듣고 말하는 오디오에 대해 요금이 부과됩니다. 두 가격 모두 모델의 Azure 요금표에서 입력하세요.",
+  "aiModels.audioPriceRequired": "오디오 입력 및 출력 가격을 입력하세요.",
   "agents.page.sections": "에이전트 섹션",
   "agents.page.notFound": "이 에이전트가 없거나 열 권한이 없습니다.",
   "nav.jobSchedule": "작업 일정",

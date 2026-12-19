@@ -26,8 +26,8 @@ const {
 
 test("maps safe server rejection codes to actionable voice failures", () => {
   assert.equal(
-    mapVoiceServerFailure(VoiceServerFailureCode.VoiceAgentNotConfigured),
-    VoiceFailure.AgentNotConfigured
+    mapVoiceServerFailure(VoiceServerFailureCode.VoiceUnavailable),
+    VoiceFailure.Unavailable
   )
   assert.equal(
     mapVoiceServerFailure(VoiceServerFailureCode.AgentNotReady),
@@ -214,6 +214,15 @@ test("voice panel announces the phase and only offers interrupt while replies ar
   })
   assert.match(thinking, /chat.voice.thinking/)
   assert.doesNotMatch(thinking, /chat.voice.interrupt/)
+
+  const lookingUp = panel({
+    phase: VoicePhase.LookingUp,
+    muted: false,
+    transcript: "What is the return policy?",
+  })
+  assert.match(lookingUp, /data-phase="lookingUp"/)
+  assert.match(lookingUp, /chat.voice.lookingUp/)
+  assert.doesNotMatch(lookingUp, /chat.voice.interrupt/)
 
   const failed = panel({
     phase: VoicePhase.Error,

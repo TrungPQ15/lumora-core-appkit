@@ -4,6 +4,12 @@ import {
   baseApi,
 } from "@trungpq15/lumora-core-web/shared/api/baseApi"
 import { runAiSdkQuery } from "@trungpq15/lumora-core-web/shared/api/aiSdkQuery"
+import { apiEndpoints } from "@trungpq15/lumora-core-web/shared/api/endpointPaths"
+import { getRequest } from "@trungpq15/lumora-core-web/shared/api/requestBuilders"
+import {
+  agentVoiceAvailabilitySchema,
+  type AgentVoiceAvailability,
+} from "@trungpq15/lumora-core-web/features/agentChat/model/agentChatContracts"
 import type {
   AgentMessageFeedback,
   AgentMessageFeedbackResponse,
@@ -290,6 +296,17 @@ export const agentChatApi = baseApi.injectEndpoints({
         ),
       providesTags: [{ type: ApiTag.Agents, id: ApiTagId.List }],
     }),
+    // Voice needs a voice model in the catalog and an agent that asks for no inputs first.
+    getAgentVoiceAvailability: build.query<AgentVoiceAvailability, string>({
+      query: (agentId) =>
+        getRequest(apiEndpoints.agents.voiceAvailability(agentId)),
+      transformResponse: (response: unknown) =>
+        agentVoiceAvailabilitySchema.parse(response),
+      providesTags: (_result, _error, agentId) => [
+        { type: ApiTag.Agents, id: agentId },
+        { type: ApiTag.AiModelDeployments, id: ApiTagId.List },
+      ],
+    }),
     createAgentVoiceTicket: build.mutation<AgentVoiceTicketResponse, string>({
       queryFn: (agentId, api, extraOptions, baseQuery) =>
         runAiSdkQuery(baseQuery, api, extraOptions, (client) =>
@@ -374,6 +391,7 @@ function packDataTags(packId: string) {
 export const {
   useListChatAgentsQuery,
   useCreateAgentVoiceTicketMutation,
+  useGetAgentVoiceAvailabilityQuery,
   useSendAgentChatMessageMutation,
   useStreamAgentChatMessageMutation,
   useListChatModelsQuery,

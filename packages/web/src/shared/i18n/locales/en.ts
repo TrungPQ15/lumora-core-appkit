@@ -852,28 +852,7 @@ export const en = {
     "Provision this agent first. Only ready agents can be published.",
   "agents.chatRequiresReady":
     "Provision this agent first. Only ready agents can be used for chat.",
-  "agents.configureVoice": "Configure voice agent",
-  "agents.voiceBindingTitle": "Connect a Foundry voice agent",
-  "agents.voiceBindingDescription":
-    "Use an existing voice-based prompt agent from the same Foundry project. Its saved model, instructions, voice, and tools remain managed in Foundry.",
-  "agents.interactionMode": "Interaction mode",
-  "agents.textAgent": "Text",
-  "agents.voiceAgent": "Voice",
-  "agents.providerVoiceAgentName": "Foundry voice agent name",
-  "agents.providerVoiceAgentVersion": "Tested version (optional)",
-  "agents.providerVoiceAgentVersionHint":
-    "Leave blank to use Foundry's active version. Pin the tested version for repeatable comparisons.",
-  "agents.voicePrice.title": "Voice prices (USD / 1M tokens)",
-  "agents.voicePrice.hint":
-    "Copy them from your provider's price list for the model this voice agent runs on. Voice conversations count against plan limits with these prices; cached input uses the text input price when empty.",
-  "agents.voicePrice.textInput": "Text input",
-  "agents.voicePrice.cachedInput": "Cached input",
-  "agents.voicePrice.textOutput": "Text output",
-  "agents.voicePrice.audioInput": "Audio input",
-  "agents.voicePrice.audioOutput": "Audio output",
   "agents.agentReady": "Agent is ready",
-  "agents.voiceBindingFailed":
-    "Could not save the voice agent connection. Check that the voice agent name exists in the Foundry project.",
   "agents.archiveFailed": "We could not archive this agent.",
   "agents.deleteTitle": "Delete agent",
   "agents.deleteConfirm":
@@ -1180,10 +1159,11 @@ export const en = {
   "chat.stop": "Stop",
   "chat.voice.title": "Voice",
   "chat.voice.start": "Start voice conversation",
-  "chat.voice.connecting": "Connecting to voice agent…",
+  "chat.voice.connecting": "Connecting…",
   "chat.voice.listening": "Listening…",
   "chat.voice.speaking": "Speaking…",
   "chat.voice.thinking": "Waiting for replies…",
+  "chat.voice.lookingUp": "Looking it up…",
   "chat.voice.muted": "Microphone muted",
   "chat.voice.error": "Voice paused",
   "chat.voice.mute": "Mute microphone",
@@ -1192,7 +1172,7 @@ export const en = {
   "chat.voice.exit": "End voice conversation",
   "chat.voice.language": "Spoken language",
   "chat.voice.consent":
-    "Microphone audio is streamed to your configured Microsoft Foundry voice agent. Lumora saves confirmed transcripts; Foundry may also store conversation audio if enabled in the agent.",
+    "Your voice is sent to an AI service so the agent can hear and answer you. Lumora keeps the conversation as text, not the audio.",
   "chat.voice.unsupported":
     "Voice is unavailable. Use a supported Chrome or Safari browser over HTTPS or localhost. Text chat is still available.",
   "chat.voice.permission":
@@ -1203,12 +1183,12 @@ export const en = {
     "The voice connection was lost. Check your network, then retry.",
   "chat.voice.playback":
     "Audio playback failed. Your reply is still in the conversation. Retry voice to continue.",
-  "chat.voice.agentNotConfigured":
-    "This Lumora agent is not configured for voice. Connect a Foundry Voice agent in Agent Catalog, then retry.",
+  "chat.voice.unavailable":
+    "Voice isn't available for this agent right now. You can keep chatting by text.",
   "chat.voice.agentNotReady":
-    "This agent is not ready for chat yet. Wait for provisioning to finish, then retry.",
+    "This agent isn't ready yet. Try again in a moment.",
   "chat.voice.providerUnavailable":
-    "Foundry could not start the voice session. Check the backend's Foundry project access and the configured agent name and version.",
+    "Voice couldn't start right now. Try again in a moment, or keep chatting by text.",
   "chat.voice.usageLimit":
     "You've used your plan's chat allowance, so the voice conversation ended. See your plan for when it resets.",
   "chat.stopped": "Response stopped. Partial text is not saved to history.",
@@ -2247,7 +2227,7 @@ export const en = {
   "aiModels.type.image": "Image",
   "aiModels.type.transcription": "Transcription",
   "aiModels.type.textToSpeech": "Text to speech",
-  "aiModels.type.realtimeAudio": "Realtime audio",
+  "aiModels.type.realtimeAudio": "Voice (realtime)",
   "aiModels.type.moderation": "Moderation",
   "errors.forbiddenTitle": "Access denied",
   "errors.forbiddenDescription":
@@ -3935,6 +3915,11 @@ export const en = {
   "aiModels.cacheWritePrice": "Cache write (USD / 1M tokens)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 and later may bill tokens written to the prompt cache. Empty: billed as input.",
+  "aiModels.audioInputPrice": "Audio input (USD / 1M tokens)",
+  "aiModels.audioOutputPrice": "Audio output (USD / 1M tokens)",
+  "aiModels.audioPriceHint":
+    "Voice conversations are billed for the audio the model hears and speaks. Copy both prices from the model's Azure pricing.",
+  "aiModels.audioPriceRequired": "Enter the audio input and output prices.",
   "agents.page.sections": "Agent sections",
   "agents.page.notFound": "This agent does not exist or you cannot open it.",
   "nav.jobSchedule": "Job schedule",
