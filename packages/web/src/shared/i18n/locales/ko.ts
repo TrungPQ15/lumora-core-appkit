@@ -1596,7 +1596,9 @@ export const ko: Record<MessageKey, string> = {
     "플랫폼에 연결할 수 없습니다. 나중에 다시 시도하세요",
   "inbox.failure.rejected": "플랫폼이 메시지를 거부했습니다",
   "inbox.attachment": "[고객이 파일 또는 스티커를 보냈습니다]",
-  "inbox.fileNotKept.Unsupported": "저장되지 않음: 이 종류의 파일은 여기서 열 수 없습니다",
+  "inbox.attachmentPreview": "[첨부 파일]",
+  "inbox.fileNotKept.Unsupported":
+    "저장되지 않음: 이 종류의 파일은 여기서 열 수 없습니다",
   "inbox.fileNotKept.TooLarge": "저장되지 않음: 10MB 초과",
   "inbox.fileNotKept.Failed": "저장되지 않음: 다운로드 실패",
   "inbox.fileKind.photo": "사진",

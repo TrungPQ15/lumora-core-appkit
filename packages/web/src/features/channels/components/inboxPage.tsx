@@ -262,7 +262,7 @@ function ConversationRow({
             </time>
           </span>
           <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-            {messageText(
+            {previewText(
               conversation.lastMessageKind,
               conversation.lastMessagePreview,
               t
@@ -301,14 +301,39 @@ function ConversationView({
   const drafts = useInboxAttachments(conversationId, setError)
   const downloads = useInboxAttachmentDownloads(conversationId)
   const thread = useRef<HTMLDivElement>(null)
+  // Whether the reader is at the newest message; a photo that loads later keeps them there.
+  const atEnd = useRef(true)
   const messages = detail.data?.messages ?? []
   const lastId = messages.at(-1)?.id
+  const shown = Boolean(detail.data)
 
   useEffect(() => {
     // Scrolls the message list only: scrollIntoView would also scroll the page.
     const list = thread.current
-    if (list) list.scrollTop = list.scrollHeight
+    if (!list) return
+    list.scrollTop = list.scrollHeight
+    atEnd.current = true
   }, [lastId])
+
+  useEffect(() => {
+    // Photos load after the list has scrolled to the end and make it taller (2026-12-19).
+    const list = thread.current
+    if (!list) return
+    const onScroll = () => {
+      atEnd.current =
+        list.scrollHeight - list.scrollTop - list.clientHeight < 64
+    }
+    // "load" does not bubble, so the list listens while it is captured.
+    const onLoad = () => {
+      if (atEnd.current) list.scrollTop = list.scrollHeight
+    }
+    list.addEventListener("scroll", onScroll, { passive: true })
+    list.addEventListener("load", onLoad, true)
+    return () => {
+      list.removeEventListener("scroll", onScroll)
+      list.removeEventListener("load", onLoad, true)
+    }
+  }, [shown])
 
   if (detail.isLoading)
     return (
@@ -588,12 +613,20 @@ function MessageBubble({
               : messageText(message.kind, message.text, t)}
           </p>
         ) : null}
+        {/* A photo is shown at a readable size and opens full size when clicked. */}
         {kept.length ? (
-          <ChatAttachmentList
-            attachments={kept}
-            downloads={downloads}
-            inlineImages
-          />
+          <div
+            className={cn(
+              "flex max-w-sm [&_img]:max-h-72",
+              fromCustomer ? "justify-start" : "ml-auto justify-end"
+            )}
+          >
+            <ChatAttachmentList
+              attachments={kept}
+              downloads={downloads}
+              inlineImages
+            />
+          </div>
         ) : null}
         {notKept.map((file) => (
           <p
@@ -628,7 +661,14 @@ function MessageBubble({
 }
 
 // Files that were not kept are named by the server after their kind when the app gave no name.
-const fileKinds = ["photo", "file", "sticker", "video", "audio", "voice"] as const
+const fileKinds = [
+  "photo",
+  "file",
+  "sticker",
+  "video",
+  "audio",
+  "voice",
+] as const
 
 function fileLabel(file: ChannelAttachment, t: Translate): string {
   const kind = fileKinds.find((item) => item === file.fileName)
@@ -641,6 +681,18 @@ function notKeptReason(
   return file.status === "TooLarge" || file.status === "Failed"
     ? file.status
     : "Unsupported"
+}
+
+/** The list does not say who wrote the last message, so a file there is named without its author. */
+function previewText(
+  kind: Conversation["lastMessageKind"],
+  text: string,
+  t: Translate
+) {
+  if (kind !== "Attachment") return text
+  return text.trim()
+    ? `${t("inbox.attachmentPreview")} ${text}`
+    : t("inbox.attachmentPreview")
 }
 
 /** An attachment from before files were kept (2026-12-19) shows as such, with its caption when it has one. */

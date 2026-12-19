@@ -1599,7 +1599,9 @@ export const en = {
   "inbox.failure.network": "the platform could not be reached; try again later",
   "inbox.failure.rejected": "the platform refused the message",
   "inbox.attachment": "[The customer sent a file or sticker]",
-  "inbox.fileNotKept.Unsupported": "not kept: this kind of file can't be opened here",
+  "inbox.attachmentPreview": "[Attachment]",
+  "inbox.fileNotKept.Unsupported":
+    "not kept: this kind of file can't be opened here",
   "inbox.fileNotKept.TooLarge": "not kept: over 10 MB",
   "inbox.fileNotKept.Failed": "not kept: the download failed",
   "inbox.fileKind.photo": "Photo",

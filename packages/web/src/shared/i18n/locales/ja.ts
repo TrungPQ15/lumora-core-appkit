@@ -1615,7 +1615,9 @@ export const ja: Record<MessageKey, string> = {
     "プラットフォームに接続できませんでした。後で再試行してください",
   "inbox.failure.rejected": "プラットフォームがメッセージを拒否しました",
   "inbox.attachment": "[顧客がファイルかスタンプを送りました]",
-  "inbox.fileNotKept.Unsupported": "保存されていません: この種類のファイルはここでは開けません",
+  "inbox.attachmentPreview": "[添付ファイル]",
+  "inbox.fileNotKept.Unsupported":
+    "保存されていません: この種類のファイルはここでは開けません",
   "inbox.fileNotKept.TooLarge": "保存されていません: 10 MB を超えています",
   "inbox.fileNotKept.Failed": "保存されていません: ダウンロードに失敗しました",
   "inbox.fileKind.photo": "写真",

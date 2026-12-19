@@ -1507,6 +1507,7 @@ export const zh: Record<MessageKey, string> = {
   "inbox.failure.network": "无法连接到平台，请稍后重试",
   "inbox.failure.rejected": "平台拒绝了此消息",
   "inbox.attachment": "[客户发送了文件或贴纸]",
+  "inbox.attachmentPreview": "[附件]",
   "inbox.fileNotKept.Unsupported": "未保存：此类文件无法在此打开",
   "inbox.fileNotKept.TooLarge": "未保存：超过 10 MB",
   "inbox.fileNotKept.Failed": "未保存：下载失败",

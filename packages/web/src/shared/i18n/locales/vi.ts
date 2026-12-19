@@ -1600,7 +1600,9 @@ export const vi: Record<MessageKey, string> = {
   "inbox.failure.network": "không kết nối được tới nền tảng, thử lại sau",
   "inbox.failure.rejected": "nền tảng từ chối tin nhắn",
   "inbox.attachment": "[Khách gửi tệp hoặc nhãn dán]",
-  "inbox.fileNotKept.Unsupported": "không lưu: loại tệp này không mở được ở đây",
+  "inbox.attachmentPreview": "[Tệp đính kèm]",
+  "inbox.fileNotKept.Unsupported":
+    "không lưu: loại tệp này không mở được ở đây",
   "inbox.fileNotKept.TooLarge": "không lưu: lớn hơn 10 MB",
   "inbox.fileNotKept.Failed": "không lưu: tải về không thành công",
   "inbox.fileKind.photo": "Ảnh",
