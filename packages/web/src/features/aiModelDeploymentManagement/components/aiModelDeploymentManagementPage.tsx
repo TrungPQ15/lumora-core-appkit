@@ -57,6 +57,7 @@ import {
   type AiModelDeploymentId,
 } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/model/aiModelDeploymentContracts"
 import { formatUsd } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/model/aiModelDeploymentPricing"
+import { aiModelTypeLabelKeys } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/model/aiModelTypeLabels"
 import { AiModelDeploymentDetailsDialog } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/components/aiModelDeploymentDetailsDialog"
 import { AiModelDeploymentEditorDialog } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/components/aiModelDeploymentEditorDialog"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
@@ -175,16 +176,6 @@ export function AiModelDeploymentManagementPage() {
 
   const pagination = useClientPagination(deployments)
   const isActionLoading = enableState.isLoading || disableState.isLoading
-  const typeLabels: Record<AiModelType, string> = {
-    [AiModelType.Chat]: t("aiModels.type.chat"),
-    [AiModelType.Embedding]: t("aiModels.type.embedding"),
-    [AiModelType.Image]: t("aiModels.type.image"),
-    [AiModelType.Transcription]: t("aiModels.type.transcription"),
-    [AiModelType.TextToSpeech]: t("aiModels.type.textToSpeech"),
-    [AiModelType.RealtimeAudio]: t("aiModels.type.realtimeAudio"),
-    [AiModelType.Moderation]: t("aiModels.type.moderation"),
-  }
-
   function formatDate(value: string): string {
     return new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(
       new Date(value)
@@ -271,14 +262,14 @@ export function AiModelDeploymentManagementPage() {
                   <SelectValue>
                     {filters.type === "all"
                       ? t("aiModels.allTypes")
-                      : typeLabels[filters.type]}
+                      : t(aiModelTypeLabelKeys[filters.type])}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">{t("aiModels.allTypes")}</SelectItem>
                   {Object.values(AiModelType).map((type) => (
                     <SelectItem key={type} value={type}>
-                      {typeLabels[type]}
+                      {t(aiModelTypeLabelKeys[type])}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -467,7 +458,7 @@ export function AiModelDeploymentManagementPage() {
                       <span className="mt-1.5 flex flex-wrap items-center gap-1.5 sm:hidden">
                         <ModelDeploymentTypeBadge
                           internalLabel={t("aiModels.systemInternal")}
-                          label={typeLabels[deployment.type]}
+                          label={t(aiModelTypeLabelKeys[deployment.type])}
                           type={deployment.type}
                         />
                         <ModelDeploymentStatusBadge
@@ -496,7 +487,7 @@ export function AiModelDeploymentManagementPage() {
                       <div className="flex flex-col items-start gap-1">
                         <ModelDeploymentTypeBadge
                           internalLabel={t("aiModels.systemInternal")}
-                          label={typeLabels[deployment.type]}
+                          label={t(aiModelTypeLabelKeys[deployment.type])}
                           type={deployment.type}
                         />
                         {deployment.type === AiModelType.Chat ? (

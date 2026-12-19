@@ -378,8 +378,6 @@ export const ko: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "매핑 저장",
   "settings.agentMapping.addTitle": "새 매핑",
   "settings.agentMapping.add": "매핑 추가",
-  "settings.agentMapping.requires": "모드",
-  "settings.agentMapping.noBinding": "프로비저닝되지 않음",
   "settings.agentMapping.notReady": "준비되지 않음",
   "settings.agentMapping.status.active": "활성",
   "settings.agentMapping.status.unusable": "에이전트 사용 불가",
@@ -747,6 +745,10 @@ export const ko: Record<MessageKey, string> = {
   "users.rolesSaveFailed": "이 사용자의 역할을 저장할 수 없습니다.",
   "users.platformRoles": "플랫폼 역할 (계정 전체)",
   "users.tenantRoles": "이 워크스페이스의 역할",
+  "users.roleAboveYou":
+    "이 역할에는 내가 없는 권한이 있어 부여하거나 해제할 수 없습니다.",
+  "users.personAboveYou":
+    "이 사람은 내가 없는 권한을 가지고 있어 역할을 보기만 할 수 있습니다.",
   "users.invite": "사용자 초대",
   "users.name": "이름",
   "users.lastActive": "최근 활동",
@@ -777,6 +779,7 @@ export const ko: Record<MessageKey, string> = {
   "permissions.deleted": "역할이 삭제되었습니다.",
   "permissions.deleteFailed": "이 역할을 삭제할 수 없습니다.",
   "permissions.readOnly": "읽기 전용",
+  "permissions.notHeld": "이 권한이 없어서 역할에 부여할 수 없습니다.",
   "permissions.platformRoleHelp":
     "모든 워크스페이스에서 계정 전체에 적용되며 플랫폼 권한만 가집니다. 이 워크스페이스의 역할이라면 선택하지 마세요.",
   "permissions.platformRole": "플랫폼 역할",
@@ -848,28 +851,7 @@ export const ko: Record<MessageKey, string> = {
     "먼저 이 에이전트를 프로비저닝하세요. 준비된 에이전트만 게시할 수 있습니다.",
   "agents.chatRequiresReady":
     "먼저 이 에이전트를 프로비저닝하세요. 준비된 에이전트만 채팅에 사용할 수 있습니다.",
-  "agents.configureVoice": "음성 에이전트 설정",
-  "agents.voiceBindingTitle": "Foundry 음성 에이전트 연결",
-  "agents.voiceBindingDescription":
-    "같은 Foundry 프로젝트의 기존 음성 기반 프롬프트 에이전트를 사용합니다. 저장된 모델, 지침, 음성 및 도구는 Foundry에서 관리됩니다.",
-  "agents.interactionMode": "상호작용 모드",
-  "agents.textAgent": "텍스트",
-  "agents.voiceAgent": "음성",
-  "agents.providerVoiceAgentName": "Foundry 음성 에이전트 이름",
-  "agents.providerVoiceAgentVersion": "테스트 버전 (선택 사항)",
-  "agents.providerVoiceAgentVersionHint":
-    "비워두면 Foundry의 활성 버전을 사용합니다. 테스트한 버전을 고정하여 반복 비교에 활용하세요.",
-  "agents.voicePrice.title": "음성 가격 (USD / 100만 토큰)",
-  "agents.voicePrice.hint":
-    "이 음성 에이전트가 사용하는 모델의 제공업체 가격표에서 가져오세요. 음성 대화는 이 가격으로 요금제 한도에서 차감되며, 캐시 입력을 비워 두면 텍스트 입력 가격으로 계산합니다.",
-  "agents.voicePrice.textInput": "텍스트 입력",
-  "agents.voicePrice.cachedInput": "캐시 입력",
-  "agents.voicePrice.textOutput": "텍스트 출력",
-  "agents.voicePrice.audioInput": "오디오 입력",
-  "agents.voicePrice.audioOutput": "오디오 출력",
   "agents.agentReady": "에이전트가 준비되었습니다",
-  "agents.voiceBindingFailed":
-    "음성 에이전트 연결을 저장할 수 없습니다. Foundry 프로젝트에 해당 음성 에이전트 이름이 있는지 확인하세요.",
   "agents.archiveFailed": "이 에이전트를 보관할 수 없습니다.",
   "agents.deleteTitle": "에이전트 삭제",
   "agents.deleteConfirm":
@@ -925,9 +907,9 @@ export const ko: Record<MessageKey, string> = {
   "agents.membersLoadFailed": "에이전트 멤버를 불러올 수 없습니다.",
   "agents.membersReadOnly":
     "에이전트 소유자만 멤버를 초대하거나 변경할 수 있습니다.",
-  "agents.selectedModels": "사용 가능한 채팅 모델",
+  "agents.selectedModels": "모델",
   "agents.selectedModelsDescription":
-    "카탈로그에서 활성화된 Microsoft Foundry 채팅 배포를 하나 이상 선택하고 기본 모델을 지정하세요.",
+    "채팅 모델은 텍스트 대화에서 답합니다. 음성 모델을 선택하면 음성 대화에서 그 모델이 답합니다.",
   "agents.functions": "LumoraOntology 함수",
   "agents.functionsDescription":
     "응답할 때 이 에이전트가 할 수 있는 작업을 선택하세요. 함수는 동작할 수 있을 때만 제공됩니다(예: 지식 파일이나 채팅 첨부 파일이 있을 때).",
@@ -1080,6 +1062,16 @@ export const ko: Record<MessageKey, string> = {
     "활성화된 Microsoft Foundry 채팅 배포가 없습니다. 먼저 AI 모델 배포에서 추가하거나 활성화하세요.",
   "agents.defaultModel": "기본 모델",
   "agents.defaultModelPlaceholder": "기본 모델 선택",
+  "agents.noVoiceModels":
+    "활성화되어 관리자에게 표시되는 음성 모델이 없습니다. 에이전트가 음성으로 대화하도록 AI 모델에서 음성 유형 모델을 추가하세요.",
+  "agents.noVoiceModelHint": "채팅에 음성 버튼이 표시되지 않습니다.",
+  "agents.noVoiceModel": "음성 사용 안 함",
+  "agents.voiceModelHint":
+    "음성 대화에 사용할 모델을 하나 선택하거나 사용하지 않음을 선택하세요.",
+  "agents.voiceModel": "음성",
+  "agents.chatModelsHint":
+    "모델을 하나 이상 선택한 다음 기본 모델을 지정하세요.",
+  "agents.chatModels": "채팅",
   "agents.selectDefaultModel":
     "최소 한 개 이상의 모델을 선택하고 기본 모델을 지정하세요.",
   "agents.saveAgent": "에이전트 저장",
@@ -1176,10 +1168,11 @@ export const ko: Record<MessageKey, string> = {
   "chat.stop": "중지",
   "chat.voice.title": "음성",
   "chat.voice.start": "음성 대화 시작",
-  "chat.voice.connecting": "음성 에이전트에 연결 중…",
+  "chat.voice.connecting": "연결 중…",
   "chat.voice.listening": "듣는 중…",
   "chat.voice.speaking": "말하는 중…",
   "chat.voice.thinking": "답변을 기다리는 중…",
+  "chat.voice.lookingUp": "찾아보는 중…",
   "chat.voice.muted": "마이크 음소거됨",
   "chat.voice.error": "음성 일시 중지됨",
   "chat.voice.mute": "마이크 음소거",
@@ -1188,7 +1181,7 @@ export const ko: Record<MessageKey, string> = {
   "chat.voice.exit": "음성 대화 종료",
   "chat.voice.language": "음성 언어",
   "chat.voice.consent":
-    "마이크 오디오는 설정된 Microsoft Foundry 음성 에이전트로 전송됩니다. Lumora는 확정된 대화 내용을 텍스트로 저장하며, 에이전트 설정에 따라 Foundry에서도 대화 오디오를 저장할 수 있습니다.",
+    "에이전트가 듣고 답할 수 있도록 음성이 AI 서비스로 전송됩니다. Lumora는 대화를 텍스트로 저장하며 오디오는 저장하지 않습니다.",
   "chat.voice.unsupported":
     "음성 기능을 사용할 수 없습니다. HTTPS 또는 localhost에서 지원되는 Chrome이나 Safari 브라우저를 사용하세요. 텍스트 채팅은 계속 이용할 수 있습니다.",
   "chat.voice.permission":
@@ -1199,12 +1192,12 @@ export const ko: Record<MessageKey, string> = {
     "음성 연결이 끊어졌습니다. 네트워크를 확인한 후 다시 시도하세요.",
   "chat.voice.playback":
     "오디오 재생에 실패했습니다. 답변은 대화에 남아 있습니다. 음성 기능을 다시 시도해 계속하세요.",
-  "chat.voice.agentNotConfigured":
-    "이 Lumora 에이전트는 음성 기능이 설정되어 있지 않습니다. 에이전트 카탈로그에서 Foundry Voice 에이전트를 연결한 후 다시 시도하세요.",
+  "chat.voice.unavailable":
+    "이 에이전트는 현재 음성 대화를 지원하지 않습니다. 텍스트 채팅은 계속 이용할 수 있습니다.",
   "chat.voice.agentNotReady":
-    "이 에이전트는 아직 채팅 준비가 되지 않았습니다. 프로비저닝이 완료될 때까지 기다린 후 다시 시도하세요.",
+    "이 에이전트는 아직 준비되지 않았습니다. 잠시 후 다시 시도하세요.",
   "chat.voice.providerUnavailable":
-    "Foundry가 음성 세션을 시작하지 못했습니다. 백엔드의 Foundry 프로젝트 접근 권한과 설정된 에이전트 이름 및 버전을 확인하세요.",
+    "지금은 음성 대화를 시작할 수 없습니다. 잠시 후 다시 시도하거나 텍스트로 채팅하세요.",
   "chat.voice.usageLimit":
     "요금제의 채팅 한도를 모두 사용하여 음성 대화가 종료되었습니다. 한도가 재설정되는 시간은 요금제에서 확인하세요.",
   "chat.stopped":
@@ -2242,7 +2235,7 @@ export const ko: Record<MessageKey, string> = {
   "aiModels.type.image": "이미지",
   "aiModels.type.transcription": "음성 텍스트 변환",
   "aiModels.type.textToSpeech": "텍스트 음성 변환",
-  "aiModels.type.realtimeAudio": "실시간 오디오",
+  "aiModels.type.realtimeAudio": "음성 (실시간)",
   "aiModels.type.moderation": "모더레이션",
   "errors.forbiddenTitle": "접근 권한 없음",
   "errors.forbiddenDescription":
@@ -3833,6 +3826,9 @@ export const ko: Record<MessageKey, string> = {
   "audit.subject.ontologyActionProposal": "작업 제안",
   "audit.subject.ontologyActionLogEntry": "작업 기록",
   "audit.subject.platform": "플랫폼",
+  "audit.subject.rolePermission": "역할 권한",
+  "audit.subject.userRole": "사용자 역할",
+  "audit.subject.role": "역할",
   "audit.verb.created": "생성됨",
   "audit.verb.updated": "업데이트됨",
   "audit.verb.deleted": "삭제됨",
@@ -3870,6 +3866,8 @@ export const ko: Record<MessageKey, string> = {
   "audit.verb.queued": "대기열에 추가됨",
   "audit.verb.upserted": "저장됨",
   "audit.verb.moved": "이동됨",
+  "audit.verb.deactivated": "꺼짐",
+  "audit.verb.activated": "켜짐",
   "audit.whole.platformSystemEvent": "시스템 이벤트",
   "audit.whole.manualGrant": "요금제 수동 부여",
   "agents.inUse": "사용 중",
@@ -3909,6 +3907,18 @@ export const ko: Record<MessageKey, string> = {
   "aiModels.cacheWritePrice": "캐시 쓰기 (USD / 100만 토큰)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 이상은 프롬프트 캐시에 쓴 토큰을 과금할 수 있습니다. 비워 두면 입력으로 과금합니다.",
+  "aiModels.audioInputPrice": "오디오 입력 (USD / 100만 토큰)",
+  "aiModels.audioOutputPrice": "오디오 출력 (USD / 100만 토큰)",
+  "aiModels.audioPriceHint":
+    "음성 대화는 모델이 듣고 말하는 오디오에 요금이 부과됩니다. 모델의 Azure 가격표에서 가격을 입력하세요. 캐시 가격이 비어 있으면 오디오 입력 가격으로 계산합니다.",
+  "aiModels.audioPriceRequired": "오디오 입력 및 출력 가격을 입력하세요.",
+  "aiModels.cachedAudioAboveInput":
+    "캐시된 오디오 입력 가격은 오디오 입력 가격보다 높을 수 없습니다.",
+  "aiModels.cachedAudioInputPrice": "캐시된 오디오 입력 (USD / 100만 토큰)",
+  "aiModels.audioPrices": "오디오",
+  "aiModels.textPricesHint":
+    "음성도 텍스트 토큰을 사용합니다: 에이전트 지침, 도구 결과, 다시 읽는 대화 기록, 에이전트가 쓰는 텍스트입니다.",
+  "aiModels.textPrices": "텍스트",
   "agents.page.sections": "에이전트 섹션",
   "agents.page.notFound": "이 에이전트가 없거나 열 권한이 없습니다.",
   "nav.jobSchedule": "작업 일정",
@@ -4856,7 +4866,7 @@ export const ko: Record<MessageKey, string> = {
   "errors.code.ROLE_OWNER_FIXED":
     "소유자 역할은 항상 테넌트의 모든 권한을 가지며 활성 상태입니다.",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "본인이 가진 권한만 부여할 수 있습니다.",
+    "본인에게 없는 권한이 필요합니다. 역할과 권한은 본인이 가진 권한 범위 안에서만 부여, 변경, 제거할 수 있습니다.",
   "errors.code.ROLE_WRONG_SCOPE":
     "플랫폼 역할에는 플랫폼 권한만, 테넌트 역할에는 테넌트 권한만 줄 수 있습니다.",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -4981,7 +4991,8 @@ export const ko: Record<MessageKey, string> = {
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
     "선택한 모델이 비활성화되어 있습니다.",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "선택한 모델은 채팅을 지원해야 합니다.",
+    "선택한 모델은 채팅 모델 또는 음성 모델이어야 합니다.",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "음성 모델은 하나만 선택할 수 있습니다.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "선택한 모델은 에이전트 설정에 사용할 수 없습니다.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":
@@ -5445,6 +5456,14 @@ export const ko: Record<MessageKey, string> = {
     "음성 가격은 음성일 때만 설정할 수 있습니다.",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "캐시 입력 가격은 입력 가격보다 높을 수 없습니다.",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "음성 모델은 캐시 쓰기 요금이 없습니다. 캐시 쓰기 가격은 비워 두세요.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "오디오 가격은 음성 모델에만 있습니다.",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "캐시된 오디오 입력 가격은 오디오 입력 가격보다 높을 수 없습니다.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED":
+    "오디오 입력 및 출력 가격을 입력하세요.",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "기존 Microsoft Foundry 배포의 정확한 이름을 입력해 주세요.",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":

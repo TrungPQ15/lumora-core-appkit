@@ -387,8 +387,6 @@ export const ja: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "マッピングを保存",
   "settings.agentMapping.addTitle": "新しいマッピング",
   "settings.agentMapping.add": "マッピングを追加",
-  "settings.agentMapping.requires": "モード",
-  "settings.agentMapping.noBinding": "未プロビジョニング",
   "settings.agentMapping.notReady": "準備未完了",
   "settings.agentMapping.status.active": "有効",
   "settings.agentMapping.status.unusable": "エージェント使用不可",
@@ -758,6 +756,10 @@ export const ja: Record<MessageKey, string> = {
   "users.rolesSaveFailed": "このユーザーのロールを保存できませんでした。",
   "users.platformRoles": "プラットフォームロール（アカウント全体）",
   "users.tenantRoles": "このワークスペースのロール",
+  "users.roleAboveYou":
+    "このロールにはあなたにない権限があるため、付与も解除もできません。",
+  "users.personAboveYou":
+    "この人はあなたにない権限を持っているため、ロールは表示のみできます。",
   "users.invite": "ユーザーを招待",
   "users.name": "名前",
   "users.lastActive": "最終アクセス",
@@ -788,6 +790,8 @@ export const ja: Record<MessageKey, string> = {
   "permissions.deleted": "ロールを削除しました。",
   "permissions.deleteFailed": "このロールを削除できませんでした。",
   "permissions.readOnly": "読み取り専用",
+  "permissions.notHeld":
+    "あなたはこの権限を持っていないため、ロールに付与できません。",
   "permissions.platformRoleHelp":
     "すべてのワークスペースでアカウント全体に適用され、プラットフォーム権限のみを持ちます。このワークスペースのロールにする場合はチェックしないでください。",
   "permissions.platformRole": "プラットフォームロール",
@@ -859,28 +863,7 @@ export const ja: Record<MessageKey, string> = {
     "先にエージェントをプロビジョニングしてください。公開できるのは準備完了のエージェントのみです。",
   "agents.chatRequiresReady":
     "先にエージェントをプロビジョニングしてください。チャットを利用できるのは準備完了のエージェントのみです。",
-  "agents.configureVoice": "音声エージェントを設定",
-  "agents.voiceBindingTitle": "Foundry音声エージェントを接続",
-  "agents.voiceBindingDescription":
-    "同じFoundryプロジェクトにある既存の音声プロンプトエージェントを使用します。保存済みのモデル、指示、音声、ツールはFoundryで管理します。",
-  "agents.interactionMode": "対話モード",
-  "agents.textAgent": "テキスト",
-  "agents.voiceAgent": "音声",
-  "agents.providerVoiceAgentName": "Foundry音声エージェント名",
-  "agents.providerVoiceAgentVersion": "テスト済みバージョン（任意）",
-  "agents.providerVoiceAgentVersionHint":
-    "空欄の場合はFoundryのアクティブなバージョンを使用します。比較を再現できるよう、テスト済みバージョンを指定してください。",
-  "agents.voicePrice.title": "音声の料金（USD / 100 万トークン）",
-  "agents.voicePrice.hint":
-    "この音声エージェントが使うモデルについて、プロバイダーの価格表から入力してください。音声会話はこの料金でプランの枠から差し引かれます。キャッシュ入力が空欄の場合はテキスト入力の料金で計算します。",
-  "agents.voicePrice.textInput": "テキスト入力",
-  "agents.voicePrice.cachedInput": "キャッシュ入力",
-  "agents.voicePrice.textOutput": "テキスト出力",
-  "agents.voicePrice.audioInput": "オーディオ入力",
-  "agents.voicePrice.audioOutput": "オーディオ出力",
   "agents.agentReady": "エージェントの準備ができました",
-  "agents.voiceBindingFailed":
-    "音声エージェントの接続を保存できませんでした。Foundryプロジェクトにその音声エージェント名があるか確認してください。",
   "agents.archiveFailed": "エージェントをアーカイブできませんでした。",
   "agents.deleteTitle": "エージェントを削除",
   "agents.deleteConfirm":
@@ -936,9 +919,9 @@ export const ja: Record<MessageKey, string> = {
   "agents.membersLoadFailed": "エージェントのメンバーを読み込めませんでした。",
   "agents.membersReadOnly":
     "メンバーの招待や変更はエージェントのオーナーのみ可能です。",
-  "agents.selectedModels": "利用可能なチャットモデル",
+  "agents.selectedModels": "モデル",
   "agents.selectedModelsDescription":
-    "カタログから有効なMicrosoft Foundryチャットデプロイを1つ以上選び、既定のモデルを指定します。",
+    "チャットモデルはテキストの会話で答えます。音声モデルを選ぶと、音声の会話ではそのモデルが答えます。",
   "agents.functions": "LumoraOntology 関数",
   "agents.functionsDescription":
     "回答時にこのエージェントが使える機能を選びます。関数は動作できる場合のみ提供されます（ナレッジファイルやチャットの添付ファイルがある場合など）。",
@@ -1094,6 +1077,15 @@ export const ja: Record<MessageKey, string> = {
     "有効で管理者に表示されるMicrosoft Foundryチャットデプロイがありません。先にAIモデルで追加または有効化してください。",
   "agents.defaultModel": "既定のモデル",
   "agents.defaultModelPlaceholder": "既定のモデルを選択",
+  "agents.noVoiceModels":
+    "有効で管理者に表示される音声モデルがありません。エージェントが音声で話せるよう、AIモデルで音声タイプのモデルを追加してください。",
+  "agents.noVoiceModelHint": "チャットに音声ボタンを表示しません。",
+  "agents.noVoiceModel": "音声を使わない",
+  "agents.voiceModelHint":
+    "音声の会話に使うモデルを1つ選ぶか、使わないを選びます。",
+  "agents.voiceModel": "音声",
+  "agents.chatModelsHint": "モデルを1つ以上選び、既定のモデルを指定します。",
+  "agents.chatModels": "チャット",
   "agents.selectDefaultModel":
     "1つ以上のモデルを選び、既定のモデルを指定してください。",
   "agents.saveAgent": "エージェントを保存",
@@ -1191,10 +1183,11 @@ export const ja: Record<MessageKey, string> = {
   "chat.stop": "停止",
   "chat.voice.title": "音声",
   "chat.voice.start": "音声会話を開始",
-  "chat.voice.connecting": "音声エージェントに接続中…",
+  "chat.voice.connecting": "接続中…",
   "chat.voice.listening": "聞き取り中…",
   "chat.voice.speaking": "読み上げ中…",
   "chat.voice.thinking": "返信を待っています…",
+  "chat.voice.lookingUp": "調べています…",
   "chat.voice.muted": "マイクはミュート中",
   "chat.voice.error": "音声を一時停止",
   "chat.voice.mute": "マイクをミュート",
@@ -1203,7 +1196,7 @@ export const ja: Record<MessageKey, string> = {
   "chat.voice.exit": "音声会話を終了",
   "chat.voice.language": "音声の言語",
   "chat.voice.consent":
-    "マイク音声は設定済みの Microsoft Foundry 音声エージェントに送信されます。Lumoraは確定した文字起こしを保存し、エージェント設定によってはFoundryも会話音声を保存します。",
+    "エージェントが聞き取って答えられるよう、音声はAIサービスに送信されます。Lumoraは会話をテキストで保存し、音声は保存しません。",
   "chat.voice.unsupported":
     "音声を利用できません。対応するChromeまたはSafariをHTTPSかlocalhostで使用してください。テキストチャットは利用できます。",
   "chat.voice.permission":
@@ -1214,12 +1207,12 @@ export const ja: Record<MessageKey, string> = {
     "音声接続が切れました。ネットワークを確認して再試行してください。",
   "chat.voice.playback":
     "音声を再生できません。応答は会話に残っています。音声を再試行してください。",
-  "chat.voice.agentNotConfigured":
-    "このLumoraエージェントは音声用に設定されていません。Agent CatalogでFoundry Voiceエージェントを接続してから再試行してください。",
+  "chat.voice.unavailable":
+    "このエージェントは現在、音声会話に対応していません。テキストチャットは引き続き利用できます。",
   "chat.voice.agentNotReady":
-    "このエージェントはまだチャットに対応できません。プロビジョニング完了後に再試行してください。",
+    "このエージェントはまだ準備中です。しばらくしてから再試行してください。",
   "chat.voice.providerUnavailable":
-    "Foundryが音声セッションを開始できませんでした。バックエンドのFoundryアクセスと設定済みのエージェント名・バージョンを確認してください。",
+    "音声会話を開始できませんでした。しばらくしてから再試行するか、テキストチャットをご利用ください。",
   "chat.voice.usageLimit":
     "プランのチャット枠を使い切ったため、音声会話を終了しました。枠がリセットされる時刻はプランで確認できます。",
   "chat.stopped":
@@ -2262,7 +2255,7 @@ export const ja: Record<MessageKey, string> = {
   "aiModels.type.image": "Image",
   "aiModels.type.transcription": "Transcription",
   "aiModels.type.textToSpeech": "Text to speech",
-  "aiModels.type.realtimeAudio": "Realtime audio",
+  "aiModels.type.realtimeAudio": "音声（リアルタイム）",
   "aiModels.type.moderation": "Moderation",
   "errors.forbiddenTitle": "アクセスが拒否されました",
   "errors.forbiddenDescription":
@@ -3874,6 +3867,9 @@ export const ja: Record<MessageKey, string> = {
   "audit.subject.ontologyActionProposal": "アクションの提案",
   "audit.subject.ontologyActionLogEntry": "アクションの記録",
   "audit.subject.platform": "プラットフォーム",
+  "audit.subject.rolePermission": "ロールの権限",
+  "audit.subject.userRole": "ユーザーのロール",
+  "audit.subject.role": "ロール",
   "audit.verb.created": "作成",
   "audit.verb.updated": "更新",
   "audit.verb.deleted": "削除",
@@ -3911,6 +3907,8 @@ export const ja: Record<MessageKey, string> = {
   "audit.verb.queued": "キューに追加",
   "audit.verb.upserted": "保存",
   "audit.verb.moved": "移動",
+  "audit.verb.deactivated": "無効化",
+  "audit.verb.activated": "有効化",
   "audit.whole.platformSystemEvent": "システムイベント",
   "audit.whole.manualGrant": "プランを手動で付与",
   "agents.inUse": "使用中",
@@ -3948,9 +3946,22 @@ export const ja: Record<MessageKey, string> = {
     "まだありません。チャットで親指ボタンを使って回答を評価してください。",
   "agents.evaluations.addAsCase": "ケースとして追加",
   "agents.evaluations.added": "追加済み",
-  "aiModels.cacheWritePrice": "キャッシュ書き込み（USD / 100万トークン）",
+  "aiModels.cacheWritePrice": "キャッシュ書き込み (USD / 100万トークン)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 以降はプロンプトキャッシュへの書き込みトークンが課金される場合があります。空欄の場合は入力として課金します。",
+  "aiModels.audioInputPrice": "音声入力 (USD / 100万トークン)",
+  "aiModels.audioOutputPrice": "音声出力 (USD / 100万トークン)",
+  "aiModels.audioPriceHint":
+    "音声会話では、モデルが聞く音声と話す音声に料金がかかります。モデルの Azure 価格表から価格を入力してください。キャッシュの価格が空なら音声入力の価格で計算します。",
+  "aiModels.audioPriceRequired": "音声の入力と出力の価格を入力してください。",
+  "aiModels.cachedAudioAboveInput":
+    "キャッシュ済み音声入力の価格は音声入力の価格を超えられません。",
+  "aiModels.cachedAudioInputPrice":
+    "キャッシュ済み音声入力 (USD / 100万トークン)",
+  "aiModels.audioPrices": "音声",
+  "aiModels.textPricesHint":
+    "音声でもテキストトークンを使います：エージェントの指示、ツールの結果、読み返す文字起こし、エージェントが書くテキストです。",
+  "aiModels.textPrices": "テキスト",
   "agents.page.sections": "エージェントのセクション",
   "agents.page.notFound":
     "このエージェントは存在しないか、開く権限がありません。",
@@ -4907,7 +4918,7 @@ export const ja: Record<MessageKey, string> = {
   "errors.code.ROLE_OWNER_FIXED":
     "オーナーロールは常にテナントのすべての権限を持ち、有効なままです。",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "自分が持っている権限だけを付与できます。",
+    "あなたが持っていない権限が必要です。ロールと権限の付与・変更・削除は、自分が持つ権限の範囲内でのみ行えます。",
   "errors.code.ROLE_WRONG_SCOPE":
     "プラットフォームロールにはプラットフォーム権限だけ、テナントロールにはテナント権限だけを付与できます。",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -5034,7 +5045,8 @@ export const ja: Record<MessageKey, string> = {
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
     "選んだモデルは無効になっています。",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "選んだモデルはチャットに対応している必要があります。",
+    "選んだモデルはチャットモデルか音声モデルである必要があります。",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "音声モデルは1つまで選べます。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "選んだモデルはエージェントの設定に使えません。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":
@@ -5515,6 +5527,14 @@ export const ja: Record<MessageKey, string> = {
     "音声の価格は音声の場合だけ設定できます。",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "キャッシュ入力の価格は入力価格より高くできません。",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "音声モデルにはキャッシュ書き込みの料金がかかりません。キャッシュ書き込みの価格は空のままにしてください。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "音声の価格は音声モデルにのみ設定できます。",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "キャッシュ済み音声入力の価格は音声入力の価格を超えられません。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED":
+    "音声の入力と出力の価格を入力してください。",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "既存の Microsoft Foundry デプロイの正確な名前を入力してください。",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":

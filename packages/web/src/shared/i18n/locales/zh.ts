@@ -358,8 +358,6 @@ export const zh: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "保存映射",
   "settings.agentMapping.addTitle": "新映射",
   "settings.agentMapping.add": "添加映射",
-  "settings.agentMapping.requires": "模式",
-  "settings.agentMapping.noBinding": "未配置",
   "settings.agentMapping.notReady": "未就绪",
   "settings.agentMapping.status.active": "已启用",
   "settings.agentMapping.status.unusable": "智能体不可用",
@@ -710,6 +708,8 @@ export const zh: Record<MessageKey, string> = {
   "users.rolesSaveFailed": "无法保存该用户的角色。",
   "users.platformRoles": "平台角色（整个账号）",
   "users.tenantRoles": "此工作空间的角色",
+  "users.roleAboveYou": "此角色包含你没有的权限，因此你无法分配或移除它。",
+  "users.personAboveYou": "此人拥有你没有的权限，因此你只能查看其角色。",
   "users.invite": "邀请用户",
   "users.name": "姓名",
   "users.lastActive": "最近活动",
@@ -739,6 +739,7 @@ export const zh: Record<MessageKey, string> = {
   "permissions.deleted": "角色已删除。",
   "permissions.deleteFailed": "无法删除此角色。",
   "permissions.readOnly": "只读",
+  "permissions.notHeld": "你没有此权限，因此无法将其授予角色。",
   "permissions.platformRoleHelp":
     "适用于所有工作空间中的整个账号，只包含平台权限。若是此工作空间的角色，请不要勾选。",
   "permissions.platformRole": "平台角色",
@@ -803,28 +804,7 @@ export const zh: Record<MessageKey, string> = {
   "agents.publishRequiresReady": "请先配置此智能体。只有就绪的智能体才能发布。",
   "agents.chatRequiresReady":
     "请先配置此智能体。只有就绪的智能体才能用于对话。",
-  "agents.configureVoice": "配置语音智能体",
-  "agents.voiceBindingTitle": "连接 Foundry 语音智能体",
-  "agents.voiceBindingDescription":
-    "使用同一 Foundry 项目中已有的语音提示智能体。已保存的模型、指令、语音和工具仍由 Foundry 管理。",
-  "agents.interactionMode": "交互模式",
-  "agents.textAgent": "文本",
-  "agents.voiceAgent": "语音",
-  "agents.providerVoiceAgentName": "Foundry 语音智能体名称",
-  "agents.providerVoiceAgentVersion": "已测试版本（可选）",
-  "agents.providerVoiceAgentVersionHint":
-    "留空将使用 Foundry 当前活动版本。为保证比较结果可复现，请固定已测试的版本。",
-  "agents.voicePrice.title": "语音价格（美元 / 100 万 token）",
-  "agents.voicePrice.hint":
-    "请按照此语音智能体所用模型，从提供商价格表中填写。语音对话按这些价格计入方案额度；缓存输入留空时按文本输入价格计算。",
-  "agents.voicePrice.textInput": "文本输入",
-  "agents.voicePrice.cachedInput": "缓存输入",
-  "agents.voicePrice.textOutput": "文本输出",
-  "agents.voicePrice.audioInput": "音频输入",
-  "agents.voicePrice.audioOutput": "音频输出",
   "agents.agentReady": "智能体已就绪",
-  "agents.voiceBindingFailed":
-    "无法保存语音智能体连接。请检查该语音智能体名称是否存在于 Foundry 项目中。",
   "agents.archiveFailed": "无法归档此智能体。",
   "agents.deleteTitle": "删除智能体",
   "agents.deleteConfirm":
@@ -878,9 +858,9 @@ export const zh: Record<MessageKey, string> = {
   "agents.memberActionFailed": "无法保存成员更改。",
   "agents.membersLoadFailed": "无法加载智能体成员。",
   "agents.membersReadOnly": "只有智能体所有者可以邀请或更改成员。",
-  "agents.selectedModels": "可用聊天模型",
+  "agents.selectedModels": "模型",
   "agents.selectedModelsDescription":
-    "从目录中选择一个或多个已启用的 Microsoft Foundry 聊天部署，再指定默认模型。",
+    "聊天模型在文字对话中回答。如选择语音模型，语音对话由它回答。",
   "agents.functions": "LumoraOntology 函数",
   "agents.functionsDescription":
     "选择此智能体回答时可以执行的操作。函数仅在可用时提供，例如存在知识文件或聊天附件时。",
@@ -1028,6 +1008,14 @@ export const zh: Record<MessageKey, string> = {
     "没有已启用且对管理员可见的 Microsoft Foundry 聊天部署。请先在 AI 模型中添加或启用部署。",
   "agents.defaultModel": "默认模型",
   "agents.defaultModelPlaceholder": "选择默认模型",
+  "agents.noVoiceModels":
+    "没有已启用且对管理员可见的语音模型。请在 AI 模型中添加语音类型的模型，让智能体可以语音对话。",
+  "agents.noVoiceModelHint": "聊天中不显示语音按钮。",
+  "agents.noVoiceModel": "不使用语音",
+  "agents.voiceModelHint": "为语音对话选择一个模型，或不使用语音。",
+  "agents.voiceModel": "语音",
+  "agents.chatModelsHint": "选择一个或多个模型，再指定默认模型。",
+  "agents.chatModels": "聊天",
   "agents.selectDefaultModel": "至少选择一个模型并指定默认模型。",
   "agents.saveAgent": "保存智能体",
   "agents.draft": "草稿",
@@ -1117,10 +1105,11 @@ export const zh: Record<MessageKey, string> = {
   "chat.stop": "停止",
   "chat.voice.title": "语音",
   "chat.voice.start": "开始语音对话",
-  "chat.voice.connecting": "正在连接语音代理…",
+  "chat.voice.connecting": "正在连接…",
   "chat.voice.listening": "正在聆听…",
   "chat.voice.speaking": "正在朗读…",
   "chat.voice.thinking": "正在等待回复…",
+  "chat.voice.lookingUp": "正在查找…",
   "chat.voice.muted": "麦克风已静音",
   "chat.voice.error": "语音已暂停",
   "chat.voice.mute": "麦克风静音",
@@ -1129,18 +1118,17 @@ export const zh: Record<MessageKey, string> = {
   "chat.voice.exit": "结束语音对话",
   "chat.voice.language": "口语语言",
   "chat.voice.consent":
-    "麦克风音频会传输到已配置的 Microsoft Foundry 语音代理。Lumora 会保存已确认的转录；如果代理启用了相关设置，Foundry 也可能保存会话音频。",
+    "你的语音会发送到 AI 服务，以便代理听到并回答你。Lumora 以文字形式保存对话，不保存音频。",
   "chat.voice.unsupported":
     "语音不可用。请通过HTTPS或localhost使用受支持的Chrome或Safari。仍可使用文字聊天。",
   "chat.voice.permission": "麦克风权限被拒绝。请在浏览器设置中允许后重试。",
   "chat.voice.device": "找不到麦克风。请检查音频设备后重试。",
   "chat.voice.network": "语音连接已断开。请检查网络后重试。",
   "chat.voice.playback": "音频播放失败。回复仍保留在对话中。请重试语音以继续。",
-  "chat.voice.agentNotConfigured":
-    "此 Lumora agent 尚未配置语音。请先在 Agent Catalog 中连接 Foundry Voice agent，然后重试。",
-  "chat.voice.agentNotReady": "此 agent 尚未准备好聊天。请等待配置完成后重试。",
+  "chat.voice.unavailable": "此代理目前不支持语音对话。你仍可以使用文字聊天。",
+  "chat.voice.agentNotReady": "此代理尚未准备好。请稍后重试。",
   "chat.voice.providerUnavailable":
-    "Foundry 无法启动语音会话。请检查后端的 Foundry 项目访问权限以及已配置的 agent 名称和版本。",
+    "暂时无法开始语音对话。请稍后重试，或继续使用文字聊天。",
   "chat.voice.usageLimit":
     "你已用完方案的聊天额度，语音对话已结束。请在方案页面查看额度何时重置。",
   "chat.stopped": "已停止回复。未完成的文本不会保存到历史记录。",
@@ -2108,7 +2096,7 @@ export const zh: Record<MessageKey, string> = {
   "aiModels.type.image": "Image",
   "aiModels.type.transcription": "Transcription",
   "aiModels.type.textToSpeech": "Text to speech",
-  "aiModels.type.realtimeAudio": "Realtime audio",
+  "aiModels.type.realtimeAudio": "语音（实时）",
   "aiModels.type.moderation": "Moderation",
   "errors.forbiddenTitle": "访问被拒绝",
   "errors.forbiddenDescription":
@@ -3608,6 +3596,9 @@ export const zh: Record<MessageKey, string> = {
   "audit.subject.ontologyActionProposal": "操作提议",
   "audit.subject.ontologyActionLogEntry": "操作记录",
   "audit.subject.platform": "平台",
+  "audit.subject.rolePermission": "角色权限",
+  "audit.subject.userRole": "用户角色",
+  "audit.subject.role": "角色",
   "audit.verb.created": "已创建",
   "audit.verb.updated": "已更新",
   "audit.verb.deleted": "已删除",
@@ -3645,6 +3636,8 @@ export const zh: Record<MessageKey, string> = {
   "audit.verb.queued": "已排队",
   "audit.verb.upserted": "已保存",
   "audit.verb.moved": "已移动",
+  "audit.verb.deactivated": "已停用",
+  "audit.verb.activated": "已启用",
   "audit.whole.platformSystemEvent": "系统事件",
   "audit.whole.manualGrant": "手动授予套餐",
   "agents.inUse": "使用中",
@@ -3679,9 +3672,21 @@ export const zh: Record<MessageKey, string> = {
   "agents.evaluations.noRatedAnswers": "暂无。请在对话中用点赞按钮评价回答。",
   "agents.evaluations.addAsCase": "添加为用例",
   "agents.evaluations.added": "已添加",
-  "aiModels.cacheWritePrice": "缓存写入（美元 / 100 万令牌）",
+  "aiModels.cacheWritePrice": "缓存写入 (USD / 100 万 token)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 及更高版本可能对写入提示缓存的令牌计费。留空：按输入计费。",
+  "aiModels.audioInputPrice": "音频输入 (USD / 100 万 token)",
+  "aiModels.audioOutputPrice": "音频输出 (USD / 100 万 token)",
+  "aiModels.audioPriceHint":
+    "语音对话按模型听到和说出的音频计费。请从模型的 Azure 价目表填写这些价格；缓存价格留空时按音频输入价格计费。",
+  "aiModels.audioPriceRequired": "请输入音频输入和输出价格。",
+  "aiModels.cachedAudioAboveInput":
+    "缓存音频输入的价格不能高于音频输入的价格。",
+  "aiModels.cachedAudioInputPrice": "缓存的音频输入 (USD / 100 万 token)",
+  "aiModels.audioPrices": "音频",
+  "aiModels.textPricesHint":
+    "语音仍会使用文本令牌：智能体的指令、工具结果、回读的对话记录以及智能体写出的文字。",
+  "aiModels.textPrices": "文本",
   "agents.page.sections": "智能体分区",
   "agents.page.notFound": "该智能体不存在或您无法打开。",
   "nav.jobSchedule": "作业计划",
@@ -4562,7 +4567,8 @@ export const zh: Record<MessageKey, string> = {
     "只有拥有平台角色管理权限的人才能更改内置角色和平台角色。",
   "errors.code.ROLE_OWNER_FIXED":
     "所有者角色始终拥有租户的全部权限并保持启用。",
-  "errors.code.ROLE_PERMISSION_NOT_HELD": "你只能授予自己拥有的权限。",
+  "errors.code.ROLE_PERMISSION_NOT_HELD":
+    "此操作需要你没有的权限：你只能在自己拥有的权限范围内授予、修改或移除角色和权限。",
   "errors.code.ROLE_WRONG_SCOPE":
     "平台角色只能包含平台权限，租户角色只能包含租户权限。",
   "errors.code.ROLE_TENANT_REQUIRED": "请先选择租户：角色在租户内创建。",
@@ -4663,7 +4669,8 @@ export const zh: Record<MessageKey, string> = {
     "请选择一个或多个已启用的聊天模型，并只指定一个默认模型。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND": "找不到所选模型。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED": "所选模型已停用。",
-  "errors.code.AGENT_CHAT_MODEL_REQUIRED": "所选模型必须支持聊天。",
+  "errors.code.AGENT_CHAT_MODEL_REQUIRED": "所选模型必须是聊天模型或语音模型。",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "最多只能选择一个语音模型。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "所选模型不能用于配置智能体。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED": "所选模型没有部署名称。",
@@ -5025,6 +5032,12 @@ export const zh: Record<MessageKey, string> = {
   "errors.code.AGENT_VOICE_PRICES_VOICE_ONLY": "仅语音智能体可以设置语音价格。",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "缓存输入价格不能高于输入价格。",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "语音模型不收取缓存写入费用。请将缓存写入价格留空。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY": "只有语音模型才有音频价格。",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "缓存音频输入的价格不能高于音频输入的价格。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED": "请输入音频输入和输出价格。",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "请输入现有 Microsoft Foundry 部署的准确名称。",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED": "请设置每百万令牌的输入价格。",

@@ -2,7 +2,7 @@
 
 import { PersonIdentity } from "@trungpq15/lumora-core-web/features/people/components/personIdentity"
 import { useState } from "react"
-import { AlertCircle, RefreshCw, Search, ShieldCheck } from "lucide-react"
+import { AlertCircle, Lock, RefreshCw, Search, ShieldCheck } from "lucide-react"
 import {
   Badge,
   Button,
@@ -45,6 +45,7 @@ import type {
   RoleId,
   UserListQuery,
 } from "@trungpq15/lumora-core-web/features/userManagement/model/userManagementContracts"
+import { roleAuthority } from "@trungpq15/lumora-core-web/features/userManagement/model/roleAuthority"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { TablePagination } from "@trungpq15/lumora-core-web/shared/components/tablePagination"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
@@ -223,6 +224,7 @@ function UserRoleAssignmentDialog({
   onOpenChange,
 }: UserRoleAssignmentDialogProps) {
   const { t } = useLocale()
+  const session = useAuthSession()
   const roleQuery = useListUserRolesQuery(user.id, { skip: !open })
   const [assignUserRole, assignState] = useAssignUserRoleMutation()
   const [removeUserRole, removeState] = useRemoveUserRoleMutation()
@@ -232,6 +234,16 @@ function UserRoleAssignmentDialog({
   const selectedRoleIds = draftRoleIds ?? serverRoleIds
 
   const isSaving = assignState.isLoading || removeState.isLoading
+  // The server's rule (IAuthorityGuard) applied before anyone tries; the server still decides.
+  const { isAboveCaller, holdsRole, canChangeRole } = roleAuthority(
+    session?.permissions ?? [],
+    roles,
+    serverRoleIds,
+    user.id === session?.id
+  )
+  const hasChanges =
+    selectedRoleIds.length !== serverRoleIds.length ||
+    selectedRoleIds.some((roleId) => !serverRoleIds.includes(roleId))
   const roleSections = [
     {
       key: "tenant",
@@ -279,10 +291,14 @@ function UserRoleAssignmentDialog({
       for (const roleId of roleIdsToRemove) {
         await removeUserRole({ userId: user.id, roleId }).unwrap()
       }
+      setDraftRoleIds(null)
       await roleQuery.refetch()
       notify.success(t("users.rolesSaved"))
     } catch (error: unknown) {
       notify.error(getApiErrorMessage(error, t("users.rolesSaveFailed")))
+      // Changes are sent one by one, so show what the server now holds before the next try.
+      setDraftRoleIds(null)
+      void roleQuery.refetch()
     }
   }
 
@@ -317,6 +333,15 @@ function UserRoleAssignmentDialog({
         ) : null}
         {!roleQuery.isLoading && !roleQuery.isError ? (
           <div className="space-y-4">
+            {isAboveCaller ? (
+              <p
+                className="flex items-start gap-2 rounded-md border border-border bg-muted/40 px-3 py-2.5 text-xs leading-5 text-muted-foreground"
+                role="note"
+              >
+                <Lock aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
+                {t("users.personAboveYou")}
+              </p>
+            ) : null}
             {/* Roles in this tenant first; platform roles (whole account) only for those who manage them. */}
             {roleSections.map((section) => (
               <section className="space-y-2" key={section.key}>
@@ -325,30 +350,53 @@ function UserRoleAssignmentDialog({
                     {t(section.label)}
                   </h3>
                 ) : null}
-                {section.roles.map((role) => (
-                  <label
-                    className="flex items-start gap-3 rounded-md border border-border px-3 py-3"
-                    key={role.id}
-                  >
-                    <Checkbox
-                      checked={selectedRoleIds.includes(role.id)}
-                      onCheckedChange={(checked) =>
-                        toggleRole(role.id, checked === true)
-                      }
-                    />
-                    <span className="min-w-0">
-                      <span className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-foreground">
-                        {role.name}
-                        {!role.isActive ? (
-                          <Badge variant="muted">{t("common.disabled")}</Badge>
+                {section.roles.map((role) => {
+                  const changeable = canChangeRole(role)
+                  // Only the role's own reason; when the person is above the caller the note above says why.
+                  const roleAboveCaller = !isAboveCaller && !holdsRole(role)
+                  return (
+                    <label
+                      className={`flex items-start gap-3 rounded-md border border-border px-3 py-3 ${changeable ? "" : "cursor-not-allowed opacity-70"}`}
+                      key={role.id}
+                    >
+                      <Checkbox
+                        aria-describedby={
+                          roleAboveCaller ? `role-${role.id}-locked` : undefined
+                        }
+                        checked={selectedRoleIds.includes(role.id)}
+                        disabled={!changeable || isSaving}
+                        onCheckedChange={(checked) =>
+                          toggleRole(role.id, checked === true)
+                        }
+                      />
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-center gap-1.5 text-sm font-medium text-foreground">
+                          {role.name}
+                          {!role.isActive ? (
+                            <Badge variant="muted">
+                              {t("common.disabled")}
+                            </Badge>
+                          ) : null}
+                        </span>
+                        <span className="mt-1 block text-xs leading-5 text-muted-foreground">
+                          {role.description}
+                        </span>
+                        {roleAboveCaller ? (
+                          <span
+                            className="mt-1.5 flex items-center gap-1.5 text-xs leading-5 text-muted-foreground"
+                            id={`role-${role.id}-locked`}
+                          >
+                            <Lock
+                              aria-hidden="true"
+                              className="size-3 shrink-0"
+                            />
+                            {t("users.roleAboveYou")}
+                          </span>
                         ) : null}
                       </span>
-                      <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                        {role.description}
-                      </span>
-                    </span>
-                  </label>
-                ))}
+                    </label>
+                  )
+                })}
               </section>
             ))}
             {roles.length === 0 ? (
@@ -368,7 +416,13 @@ function UserRoleAssignmentDialog({
           </Button>
           <Button
             className="bg-primary text-primary-foreground hover:bg-primary/90"
-            disabled={isSaving || roleQuery.isLoading || roleQuery.isError}
+            disabled={
+              isSaving ||
+              roleQuery.isLoading ||
+              roleQuery.isError ||
+              isAboveCaller ||
+              !hasChanges
+            }
             onClick={() => {
               void saveRoles()
             }}

@@ -4,6 +4,7 @@ import { useMemo, useState, type ReactNode, type SubmitEvent } from "react"
 import {
   AlertCircle,
   ChevronDown,
+  Lock,
   Minus,
   Pencil,
   Plus,
@@ -294,6 +295,8 @@ function PermissionGroups({
   selectGroupLabel,
   roleActions,
   disabledLabel,
+  heldPermissionCodes,
+  notHeldLabel,
 }: Readonly<{
   groups: PermissionGroupResponse[]
   allGroups: PermissionGroupResponse[]
@@ -315,6 +318,9 @@ function PermissionGroups({
   selectGroupLabel: string
   roleActions?: ReactNode
   disabledLabel: string
+  /** Codes the caller holds: a role is given only permissions its editor has (the server refuses the rest). */
+  heldPermissionCodes: ReadonlySet<string>
+  notHeldLabel: string
 }>) {
   const assignedPermissionIds = new Set(
     (selectedRole?.permissions ?? []).map((permission) => permission.id)
@@ -457,26 +463,41 @@ function PermissionGroups({
                           const isAssigned = assignedPermissionIds.has(
                             permission.id
                           )
+                          // Removing is always possible on an editable role; adding needs the permission itself.
+                          const grantable =
+                            isAssigned ||
+                            heldPermissionCodes.has(permission.code)
 
                           return (
                             <label
-                              className="flex min-h-9 cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors hover:bg-muted/50"
+                              className={`flex min-h-9 items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors ${grantable ? "cursor-pointer hover:bg-muted/50" : "cursor-not-allowed"}`}
                               key={permission.id}
+                              title={
+                                grantable
+                                  ? permission.code
+                                  : `${permission.code}: ${notHeldLabel}`
+                              }
                             >
                               <Checkbox
                                 aria-label={`${permission.code}: ${group.type}`}
                                 checked={isAssigned}
-                                disabled={!editable || isSaving}
+                                disabled={!editable || isSaving || !grantable}
                                 onCheckedChange={(checked) =>
                                   onTogglePermissions([permission.id], checked)
                                 }
                               />
                               <span
-                                className={`min-w-0 text-sm ${isAssigned ? "text-foreground" : "text-muted-foreground"}`}
-                                title={permission.code}
+                                className={`min-w-0 text-sm ${isAssigned ? "text-foreground" : "text-muted-foreground"} ${grantable ? "" : "opacity-60"}`}
                               >
                                 {permissionLabel(permission.code)}
                               </span>
+                              {editable && !grantable ? (
+                                <Lock
+                                  aria-label={notHeldLabel}
+                                  className="ml-auto size-3 shrink-0 text-muted-foreground"
+                                  role="img"
+                                />
+                              ) : null}
                             </label>
                           )
                         })}
@@ -529,6 +550,10 @@ export function PermissionsPage() {
   const roles = useMemo(
     () => rolesQuery.data?.data ?? [],
     [rolesQuery.data?.data]
+  )
+  const heldPermissionCodes = useMemo(
+    () => new Set(session?.permissions ?? []),
+    [session?.permissions]
   )
   const permissionGroups = useMemo(
     () => permissionsQuery.data ?? [],
@@ -647,13 +672,27 @@ export function PermissionsPage() {
       requestedPermissionIds.length === 0
     )
       return
-    const permissionIds = new Set(
+    const currentIds = new Set(
       (selectedRole.permissions ?? []).map((permission) => permission.id)
     )
+    const permissionIds = new Set(currentIds)
+    const codes = new Map(
+      permissionGroups.flatMap((group) =>
+        group.permissions.map((permission) => [permission.id, permission.code])
+      )
+    )
     for (const permissionId of requestedPermissionIds) {
-      if (enabled) permissionIds.add(permissionId)
-      else permissionIds.delete(permissionId)
+      // "Select all" and group boxes add only what the caller holds; the server refuses the rest.
+      const code = codes.get(permissionId)
+      if (enabled && code !== undefined && heldPermissionCodes.has(code))
+        permissionIds.add(permissionId)
+      else if (!enabled) permissionIds.delete(permissionId)
     }
+    if (
+      permissionIds.size === currentIds.size &&
+      [...permissionIds].every((permissionId) => currentIds.has(permissionId))
+    )
+      return
 
     try {
       await setRolePermissions({
@@ -720,6 +759,8 @@ export function PermissionsPage() {
             editable={roleEditable && canAssignRole}
             groups={filteredPermissionGroups}
             headingLabel={t("permissions.permissionSummary")}
+            heldPermissionCodes={heldPermissionCodes}
+            notHeldLabel={t("permissions.notHeld")}
             isSaving={setRolePermissionsState.isLoading}
             noPermissionsLabel={t("permissions.noPermissions")}
             onPermissionQueryChange={setPermissionQuery}

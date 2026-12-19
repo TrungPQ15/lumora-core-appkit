@@ -5,6 +5,8 @@ export enum VoicePhase {
   Speaking = "speaking",
   /** Waiting for replies before speaking (group voice); realtime voice never reports it. */
   Thinking = "thinking",
+  /** The agent is looking something up (knowledge, data) before it answers. */
+  LookingUp = "lookingUp",
   Muted = "muted",
   Error = "error",
 }
@@ -15,7 +17,8 @@ export enum VoiceFailure {
   Device = "device",
   Network = "network",
   Playback = "playback",
-  AgentNotConfigured = "agentNotConfigured",
+  /** Voice is not set up for this organization or agent. */
+  Unavailable = "unavailable",
   AgentNotReady = "agentNotReady",
   ProviderUnavailable = "providerUnavailable",
   /** The plan's chat allowance is used up: the call was refused, or ended after the reply that used it up. */
@@ -23,7 +26,7 @@ export enum VoiceFailure {
 }
 
 export enum VoiceServerFailureCode {
-  VoiceAgentNotConfigured = "VoiceAgentNotConfigured",
+  VoiceUnavailable = "VoiceUnavailable",
   AgentNotReady = "AgentNotReady",
   ProviderUnavailable = "ProviderUnavailable",
   /** Close reason when the call is refused before it starts. */
@@ -34,8 +37,8 @@ export enum VoiceServerFailureCode {
 
 export function mapVoiceServerFailure(code?: string): VoiceFailure {
   switch (code) {
-    case VoiceServerFailureCode.VoiceAgentNotConfigured:
-      return VoiceFailure.AgentNotConfigured
+    case VoiceServerFailureCode.VoiceUnavailable:
+      return VoiceFailure.Unavailable
     case VoiceServerFailureCode.AgentNotReady:
       return VoiceFailure.AgentNotReady
     case VoiceServerFailureCode.ProviderUnavailable:

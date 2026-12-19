@@ -13,6 +13,7 @@ import {
 } from "@trungpq15/lumora-core-web/components/controls"
 import { getApiErrorMessage } from "@trungpq15/lumora-core-web/shared/api/apiError"
 import { formatUsd } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/model/aiModelDeploymentPricing"
+import { aiModelTypeLabelKeys } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/model/aiModelTypeLabels"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import {
   AiModelType,
@@ -107,7 +108,9 @@ export function AiModelDeploymentDetailsDialog({
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Badge variant="outline">{deployment.type}</Badge>
+                <Badge variant="outline">
+                  {t(aiModelTypeLabelKeys[deployment.type])}
+                </Badge>
                 <Badge
                   className={
                     deployment.isEnabled
@@ -162,10 +165,30 @@ export function AiModelDeploymentDetailsDialog({
                 label={t("aiModels.outputPrice")}
                 value={price(deployment.outputUsdPerMillionTokens)}
               />
-              <DetailItem
-                label={t("aiModels.cacheWritePrice")}
-                value={price(deployment.cacheWriteUsdPerMillionTokens)}
-              />
+              {/* The prices the model is billed by: voice adds audio and has no cache write (2026-12-19). */}
+              {deployment.type === AiModelType.RealtimeAudio ? (
+                <>
+                  <DetailItem
+                    label={t("aiModels.audioInputPrice")}
+                    value={price(deployment.audioInputUsdPerMillionTokens)}
+                  />
+                  <DetailItem
+                    label={t("aiModels.cachedAudioInputPrice")}
+                    value={price(
+                      deployment.cachedAudioInputUsdPerMillionTokens
+                    )}
+                  />
+                  <DetailItem
+                    label={t("aiModels.audioOutputPrice")}
+                    value={price(deployment.audioOutputUsdPerMillionTokens)}
+                  />
+                </>
+              ) : (
+                <DetailItem
+                  label={t("aiModels.cacheWritePrice")}
+                  value={price(deployment.cacheWriteUsdPerMillionTokens)}
+                />
+              )}
               <DetailItem
                 label={t("aiModels.isDefault")}
                 value={

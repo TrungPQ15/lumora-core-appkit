@@ -379,8 +379,6 @@ export const vi: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "Lưu",
   "settings.agentMapping.addTitle": "Gán agent cho chức năng",
   "settings.agentMapping.add": "Gán agent",
-  "settings.agentMapping.requires": "Chế độ",
-  "settings.agentMapping.noBinding": "chưa cấp phát",
   "settings.agentMapping.notReady": "chưa sẵn sàng",
   "settings.agentMapping.status.active": "Đang hoạt động",
   "settings.agentMapping.status.unusable": "Agent không dùng được",
@@ -751,6 +749,10 @@ export const vi: Record<MessageKey, string> = {
   "users.rolesSaveFailed": "Không thể lưu vai trò của người dùng này.",
   "users.platformRoles": "Vai trò nền tảng (cả tài khoản)",
   "users.tenantRoles": "Vai trò trong workspace này",
+  "users.roleAboveYou":
+    "Vai trò này có quyền mà bạn không có, nên bạn không gán hay gỡ được.",
+  "users.personAboveYou":
+    "Người này có quyền mà bạn không có, nên bạn chỉ xem được vai trò của họ.",
   "users.invite": "Mời người dùng",
   "users.name": "Tên",
   "users.lastActive": "Hoạt động gần nhất",
@@ -782,6 +784,8 @@ export const vi: Record<MessageKey, string> = {
   "permissions.deleted": "Đã xóa vai trò.",
   "permissions.deleteFailed": "Không thể xóa vai trò này.",
   "permissions.readOnly": "Chỉ đọc",
+  "permissions.notHeld":
+    "Bạn không có quyền này nên không cấp được cho vai trò.",
   "permissions.platformRoleHelp":
     "Áp dụng cho cả tài khoản ở mọi workspace và chỉ nhận quyền nền tảng. Bỏ chọn nếu đây là vai trò của workspace này.",
   "permissions.platformRole": "Vai trò nền tảng",
@@ -852,28 +856,7 @@ export const vi: Record<MessageKey, string> = {
     "Hãy khởi tạo agent trước. Chỉ agent sẵn sàng mới có thể phát hành.",
   "agents.chatRequiresReady":
     "Hãy khởi tạo agent trước. Chỉ agent sẵn sàng mới có thể trò chuyện.",
-  "agents.configureVoice": "Cấu hình voice agent",
-  "agents.voiceBindingTitle": "Kết nối voice agent Foundry",
-  "agents.voiceBindingDescription":
-    "Dùng voice-based prompt agent đã có trong cùng Foundry project. Model, instructions, giọng nói và tools đã lưu vẫn được quản lý trong Foundry.",
-  "agents.interactionMode": "Chế độ tương tác",
-  "agents.textAgent": "Văn bản",
-  "agents.voiceAgent": "Giọng nói",
-  "agents.providerVoiceAgentName": "Tên voice agent Foundry",
-  "agents.providerVoiceAgentVersion": "Version đã kiểm thử (không bắt buộc)",
-  "agents.providerVoiceAgentVersionHint":
-    "Để trống sẽ dùng version đang active trên Foundry. Hãy pin version đã kiểm thử để so sánh ổn định.",
-  "agents.voicePrice.title": "Giá voice (USD / 1M token)",
-  "agents.voicePrice.hint":
-    "Lấy từ bảng giá của nhà cung cấp cho model mà agent voice này đang chạy. Trò chuyện giọng nói trừ vào hạn mức của gói theo các giá này; để trống giá cache thì tính như giá chữ vào.",
-  "agents.voicePrice.textInput": "Chữ vào",
-  "agents.voicePrice.cachedInput": "Đầu vào cache",
-  "agents.voicePrice.textOutput": "Chữ ra",
-  "agents.voicePrice.audioInput": "Âm thanh vào",
-  "agents.voicePrice.audioOutput": "Âm thanh ra",
   "agents.agentReady": "Agent đã sẵn sàng",
-  "agents.voiceBindingFailed":
-    "Không lưu được kết nối voice agent. Kiểm tra tên voice agent có trong Foundry project không.",
   "agents.archiveFailed": "Không thể lưu trữ agent.",
   "agents.deleteTitle": "Xóa agent",
   "agents.deleteConfirm":
@@ -929,9 +912,9 @@ export const vi: Record<MessageKey, string> = {
   "agents.membersLoadFailed": "Không tải được danh sách thành viên agent.",
   "agents.membersReadOnly":
     "Chỉ chủ sở hữu agent mới có thể mời hoặc thay đổi thành viên.",
-  "agents.selectedModels": "Các model chat khả dụng",
+  "agents.selectedModels": "Model của agent",
   "agents.selectedModelsDescription":
-    "Chọn một hoặc nhiều deployment chat Microsoft Foundry đang bật trong catalog, sau đó chọn model mặc định.",
+    "Model chat trả lời khi trò chuyện bằng văn bản. Model giọng nói, nếu chọn, trả lời khi trò chuyện bằng giọng nói.",
   "agents.functions": "Hàm LumoraOntology",
   "agents.functionsDescription":
     "Chọn những gì agent được phép làm khi trả lời. Một hàm chỉ được dùng khi có thể hoạt động, ví dụ khi có tệp tri thức hoặc tệp đính kèm trong chat.",
@@ -1087,6 +1070,16 @@ export const vi: Record<MessageKey, string> = {
     "Không có deployment chat Microsoft Foundry nào đang bật và hiển thị. Hãy thêm hoặc bật deployment trong mục Mô hình AI trước.",
   "agents.defaultModel": "Model mặc định",
   "agents.defaultModelPlaceholder": "Chọn model mặc định",
+  "agents.noVoiceModels":
+    "Chưa có model giọng nói nào đang bật và hiển thị với admin. Thêm model loại Giọng nói trong mục Mô hình AI để agent trò chuyện được bằng giọng nói.",
+  "agents.noVoiceModelHint": "Chat không hiện nút trò chuyện bằng giọng nói.",
+  "agents.noVoiceModel": "Không dùng giọng nói",
+  "agents.voiceModelHint":
+    "Chọn một model cho trò chuyện bằng giọng nói, hoặc không dùng.",
+  "agents.voiceModel": "Giọng nói",
+  "agents.chatModelsHint":
+    "Chọn một hoặc nhiều model, rồi chọn model mặc định.",
+  "agents.chatModels": "Chat",
   "agents.selectDefaultModel":
     "Hãy chọn ít nhất một model và đặt model mặc định.",
   "agents.saveAgent": "Lưu agent",
@@ -1181,10 +1174,11 @@ export const vi: Record<MessageKey, string> = {
   "chat.stop": "Dừng",
   "chat.voice.title": "Giọng nói",
   "chat.voice.start": "Bắt đầu trò chuyện bằng giọng nói",
-  "chat.voice.connecting": "Đang kết nối agent giọng nói…",
+  "chat.voice.connecting": "Đang kết nối…",
   "chat.voice.listening": "Đang nghe…",
   "chat.voice.speaking": "Đang nói…",
   "chat.voice.thinking": "Đang chờ trả lời…",
+  "chat.voice.lookingUp": "Đang tra cứu…",
   "chat.voice.muted": "Đã tắt micro",
   "chat.voice.error": "Đã tạm dừng giọng nói",
   "chat.voice.mute": "Tắt micro",
@@ -1193,7 +1187,7 @@ export const vi: Record<MessageKey, string> = {
   "chat.voice.exit": "Kết thúc trò chuyện giọng nói",
   "chat.voice.language": "Ngôn ngữ nói",
   "chat.voice.consent":
-    "Âm thanh micro được truyền đến voice agent Microsoft Foundry đã cấu hình. Lumora lưu bản chép lời đã xác nhận; Foundry cũng có thể lưu audio nếu agent bật cài đặt đó.",
+    "Giọng nói của bạn được gửi đến dịch vụ AI để agent nghe và trả lời. Lumora lưu cuộc trò chuyện dưới dạng chữ, không lưu âm thanh.",
   "chat.voice.unsupported":
     "Chưa hỗ trợ giọng nói. Hãy dùng Chrome hoặc Safari có hỗ trợ qua HTTPS hoặc localhost. Bạn vẫn có thể chat bằng chữ.",
   "chat.voice.permission":
@@ -1204,12 +1198,11 @@ export const vi: Record<MessageKey, string> = {
     "Kết nối giọng nói bị ngắt. Hãy kiểm tra mạng rồi thử lại.",
   "chat.voice.playback":
     "Không phát được âm thanh. Câu trả lời vẫn có trong cuộc trò chuyện. Hãy thử lại để tiếp tục voice.",
-  "chat.voice.agentNotConfigured":
-    "Lumora agent này chưa được cấu hình voice. Hãy kết nối Foundry Voice agent trong Agent Catalog rồi thử lại.",
-  "chat.voice.agentNotReady":
-    "Agent chưa sẵn sàng chat. Hãy đợi provision hoàn tất rồi thử lại.",
+  "chat.voice.unavailable":
+    "Agent này hiện chưa hỗ trợ giọng nói. Bạn vẫn có thể chat bằng chữ.",
+  "chat.voice.agentNotReady": "Agent chưa sẵn sàng. Hãy thử lại sau ít phút.",
   "chat.voice.providerUnavailable":
-    "Foundry không khởi động được voice session. Hãy kiểm tra quyền truy cập Foundry của backend cùng tên và version agent đã cấu hình.",
+    "Chưa thể bắt đầu trò chuyện bằng giọng nói. Hãy thử lại sau ít phút hoặc tiếp tục chat bằng chữ.",
   "chat.voice.usageLimit":
     "Bạn đã dùng hết hạn mức chat của gói nên cuộc trò chuyện giọng nói đã kết thúc. Xem gói của bạn để biết khi nào hạn mức đặt lại.",
   "chat.stopped":
@@ -2207,9 +2200,9 @@ export const vi: Record<MessageKey, string> = {
   "aiModels.reasoning.Medium": "Trung bình",
   "aiModels.reasoning.High": "Cao",
   "aiModels.reasoning.XHigh": "Rất cao",
-  "aiModels.inputPrice": "Input (USD / 1M token)",
-  "aiModels.cachedInputPrice": "Input cache (USD / 1M token)",
-  "aiModels.outputPrice": "Output (USD / 1M token)",
+  "aiModels.inputPrice": "Input (USD / 1 triệu token)",
+  "aiModels.cachedInputPrice": "Input có cache (USD / 1 triệu token)",
+  "aiModels.outputPrice": "Output (USD / 1 triệu token)",
   "aiModels.pricingSection": "Giá token",
   "aiModels.pricingHint":
     "Lấy giá theo bảng giá của nhà cung cấp. Giá dùng để ước tính chi phí sử dụng; nếu để trống giá cache, token cache được tính theo giá input.",
@@ -2244,7 +2237,7 @@ export const vi: Record<MessageKey, string> = {
   "aiModels.type.image": "Image",
   "aiModels.type.transcription": "Transcription",
   "aiModels.type.textToSpeech": "Text to speech",
-  "aiModels.type.realtimeAudio": "Realtime audio",
+  "aiModels.type.realtimeAudio": "Giọng nói (thời gian thực)",
   "aiModels.type.moderation": "Moderation",
   "errors.forbiddenTitle": "Không có quyền truy cập",
   "errors.forbiddenDescription":
@@ -3853,6 +3846,9 @@ export const vi: Record<MessageKey, string> = {
   "audit.subject.ontologyActionProposal": "đề xuất thao tác",
   "audit.subject.ontologyActionLogEntry": "nhật ký thao tác",
   "audit.subject.platform": "nền tảng",
+  "audit.subject.rolePermission": "quyền của vai trò",
+  "audit.subject.userRole": "vai trò của người dùng",
+  "audit.subject.role": "vai trò",
   "audit.verb.created": "Đã tạo",
   "audit.verb.updated": "Đã cập nhật",
   "audit.verb.deleted": "Đã xoá",
@@ -3890,6 +3886,8 @@ export const vi: Record<MessageKey, string> = {
   "audit.verb.queued": "Đã xếp hàng",
   "audit.verb.upserted": "Đã lưu",
   "audit.verb.moved": "Đã chuyển",
+  "audit.verb.deactivated": "Đã tắt",
+  "audit.verb.activated": "Đã bật",
   "audit.whole.platformSystemEvent": "Sự kiện hệ thống",
   "audit.whole.manualGrant": "Cấp gói thủ công",
   "agents.inUse": "Đang dùng",
@@ -3929,6 +3927,19 @@ export const vi: Record<MessageKey, string> = {
   "aiModels.cacheWritePrice": "Ghi cache (USD / 1 triệu token)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 trở lên có thể tính phí token ghi vào prompt cache. Để trống: tính như input.",
+  "aiModels.audioInputPrice": "Âm thanh vào (USD / 1 triệu token)",
+  "aiModels.audioOutputPrice": "Âm thanh ra (USD / 1 triệu token)",
+  "aiModels.audioPriceHint":
+    "Trò chuyện bằng giọng nói được tính phí theo âm thanh model nghe và nói. Lấy các giá này từ bảng giá Azure của model; để trống giá có cache thì tính theo giá âm thanh vào.",
+  "aiModels.audioPriceRequired": "Nhập giá âm thanh vào và ra.",
+  "aiModels.cachedAudioAboveInput":
+    "Giá âm thanh vào có cache không được cao hơn giá âm thanh vào.",
+  "aiModels.cachedAudioInputPrice":
+    "Âm thanh vào có cache (USD / 1 triệu token)",
+  "aiModels.audioPrices": "Âm thanh",
+  "aiModels.textPricesHint":
+    "Giọng nói vẫn dùng token văn bản: hướng dẫn của agent, kết quả công cụ, lời thoại được đọc lại và văn bản agent viết.",
+  "aiModels.textPrices": "Văn bản",
   "agents.page.sections": "Các mục của agent",
   "agents.page.notFound": "Agent này không tồn tại hoặc bạn không có quyền mở.",
   "nav.jobSchedule": "Lịch chạy job",
@@ -4873,7 +4884,7 @@ export const vi: Record<MessageKey, string> = {
   "errors.code.ROLE_OWNER_FIXED":
     "Vai trò Chủ sở hữu luôn có mọi quyền của tenant và luôn hoạt động.",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "Bạn chỉ có thể cấp những quyền mà chính bạn có.",
+    "Việc này cần quyền mà bạn không có: bạn chỉ cấp, sửa hay gỡ được vai trò và quyền nằm trong quyền của chính bạn.",
   "errors.code.ROLE_WRONG_SCOPE":
     "Vai trò nền tảng chỉ nhận quyền nền tảng, vai trò tenant chỉ nhận quyền tenant.",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -4997,7 +5008,8 @@ export const vi: Record<MessageKey, string> = {
     "Không tìm thấy model đã chọn.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED": "Model đã chọn đang tắt.",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "Model đã chọn phải hỗ trợ trò chuyện.",
+    "Model đã chọn phải là model chat hoặc model giọng nói.",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "Chỉ chọn tối đa một model giọng nói.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "Model đã chọn không dùng được để cấu hình agent.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":
@@ -5457,6 +5469,13 @@ export const vi: Record<MessageKey, string> = {
     "Chỉ agent giọng nói mới đặt được giá giọng nói.",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "Giá đầu vào đã lưu đệm không được cao hơn giá đầu vào.",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "Model giọng nói không tính phí ghi cache. Hãy để trống giá ghi cache.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "Chỉ model giọng nói mới có giá âm thanh.",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "Giá âm thanh vào có cache không được cao hơn giá âm thanh vào.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED": "Nhập giá âm thanh vào và ra.",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "Hãy nhập đúng tên một bản triển khai Microsoft Foundry đang có.",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":

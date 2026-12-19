@@ -33,6 +33,7 @@ const statuses: Record<VoicePhase, MessageKey> = {
   [VoicePhase.Listening]: "chat.voice.listening",
   [VoicePhase.Speaking]: "chat.voice.speaking",
   [VoicePhase.Thinking]: "chat.voice.thinking",
+  [VoicePhase.LookingUp]: "chat.voice.lookingUp",
   [VoicePhase.Muted]: "chat.voice.muted",
   [VoicePhase.Error]: "chat.voice.error",
 }
@@ -42,13 +43,31 @@ const failures: Record<VoiceFailure, MessageKey> = {
   [VoiceFailure.Device]: "chat.voice.device",
   [VoiceFailure.Network]: "chat.voice.network",
   [VoiceFailure.Playback]: "chat.voice.playback",
-  [VoiceFailure.AgentNotConfigured]: "chat.voice.agentNotConfigured",
+  [VoiceFailure.Unavailable]: "chat.voice.unavailable",
   [VoiceFailure.AgentNotReady]: "chat.voice.agentNotReady",
   [VoiceFailure.ProviderUnavailable]: "chat.voice.providerUnavailable",
   [VoiceFailure.UsageLimit]: "chat.voice.usageLimit",
 }
 
-/** Voice entry point next to Send; asks for consent (what happens to the audio) before starting. */
+// The person agreed on this browser to what happens to their voice; asked again only when the wording's version changes.
+const consentStorageKey = "lumora-voice-consent"
+const consentVersion = "2"
+
+function hasConsented(): boolean {
+  try {
+    return window.localStorage.getItem(consentStorageKey) === consentVersion
+  } catch {
+    return false
+  }
+}
+
+function rememberConsent() {
+  try {
+    window.localStorage.setItem(consentStorageKey, consentVersion)
+  } catch {}
+}
+
+/** Voice entry point next to Send; the first time, says what happens to the voice before starting. */
 export function ChatVoiceButton({
   consent,
   disabled,
@@ -67,7 +86,10 @@ export function ChatVoiceButton({
         className="rounded-full text-muted-foreground hover:text-foreground"
         data-testid="chat-voice-start"
         disabled={disabled}
-        onClick={() => setConfirming(true)}
+        onClick={() => {
+          if (hasConsented()) onStart()
+          else setConfirming(true)
+        }}
         size="icon"
         title={t("chat.voice.start")}
         type="button"
@@ -93,6 +115,7 @@ export function ChatVoiceButton({
               data-testid="chat-voice-consent"
               disabled={disabled}
               onClick={() => {
+                rememberConsent()
                 setConfirming(false)
                 onStart()
               }}
@@ -131,7 +154,8 @@ export function ChatVoicePanel({
     snapshot.phase === VoicePhase.Speaking
   const working =
     snapshot.phase === VoicePhase.Connecting ||
-    snapshot.phase === VoicePhase.Thinking
+    snapshot.phase === VoicePhase.Thinking ||
+    snapshot.phase === VoicePhase.LookingUp
 
   // The control that opened the panel is now covered, so focus moves into the panel.
   useEffect(() => panelRef.current?.focus(), [])

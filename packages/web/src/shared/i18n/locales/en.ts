@@ -376,8 +376,6 @@ export const en = {
   "settings.agentMapping.addConfirm": "Save",
   "settings.agentMapping.addTitle": "Assign an agent to a feature",
   "settings.agentMapping.add": "Assign agent",
-  "settings.agentMapping.requires": "Mode",
-  "settings.agentMapping.noBinding": "not provisioned",
   "settings.agentMapping.notReady": "not ready",
   "settings.agentMapping.status.active": "Active",
   "settings.agentMapping.status.unusable": "Agent not usable",
@@ -747,6 +745,10 @@ export const en = {
   "users.rolesSaveFailed": "We could not save this user's roles.",
   "users.platformRoles": "Platform roles (whole account)",
   "users.tenantRoles": "Roles in this workspace",
+  "users.roleAboveYou":
+    "This role has permissions you don't have, so you can't give or take it.",
+  "users.personAboveYou":
+    "This person has permissions you don't have, so you can only view their roles.",
   "users.invite": "Invite user",
   "users.name": "Name",
   "users.lastActive": "Last active",
@@ -778,6 +780,8 @@ export const en = {
   "permissions.deleted": "Role deleted.",
   "permissions.deleteFailed": "We could not delete this role.",
   "permissions.readOnly": "Read-only",
+  "permissions.notHeld":
+    "You don't have this permission, so you can't give it to a role.",
   "permissions.platformRoleHelp":
     "Applies to the whole account in every workspace and takes only platform permissions. Leave unchecked for a role of this workspace.",
   "permissions.platformRole": "Platform role",
@@ -852,28 +856,7 @@ export const en = {
     "Provision this agent first. Only ready agents can be published.",
   "agents.chatRequiresReady":
     "Provision this agent first. Only ready agents can be used for chat.",
-  "agents.configureVoice": "Configure voice agent",
-  "agents.voiceBindingTitle": "Connect a Foundry voice agent",
-  "agents.voiceBindingDescription":
-    "Use an existing voice-based prompt agent from the same Foundry project. Its saved model, instructions, voice, and tools remain managed in Foundry.",
-  "agents.interactionMode": "Interaction mode",
-  "agents.textAgent": "Text",
-  "agents.voiceAgent": "Voice",
-  "agents.providerVoiceAgentName": "Foundry voice agent name",
-  "agents.providerVoiceAgentVersion": "Tested version (optional)",
-  "agents.providerVoiceAgentVersionHint":
-    "Leave blank to use Foundry's active version. Pin the tested version for repeatable comparisons.",
-  "agents.voicePrice.title": "Voice prices (USD / 1M tokens)",
-  "agents.voicePrice.hint":
-    "Copy them from your provider's price list for the model this voice agent runs on. Voice conversations count against plan limits with these prices; cached input uses the text input price when empty.",
-  "agents.voicePrice.textInput": "Text input",
-  "agents.voicePrice.cachedInput": "Cached input",
-  "agents.voicePrice.textOutput": "Text output",
-  "agents.voicePrice.audioInput": "Audio input",
-  "agents.voicePrice.audioOutput": "Audio output",
   "agents.agentReady": "Agent is ready",
-  "agents.voiceBindingFailed":
-    "Could not save the voice agent connection. Check that the voice agent name exists in the Foundry project.",
   "agents.archiveFailed": "We could not archive this agent.",
   "agents.deleteTitle": "Delete agent",
   "agents.deleteConfirm":
@@ -928,9 +911,9 @@ export const en = {
   "agents.membersLoadFailed": "Agent members could not be loaded.",
   "agents.membersReadOnly":
     "Only the agent owner can invite or change members.",
-  "agents.selectedModels": "Available chat models",
+  "agents.selectedModels": "Models",
   "agents.selectedModelsDescription":
-    "Choose one or more enabled Microsoft Foundry chat deployments from the catalog, then choose the default.",
+    "Chat models answer in text conversations. The voice model, if chosen, answers in voice conversations.",
   "agents.functions": "LumoraOntology functions",
   "agents.functionsDescription":
     "Choose what this agent may do when it answers. A function is offered only when it can work, for example when knowledge files or chat attachments exist.",
@@ -1085,6 +1068,14 @@ export const en = {
     "No enabled Microsoft Foundry chat deployments are visible. Add or enable one in AI model deployments first.",
   "agents.defaultModel": "Default model",
   "agents.defaultModelPlaceholder": "Choose the default model",
+  "agents.noVoiceModels":
+    "No voice models are enabled and visible to admins. Add a Voice model in AI models so the agent can talk.",
+  "agents.noVoiceModelHint": "The chat shows no voice button.",
+  "agents.noVoiceModel": "No voice",
+  "agents.voiceModelHint": "Choose one model for voice conversations, or none.",
+  "agents.voiceModel": "Voice",
+  "agents.chatModelsHint": "Choose one or more models, then the default.",
+  "agents.chatModels": "Chat",
   "agents.selectDefaultModel":
     "Select at least one model and choose its default.",
   "agents.saveAgent": "Save agent",
@@ -1180,10 +1171,11 @@ export const en = {
   "chat.stop": "Stop",
   "chat.voice.title": "Voice",
   "chat.voice.start": "Start voice conversation",
-  "chat.voice.connecting": "Connecting to voice agent…",
+  "chat.voice.connecting": "Connecting…",
   "chat.voice.listening": "Listening…",
   "chat.voice.speaking": "Speaking…",
   "chat.voice.thinking": "Waiting for replies…",
+  "chat.voice.lookingUp": "Looking it up…",
   "chat.voice.muted": "Microphone muted",
   "chat.voice.error": "Voice paused",
   "chat.voice.mute": "Mute microphone",
@@ -1192,7 +1184,7 @@ export const en = {
   "chat.voice.exit": "End voice conversation",
   "chat.voice.language": "Spoken language",
   "chat.voice.consent":
-    "Microphone audio is streamed to your configured Microsoft Foundry voice agent. Lumora saves confirmed transcripts; Foundry may also store conversation audio if enabled in the agent.",
+    "Your voice is sent to an AI service so the agent can hear and answer you. Lumora keeps the conversation as text, not the audio.",
   "chat.voice.unsupported":
     "Voice is unavailable. Use a supported Chrome or Safari browser over HTTPS or localhost. Text chat is still available.",
   "chat.voice.permission":
@@ -1203,12 +1195,12 @@ export const en = {
     "The voice connection was lost. Check your network, then retry.",
   "chat.voice.playback":
     "Audio playback failed. Your reply is still in the conversation. Retry voice to continue.",
-  "chat.voice.agentNotConfigured":
-    "This Lumora agent is not configured for voice. Connect a Foundry Voice agent in Agent Catalog, then retry.",
+  "chat.voice.unavailable":
+    "Voice isn't available for this agent right now. You can keep chatting by text.",
   "chat.voice.agentNotReady":
-    "This agent is not ready for chat yet. Wait for provisioning to finish, then retry.",
+    "This agent isn't ready yet. Try again in a moment.",
   "chat.voice.providerUnavailable":
-    "Foundry could not start the voice session. Check the backend's Foundry project access and the configured agent name and version.",
+    "Voice couldn't start right now. Try again in a moment, or keep chatting by text.",
   "chat.voice.usageLimit":
     "You've used your plan's chat allowance, so the voice conversation ended. See your plan for when it resets.",
   "chat.stopped": "Response stopped. Partial text is not saved to history.",
@@ -2247,7 +2239,7 @@ export const en = {
   "aiModels.type.image": "Image",
   "aiModels.type.transcription": "Transcription",
   "aiModels.type.textToSpeech": "Text to speech",
-  "aiModels.type.realtimeAudio": "Realtime audio",
+  "aiModels.type.realtimeAudio": "Voice (realtime)",
   "aiModels.type.moderation": "Moderation",
   "errors.forbiddenTitle": "Access denied",
   "errors.forbiddenDescription":
@@ -3859,6 +3851,9 @@ export const en = {
   "audit.subject.ontologyActionProposal": "Action proposal",
   "audit.subject.ontologyActionLogEntry": "Action log entry",
   "audit.subject.platform": "Platform",
+  "audit.subject.rolePermission": "Role permissions",
+  "audit.subject.userRole": "User role",
+  "audit.subject.role": "Role",
   "audit.verb.created": "created",
   "audit.verb.updated": "updated",
   "audit.verb.deleted": "deleted",
@@ -3896,6 +3891,8 @@ export const en = {
   "audit.verb.queued": "queued",
   "audit.verb.upserted": "saved",
   "audit.verb.moved": "moved",
+  "audit.verb.deactivated": "turned off",
+  "audit.verb.activated": "turned on",
   "audit.whole.platformSystemEvent": "Platform event",
   "audit.whole.manualGrant": "Plan granted manually",
   "agents.inUse": "In use",
@@ -3935,6 +3932,18 @@ export const en = {
   "aiModels.cacheWritePrice": "Cache write (USD / 1M tokens)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 and later may bill tokens written to the prompt cache. Empty: billed as input.",
+  "aiModels.audioInputPrice": "Audio input (USD / 1M tokens)",
+  "aiModels.audioOutputPrice": "Audio output (USD / 1M tokens)",
+  "aiModels.audioPriceHint":
+    "Voice conversations are billed for the audio the model hears and speaks. Copy these prices from the model's Azure pricing; cached audio is billed as audio input when its price is empty.",
+  "aiModels.audioPriceRequired": "Enter the audio input and output prices.",
+  "aiModels.cachedAudioAboveInput":
+    "The cached audio input price cannot be higher than the audio input price.",
+  "aiModels.cachedAudioInputPrice": "Cached audio input (USD / 1M tokens)",
+  "aiModels.audioPrices": "Audio",
+  "aiModels.textPricesHint":
+    "Voice still uses text tokens: the agent's instructions, tool results, the transcript read back and any text the agent writes.",
+  "aiModels.textPrices": "Text",
   "agents.page.sections": "Agent sections",
   "agents.page.notFound": "This agent does not exist or you cannot open it.",
   "nav.jobSchedule": "Job schedule",
@@ -4885,7 +4894,7 @@ export const en = {
   "errors.code.ROLE_OWNER_FIXED":
     "The Owner role always has every tenant permission and stays active.",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "You can only give permissions that you have yourself.",
+    "This needs permissions you don't have: you can only give, change or remove roles and permissions within your own.",
   "errors.code.ROLE_WRONG_SCOPE":
     "A platform role takes only platform permissions, and a tenant role only tenant permissions.",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -5003,13 +5012,14 @@ export const en = {
   "errors.code.AGENT_INVALID_STATE":
     "The agent cannot be changed in its current state.",
   "errors.code.AGENT_DEFAULT_MODEL_REQUIRED":
-    "Select one or more enabled Chat deployments and choose exactly one default model.",
+    "Select one or more enabled chat models and choose exactly one of them as the default.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND":
     "The selected model deployment was not found.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
     "The selected model deployment is disabled.",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "The selected model deployment must support chat.",
+    "The selected model must be a chat or voice model.",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "Choose at most one voice model.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "The selected model deployment is not available for Agent configuration.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":
@@ -5492,6 +5502,14 @@ export const en = {
     "Voice prices can only be set for voice.",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "The cached input price cannot be higher than the input price.",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "Voice models are not billed for cache writes. Leave the cache write price empty.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "Only voice models have audio prices.",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "The cached audio input price cannot be higher than the audio input price.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED":
+    "Enter the audio input and output prices.",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "Enter the exact name of an existing Microsoft Foundry deployment.",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":

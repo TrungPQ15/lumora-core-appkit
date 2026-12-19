@@ -2,7 +2,6 @@ import { z } from "zod"
 
 export const agentFunctionMappingSchema = z.object({
   key: z.string().min(1),
-  requiredMode: z.string(),
   agentId: z
     .string()
     .uuid()
@@ -47,10 +46,6 @@ export const agentFunctionModelOptionSchema = z.object({
 export const agentFunctionCandidateSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
-  interactionMode: z
-    .string()
-    .nullish()
-    .transform((value) => value ?? null),
   ready: z.boolean(),
   models: z
     .array(agentFunctionModelOptionSchema)
@@ -83,23 +78,16 @@ export type UpdateAgentFunctionMappingRequest = z.infer<
   typeof updateAgentFunctionMappingSchema
 >
 
-/** An agent can serve a function only when its live binding is ready and speaks the mode the function needs. */
-export const isAssignableCandidate = (
-  candidate: AgentFunctionCandidate,
-  requiredMode: string
-) =>
-  candidate.ready &&
-  candidate.interactionMode?.toLowerCase() === requiredMode.toLowerCase()
+/** An agent can serve a function only when it and its live binding are ready. */
+export const isAssignableCandidate = (candidate: AgentFunctionCandidate) =>
+  candidate.ready
 
 /** Assignable agents first, then alphabetical, so the right choice is at the top of the list. */
-export function sortCandidates(
-  candidates: readonly AgentFunctionCandidate[],
-  requiredMode: string
-) {
+export function sortCandidates(candidates: readonly AgentFunctionCandidate[]) {
   return [...candidates].sort(
     (left, right) =>
-      Number(isAssignableCandidate(right, requiredMode)) -
-        Number(isAssignableCandidate(left, requiredMode)) ||
+      Number(isAssignableCandidate(right)) -
+        Number(isAssignableCandidate(left)) ||
       left.name.localeCompare(right.name)
   )
 }

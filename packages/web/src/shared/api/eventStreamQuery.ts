@@ -16,7 +16,7 @@ export function toRequestHeaders(source: FetchArgs["headers"]): Headers {
     }
   } else {
     for (const [name, value] of Object.entries(source ?? {})) {
-      if (value !== undefined) headers.set(name, value)
+      if (value !== undefined) headers.set(name, String(value))
     }
   }
   return headers
