@@ -358,8 +358,6 @@ export const zh: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "保存映射",
   "settings.agentMapping.addTitle": "新映射",
   "settings.agentMapping.add": "添加映射",
-  "settings.agentMapping.requires": "模式",
-  "settings.agentMapping.noBinding": "未配置",
   "settings.agentMapping.notReady": "未就绪",
   "settings.agentMapping.status.active": "已启用",
   "settings.agentMapping.status.unusable": "智能体不可用",

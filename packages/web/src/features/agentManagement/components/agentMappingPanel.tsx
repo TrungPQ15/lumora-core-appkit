@@ -259,7 +259,7 @@ function AgentMappingRow({
   const [conflict, setConflict] = useState(false)
   const functionText = useAgentFunctionText()
   const hint = functionText.hint(mapping.key)
-  const options = sortCandidates(candidates, mapping.requiredMode)
+  const options = sortCandidates(candidates)
   const current = mapping.agentId ?? unassigned
   const currentModel = mapping.modelDeploymentId ?? defaultModel
   const base = `${current}|${currentModel}`
@@ -332,9 +332,6 @@ function AgentMappingRow({
           <Badge variant={status === "active" ? "success" : "warning"}>
             {t(`settings.agentMapping.status.${status}`)}
           </Badge>
-          <Badge variant="outline">
-            {t("settings.agentMapping.requires")}: {mapping.requiredMode}
-          </Badge>
         </div>
       </div>
       <div className="min-w-0 space-y-2">
@@ -360,10 +357,7 @@ function AgentMappingRow({
               </SelectTrigger>
               <SelectContent>
                 {options.map((candidate) => {
-                  const assignable = isAssignableCandidate(
-                    candidate,
-                    mapping.requiredMode
-                  )
+                  const assignable = isAssignableCandidate(candidate)
                   return (
                     <SelectItem
                       disabled={!assignable && candidate.id !== current}
@@ -371,13 +365,11 @@ function AgentMappingRow({
                       value={candidate.id}
                     >
                       {candidate.name}
-                      <span className="ml-2 text-xs text-muted-foreground">
-                        {candidate.interactionMode ??
-                          t("settings.agentMapping.noBinding")}
-                        {candidate.ready
-                          ? ""
-                          : ` · ${t("settings.agentMapping.notReady")}`}
-                      </span>
+                      {candidate.ready ? null : (
+                        <span className="ml-2 text-xs text-muted-foreground">
+                          {t("settings.agentMapping.notReady")}
+                        </span>
+                      )}
                     </SelectItem>
                   )
                 })}
@@ -527,16 +519,11 @@ function AddAgentMapping({
   const [model, setModel] = useState(defaultModel)
   const [error, setError] = useState<string | null>(null)
   const mapping = functions.find((item) => item.key === key) ?? null
-  const options = mapping
-    ? sortCandidates(candidates, mapping.requiredMode)
-    : []
+  const options = mapping ? sortCandidates(candidates) : []
   const chosen =
     agentId &&
     mapping &&
-    options.some(
-      (item) =>
-        item.id === agentId && isAssignableCandidate(item, mapping.requiredMode)
-    )
+    options.some((item) => item.id === agentId && isAssignableCandidate(item))
       ? agentId
       : null
 
@@ -638,30 +625,20 @@ function AddAgentMapping({
             <SelectContent>
               {options.map((candidate) => (
                 <SelectItem
-                  disabled={
-                    !mapping ||
-                    !isAssignableCandidate(candidate, mapping.requiredMode)
-                  }
+                  disabled={!mapping || !isAssignableCandidate(candidate)}
                   key={candidate.id}
                   value={candidate.id}
                 >
                   {candidate.name}
-                  <span className="ml-2 text-xs text-muted-foreground">
-                    {candidate.interactionMode ??
-                      t("settings.agentMapping.noBinding")}
-                    {candidate.ready
-                      ? ""
-                      : ` · ${t("settings.agentMapping.notReady")}`}
-                  </span>
+                  {candidate.ready ? null : (
+                    <span className="ml-2 text-xs text-muted-foreground">
+                      {t("settings.agentMapping.notReady")}
+                    </span>
+                  )}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          {mapping ? (
-            <p className="text-xs text-muted-foreground">
-              {t("settings.agentMapping.requires")}: {mapping.requiredMode}
-            </p>
-          ) : null}
         </div>
         <div className="sm:col-span-2 sm:max-w-[50%] sm:pr-1.5">
           <FunctionModelSelect

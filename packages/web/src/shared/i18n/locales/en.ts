@@ -376,8 +376,6 @@ export const en = {
   "settings.agentMapping.addConfirm": "Save",
   "settings.agentMapping.addTitle": "Assign an agent to a feature",
   "settings.agentMapping.add": "Assign agent",
-  "settings.agentMapping.requires": "Mode",
-  "settings.agentMapping.noBinding": "not provisioned",
   "settings.agentMapping.notReady": "not ready",
   "settings.agentMapping.status.active": "Active",
   "settings.agentMapping.status.unusable": "Agent not usable",

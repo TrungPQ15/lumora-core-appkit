@@ -378,8 +378,6 @@ export const ko: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "매핑 저장",
   "settings.agentMapping.addTitle": "새 매핑",
   "settings.agentMapping.add": "매핑 추가",
-  "settings.agentMapping.requires": "모드",
-  "settings.agentMapping.noBinding": "프로비저닝되지 않음",
   "settings.agentMapping.notReady": "준비되지 않음",
   "settings.agentMapping.status.active": "활성",
   "settings.agentMapping.status.unusable": "에이전트 사용 불가",

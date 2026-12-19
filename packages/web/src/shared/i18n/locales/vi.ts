@@ -379,8 +379,6 @@ export const vi: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "Lưu",
   "settings.agentMapping.addTitle": "Gán agent cho chức năng",
   "settings.agentMapping.add": "Gán agent",
-  "settings.agentMapping.requires": "Chế độ",
-  "settings.agentMapping.noBinding": "chưa cấp phát",
   "settings.agentMapping.notReady": "chưa sẵn sàng",
   "settings.agentMapping.status.active": "Đang hoạt động",
   "settings.agentMapping.status.unusable": "Agent không dùng được",

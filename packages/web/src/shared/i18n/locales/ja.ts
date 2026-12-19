@@ -387,8 +387,6 @@ export const ja: Record<MessageKey, string> = {
   "settings.agentMapping.addConfirm": "マッピングを保存",
   "settings.agentMapping.addTitle": "新しいマッピング",
   "settings.agentMapping.add": "マッピングを追加",
-  "settings.agentMapping.requires": "モード",
-  "settings.agentMapping.noBinding": "未プロビジョニング",
   "settings.agentMapping.notReady": "準備未完了",
   "settings.agentMapping.status.active": "有効",
   "settings.agentMapping.status.unusable": "エージェント使用不可",
