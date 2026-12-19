@@ -89,6 +89,44 @@ export type ConversationPage = z.infer<typeof conversationPageSchema>
 
 export const messageAuthors = ["Customer", "Agent", "Staff", "System"] as const
 
+/**
+ * A photo or file of a message (2026-12-19). Ready files open with a short-lived link; the others say why they were
+ * not kept (a video or voice note, over 10 MB, or the download failed).
+ */
+export const attachmentStatuses = [
+  "Ready",
+  "Unsupported",
+  "TooLarge",
+  "Failed",
+  "Pending",
+] as const
+export type AttachmentStatus = (typeof attachmentStatuses)[number]
+
+export const channelAttachmentSchema = z.object({
+  id: z.uuid(),
+  fileName: z.string(),
+  contentType: z.string(),
+  sizeBytes: z.number().nonnegative(),
+  // A status added later on the server reads as "not kept", not as a broken message.
+  status: z.enum(attachmentStatuses).catch("Unsupported"),
+})
+export type ChannelAttachment = z.infer<typeof channelAttachmentSchema>
+
+/** A five-minute create-only upload for a file a person sends with a reply. */
+export const attachmentUploadSchema = z.object({
+  id: z.uuid(),
+  uploadUrl: z.url(),
+  expiresAt: z.string(),
+})
+
+/** A read-only link to a kept file that expires after five minutes. */
+export const attachmentLinkSchema = z.object({
+  url: z.url(),
+  fileName: z.string(),
+  contentType: z.string(),
+  expiresAt: z.string(),
+})
+
 export const channelMessageSchema = z.object({
   id: z.uuid(),
   author: z.enum(messageAuthors),
@@ -99,6 +137,7 @@ export const channelMessageSchema = z.object({
   delivery: z.enum(["Received", "Sent", "Failed"]),
   error: z.string().nullable(),
   createdAt: z.string(),
+  attachments: z.array(channelAttachmentSchema).nullish(),
 })
 export type ChannelMessage = z.infer<typeof channelMessageSchema>
 
