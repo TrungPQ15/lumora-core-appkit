@@ -63,7 +63,7 @@
     "@trungpq15/lumora-identity-hooks": "1.0.6",
     "@trungpq15/lumora-identity-sdk": "1.0.6",
     "@trungpq15/lumora-identity-ui": "1.0.6",
-    "@trungpq15/lumora-ui": "1.2.2",
+    "@trungpq15/lumora-ui": "1.2.3",
     "@types/node": "^26.6.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
