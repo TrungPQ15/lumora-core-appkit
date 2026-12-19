@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type SubmitEvent } from "react"
+import { useState, type ReactNode, type SubmitEvent } from "react"
 import { ChevronDown, RefreshCw, X } from "lucide-react"
 import {
   Button,
@@ -41,6 +41,7 @@ import {
   priceText,
   reasoningEfforts,
 } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/model/aiModelDeploymentPricing"
+import { aiModelTypeLabelKeys } from "@trungpq15/lumora-core-web/features/aiModelDeploymentManagement/model/aiModelTypeLabels"
 import type { MessageKey } from "@trungpq15/lumora-core-web/shared/i18n"
 import { useLocale } from "@trungpq15/lumora-core-web/shared/i18n/useLocale"
 import {
@@ -73,6 +74,7 @@ type FormValues = {
   cacheWritePrice: string
   audioInputPrice: string
   audioOutputPrice: string
+  cachedAudioInputPrice: string
   isDefault: boolean
   isEnabled: boolean
   isVisibleToAdmins: boolean
@@ -92,6 +94,7 @@ const emptyForm: FormValues = {
   cacheWritePrice: "",
   audioInputPrice: "",
   audioOutputPrice: "",
+  cachedAudioInputPrice: "",
   isDefault: false,
   isEnabled: true,
   isVisibleToAdmins: true,
@@ -119,6 +122,9 @@ function getInitialFormValues(
     cacheWritePrice: priceText(deployment.cacheWriteUsdPerMillionTokens),
     audioInputPrice: priceText(deployment.audioInputUsdPerMillionTokens),
     audioOutputPrice: priceText(deployment.audioOutputUsdPerMillionTokens),
+    cachedAudioInputPrice: priceText(
+      deployment.cachedAudioInputUsdPerMillionTokens
+    ),
     isDefault: deployment.isDefault,
     isEnabled: deployment.isEnabled,
     isVisibleToAdmins: deployment.isVisibleToAdmins,
@@ -205,6 +211,69 @@ function FieldLabel({
         </span>
       ) : null}
     </Label>
+  )
+}
+
+function PriceField({
+  id,
+  label,
+  value,
+  placeholder,
+  required = false,
+  hint,
+  onChange,
+}: Readonly<{
+  id: string
+  label: string
+  value: string
+  placeholder: string
+  required?: boolean
+  hint?: string
+  onChange: (value: string) => void
+}>) {
+  const hintId = hint ? `${id}-hint` : undefined
+  return (
+    <div className="space-y-1.5">
+      <FieldLabel htmlFor={id} required={required}>
+        {label}
+      </FieldLabel>
+      <Input
+        aria-describedby={hintId}
+        autoComplete="off"
+        className="tabular-nums"
+        id={id}
+        inputMode="decimal"
+        onChange={(event) => onChange(event.target.value)}
+        placeholder={placeholder}
+        required={required}
+        value={value}
+      />
+      {hint ? (
+        <p className="text-xs leading-5 text-muted-foreground" id={hintId}>
+          {hint}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/** One kind of token a voice model bills (text or audio): its title, why it is billed, and its three prices. */
+function PriceGroup({
+  id,
+  title,
+  hint,
+  children,
+}: Readonly<{ id: string; title: string; hint: string; children: ReactNode }>) {
+  return (
+    <div aria-labelledby={id} className="space-y-3" role="group">
+      <div>
+        <h4 className="text-sm font-medium text-foreground" id={id}>
+          {title}
+        </h4>
+        <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{hint}</p>
+      </div>
+      <div className="grid gap-x-4 gap-y-4 sm:grid-cols-3">{children}</div>
+    </div>
   )
 }
 
@@ -304,16 +373,21 @@ export function AiModelDeploymentEditorDialog({
     const inputPrice = parsePrice(form.inputPrice)
     const cachedInputPrice = parsePrice(form.cachedInputPrice)
     const outputPrice = parsePrice(form.outputPrice)
-    const cacheWritePrice = parsePrice(form.cacheWritePrice)
+    // Each type sends only the prices it is billed by: voice has audio prices and no cache write (2026-12-19).
+    const cacheWritePrice = isVoice ? null : parsePrice(form.cacheWritePrice)
     const audioInputPrice = isVoice ? parsePrice(form.audioInputPrice) : null
     const audioOutputPrice = isVoice ? parsePrice(form.audioOutputPrice) : null
+    const cachedAudioInputPrice = isVoice
+      ? parsePrice(form.cachedAudioInputPrice)
+      : null
     if (
       inputPrice === undefined ||
       cachedInputPrice === undefined ||
       outputPrice === undefined ||
       cacheWritePrice === undefined ||
       audioInputPrice === undefined ||
-      audioOutputPrice === undefined
+      audioOutputPrice === undefined ||
+      cachedAudioInputPrice === undefined
     ) {
       setNotice(t("aiModels.priceInvalid"))
       return
@@ -334,6 +408,14 @@ export function AiModelDeploymentEditorDialog({
       setNotice(t("aiModels.cachedAboveInput"))
       return
     }
+    if (
+      cachedAudioInputPrice !== null &&
+      audioInputPrice !== null &&
+      cachedAudioInputPrice > audioInputPrice
+    ) {
+      setNotice(t("aiModels.cachedAudioAboveInput"))
+      return
+    }
 
     const sharedPayload = {
       displayName: form.displayName.trim(),
@@ -350,6 +432,7 @@ export function AiModelDeploymentEditorDialog({
       cacheWriteUsdPerMillionTokens: cacheWritePrice,
       audioInputUsdPerMillionTokens: audioInputPrice,
       audioOutputUsdPerMillionTokens: audioOutputPrice,
+      cachedAudioInputUsdPerMillionTokens: cachedAudioInputPrice,
     }
 
     if (mode === "create") {
@@ -391,16 +474,6 @@ export function AiModelDeploymentEditorDialog({
     } catch (saveError: unknown) {
       setNotice(getApiErrorMessage(saveError, t("aiModels.saveFailed")))
     }
-  }
-
-  const typeLabels: Record<AiModelType, string> = {
-    [AiModelType.Chat]: t("aiModels.type.chat"),
-    [AiModelType.Embedding]: t("aiModels.type.embedding"),
-    [AiModelType.Image]: t("aiModels.type.image"),
-    [AiModelType.Transcription]: t("aiModels.type.transcription"),
-    [AiModelType.TextToSpeech]: t("aiModels.type.textToSpeech"),
-    [AiModelType.RealtimeAudio]: t("aiModels.type.realtimeAudio"),
-    [AiModelType.Moderation]: t("aiModels.type.moderation"),
   }
 
   return (
@@ -590,129 +663,111 @@ export function AiModelDeploymentEditorDialog({
                 {t("aiModels.pricingHint")}
               </p>
             </div>
-            <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="space-y-1.5">
-                <FieldLabel
-                  htmlFor="ai-model-input-price"
-                  required={isPricedType(form.type)}
+            {/* A voice model bills text and audio apart and has no cache writes; the others bill text only. */}
+            {form.type === AiModelType.RealtimeAudio ? (
+              <div className="space-y-5">
+                <PriceGroup
+                  hint={t("aiModels.textPricesHint")}
+                  id="ai-model-text-prices"
+                  title={t("aiModels.textPrices")}
                 >
-                  {t("aiModels.inputPrice")}
-                </FieldLabel>
-                <Input
-                  autoComplete="off"
-                  className="tabular-nums"
+                  <PriceField
+                    id="ai-model-input-price"
+                    label={t("aiModels.inputPrice")}
+                    onChange={(value) => updateField("inputPrice", value)}
+                    placeholder="0.6"
+                    required
+                    value={form.inputPrice}
+                  />
+                  <PriceField
+                    id="ai-model-cached-price"
+                    label={t("aiModels.cachedInputPrice")}
+                    onChange={(value) => updateField("cachedInputPrice", value)}
+                    placeholder="0.06"
+                    value={form.cachedInputPrice}
+                  />
+                  <PriceField
+                    id="ai-model-output-price"
+                    label={t("aiModels.outputPrice")}
+                    onChange={(value) => updateField("outputPrice", value)}
+                    placeholder="2.4"
+                    required
+                    value={form.outputPrice}
+                  />
+                </PriceGroup>
+                <div className="border-t border-border/70 pt-4">
+                  <PriceGroup
+                    hint={t("aiModels.audioPriceHint")}
+                    id="ai-model-audio-prices"
+                    title={t("aiModels.audioPrices")}
+                  >
+                    <PriceField
+                      id="ai-model-audio-input-price"
+                      label={t("aiModels.audioInputPrice")}
+                      onChange={(value) =>
+                        updateField("audioInputPrice", value)
+                      }
+                      placeholder="10"
+                      required
+                      value={form.audioInputPrice}
+                    />
+                    <PriceField
+                      id="ai-model-cached-audio-price"
+                      label={t("aiModels.cachedAudioInputPrice")}
+                      onChange={(value) =>
+                        updateField("cachedAudioInputPrice", value)
+                      }
+                      placeholder="0.3"
+                      value={form.cachedAudioInputPrice}
+                    />
+                    <PriceField
+                      id="ai-model-audio-output-price"
+                      label={t("aiModels.audioOutputPrice")}
+                      onChange={(value) =>
+                        updateField("audioOutputPrice", value)
+                      }
+                      placeholder="20"
+                      required
+                      value={form.audioOutputPrice}
+                    />
+                  </PriceGroup>
+                </div>
+              </div>
+            ) : (
+              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+                <PriceField
                   id="ai-model-input-price"
-                  inputMode="decimal"
-                  onChange={(event) =>
-                    updateField("inputPrice", event.target.value)
-                  }
+                  label={t("aiModels.inputPrice")}
+                  onChange={(value) => updateField("inputPrice", value)}
                   placeholder="2.5"
                   required={isPricedType(form.type)}
                   value={form.inputPrice}
                 />
-              </div>
-              <div className="space-y-1.5">
-                <FieldLabel htmlFor="ai-model-cached-price">
-                  {t("aiModels.cachedInputPrice")}
-                </FieldLabel>
-                <Input
-                  autoComplete="off"
-                  className="tabular-nums"
+                <PriceField
                   id="ai-model-cached-price"
-                  inputMode="decimal"
-                  onChange={(event) =>
-                    updateField("cachedInputPrice", event.target.value)
-                  }
+                  label={t("aiModels.cachedInputPrice")}
+                  onChange={(value) => updateField("cachedInputPrice", value)}
                   placeholder="0.25"
                   value={form.cachedInputPrice}
                 />
-              </div>
-              <div className="space-y-1.5">
-                <FieldLabel
-                  htmlFor="ai-model-output-price"
-                  required={isPricedType(form.type)}
-                >
-                  {t("aiModels.outputPrice")}
-                </FieldLabel>
-                <Input
-                  autoComplete="off"
-                  className="tabular-nums"
+                <PriceField
                   id="ai-model-output-price"
-                  inputMode="decimal"
-                  onChange={(event) =>
-                    updateField("outputPrice", event.target.value)
-                  }
+                  label={t("aiModels.outputPrice")}
+                  onChange={(value) => updateField("outputPrice", value)}
                   placeholder="15"
                   required={isPricedType(form.type)}
                   value={form.outputPrice}
                 />
-              </div>
-              <div className="space-y-1.5">
-                <FieldLabel htmlFor="ai-model-cache-write-price">
-                  {t("aiModels.cacheWritePrice")}
-                </FieldLabel>
-                <Input
-                  aria-describedby="ai-model-cache-write-hint"
-                  autoComplete="off"
-                  className="tabular-nums"
+                <PriceField
+                  hint={t("aiModels.cacheWriteHint")}
                   id="ai-model-cache-write-price"
-                  inputMode="decimal"
-                  onChange={(event) =>
-                    updateField("cacheWritePrice", event.target.value)
-                  }
+                  label={t("aiModels.cacheWritePrice")}
+                  onChange={(value) => updateField("cacheWritePrice", value)}
                   placeholder="3.125"
                   value={form.cacheWritePrice}
                 />
-                <p
-                  className="text-xs leading-5 text-muted-foreground"
-                  id="ai-model-cache-write-hint"
-                >
-                  {t("aiModels.cacheWriteHint")}
-                </p>
               </div>
-            </div>
-            {/* A voice conversation is billed for the audio it hears and speaks. */}
-            {form.type === AiModelType.RealtimeAudio ? (
-              <div className="grid gap-x-4 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="space-y-1.5">
-                  <FieldLabel htmlFor="ai-model-audio-input-price" required>
-                    {t("aiModels.audioInputPrice")}
-                  </FieldLabel>
-                  <Input
-                    autoComplete="off"
-                    className="tabular-nums"
-                    id="ai-model-audio-input-price"
-                    inputMode="decimal"
-                    onChange={(event) =>
-                      updateField("audioInputPrice", event.target.value)
-                    }
-                    placeholder="10"
-                    required
-                    value={form.audioInputPrice}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <FieldLabel htmlFor="ai-model-audio-output-price" required>
-                    {t("aiModels.audioOutputPrice")}
-                  </FieldLabel>
-                  <Input
-                    autoComplete="off"
-                    className="tabular-nums"
-                    id="ai-model-audio-output-price"
-                    inputMode="decimal"
-                    onChange={(event) =>
-                      updateField("audioOutputPrice", event.target.value)
-                    }
-                    placeholder="20"
-                    required
-                    value={form.audioOutputPrice}
-                  />
-                </div>
-                <p className="text-xs leading-5 text-muted-foreground sm:col-span-2">
-                  {t("aiModels.audioPriceHint")}
-                </p>
-              </div>
-            ) : null}
+            )}
           </section>
 
           <section
@@ -740,12 +795,14 @@ export function AiModelDeploymentEditorDialog({
                   }}
                 >
                   <SelectTrigger id="ai-model-type">
-                    <SelectValue>{typeLabels[form.type]}</SelectValue>
+                    <SelectValue>
+                      {t(aiModelTypeLabelKeys[form.type])}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     {Object.values(AiModelType).map((type) => (
                       <SelectItem key={type} value={type}>
-                        {typeLabels[type]}
+                        {t(aiModelTypeLabelKeys[type])}
                       </SelectItem>
                     ))}
                   </SelectContent>

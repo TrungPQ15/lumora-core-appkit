@@ -3672,14 +3672,21 @@ export const zh: Record<MessageKey, string> = {
   "agents.evaluations.noRatedAnswers": "暂无。请在对话中用点赞按钮评价回答。",
   "agents.evaluations.addAsCase": "添加为用例",
   "agents.evaluations.added": "已添加",
-  "aiModels.cacheWritePrice": "缓存写入（美元 / 100 万令牌）",
+  "aiModels.cacheWritePrice": "缓存写入 (USD / 100 万 token)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 及更高版本可能对写入提示缓存的令牌计费。留空：按输入计费。",
-  "aiModels.audioInputPrice": "音频输入（美元 / 100 万令牌）",
-  "aiModels.audioOutputPrice": "音频输出（美元 / 100 万令牌）",
+  "aiModels.audioInputPrice": "音频输入 (USD / 100 万 token)",
+  "aiModels.audioOutputPrice": "音频输出 (USD / 100 万 token)",
   "aiModels.audioPriceHint":
-    "语音对话按模型听到和说出的音频计费。请按模型的 Azure 价格填写这两个价格。",
+    "语音对话按模型听到和说出的音频计费。请从模型的 Azure 价目表填写这些价格；缓存价格留空时按音频输入价格计费。",
   "aiModels.audioPriceRequired": "请输入音频输入和输出价格。",
+  "aiModels.cachedAudioAboveInput":
+    "缓存音频输入的价格不能高于音频输入的价格。",
+  "aiModels.cachedAudioInputPrice": "缓存的音频输入 (USD / 100 万 token)",
+  "aiModels.audioPrices": "音频",
+  "aiModels.textPricesHint":
+    "语音仍会使用文本令牌：智能体的指令、工具结果、回读的对话记录以及智能体写出的文字。",
+  "aiModels.textPrices": "文本",
   "agents.page.sections": "智能体分区",
   "agents.page.notFound": "该智能体不存在或您无法打开。",
   "nav.jobSchedule": "作业计划",
@@ -4560,7 +4567,8 @@ export const zh: Record<MessageKey, string> = {
     "只有拥有平台角色管理权限的人才能更改内置角色和平台角色。",
   "errors.code.ROLE_OWNER_FIXED":
     "所有者角色始终拥有租户的全部权限并保持启用。",
-  "errors.code.ROLE_PERMISSION_NOT_HELD": "你只能授予自己拥有的权限。",
+  "errors.code.ROLE_PERMISSION_NOT_HELD":
+    "此操作需要你没有的权限：你只能在自己拥有的权限范围内授予、修改或移除角色和权限。",
   "errors.code.ROLE_WRONG_SCOPE":
     "平台角色只能包含平台权限，租户角色只能包含租户权限。",
   "errors.code.ROLE_TENANT_REQUIRED": "请先选择租户：角色在租户内创建。",
@@ -5024,6 +5032,12 @@ export const zh: Record<MessageKey, string> = {
   "errors.code.AGENT_VOICE_PRICES_VOICE_ONLY": "仅语音智能体可以设置语音价格。",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "缓存输入价格不能高于输入价格。",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "语音模型不收取缓存写入费用。请将缓存写入价格留空。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY": "只有语音模型才有音频价格。",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "缓存音频输入的价格不能高于音频输入的价格。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED": "请输入音频输入和输出价格。",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "请输入现有 Microsoft Foundry 部署的准确名称。",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED": "请设置每百万令牌的输入价格。",

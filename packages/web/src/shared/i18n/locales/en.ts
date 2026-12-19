@@ -3935,8 +3935,15 @@ export const en = {
   "aiModels.audioInputPrice": "Audio input (USD / 1M tokens)",
   "aiModels.audioOutputPrice": "Audio output (USD / 1M tokens)",
   "aiModels.audioPriceHint":
-    "Voice conversations are billed for the audio the model hears and speaks. Copy both prices from the model's Azure pricing.",
+    "Voice conversations are billed for the audio the model hears and speaks. Copy these prices from the model's Azure pricing; cached audio is billed as audio input when its price is empty.",
   "aiModels.audioPriceRequired": "Enter the audio input and output prices.",
+  "aiModels.cachedAudioAboveInput":
+    "The cached audio input price cannot be higher than the audio input price.",
+  "aiModels.cachedAudioInputPrice": "Cached audio input (USD / 1M tokens)",
+  "aiModels.audioPrices": "Audio",
+  "aiModels.textPricesHint":
+    "Voice still uses text tokens: the agent's instructions, tool results, the transcript read back and any text the agent writes.",
+  "aiModels.textPrices": "Text",
   "agents.page.sections": "Agent sections",
   "agents.page.notFound": "This agent does not exist or you cannot open it.",
   "nav.jobSchedule": "Job schedule",
@@ -4887,7 +4894,7 @@ export const en = {
   "errors.code.ROLE_OWNER_FIXED":
     "The Owner role always has every tenant permission and stays active.",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "You can only give permissions that you have yourself.",
+    "This needs permissions you don't have: you can only give, change or remove roles and permissions within your own.",
   "errors.code.ROLE_WRONG_SCOPE":
     "A platform role takes only platform permissions, and a tenant role only tenant permissions.",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -5495,6 +5502,14 @@ export const en = {
     "Voice prices can only be set for voice.",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "The cached input price cannot be higher than the input price.",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "Voice models are not billed for cache writes. Leave the cache write price empty.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "Only voice models have audio prices.",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "The cached audio input price cannot be higher than the audio input price.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED":
+    "Enter the audio input and output prices.",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "Enter the exact name of an existing Microsoft Foundry deployment.",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":

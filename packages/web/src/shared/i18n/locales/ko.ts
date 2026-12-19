@@ -3910,8 +3910,15 @@ export const ko: Record<MessageKey, string> = {
   "aiModels.audioInputPrice": "오디오 입력 (USD / 100만 토큰)",
   "aiModels.audioOutputPrice": "오디오 출력 (USD / 100만 토큰)",
   "aiModels.audioPriceHint":
-    "음성 대화는 모델이 듣고 말하는 오디오에 대해 요금이 부과됩니다. 두 가격 모두 모델의 Azure 요금표에서 입력하세요.",
+    "음성 대화는 모델이 듣고 말하는 오디오에 요금이 부과됩니다. 모델의 Azure 가격표에서 가격을 입력하세요. 캐시 가격이 비어 있으면 오디오 입력 가격으로 계산합니다.",
   "aiModels.audioPriceRequired": "오디오 입력 및 출력 가격을 입력하세요.",
+  "aiModels.cachedAudioAboveInput":
+    "캐시된 오디오 입력 가격은 오디오 입력 가격보다 높을 수 없습니다.",
+  "aiModels.cachedAudioInputPrice": "캐시된 오디오 입력 (USD / 100만 토큰)",
+  "aiModels.audioPrices": "오디오",
+  "aiModels.textPricesHint":
+    "음성도 텍스트 토큰을 사용합니다: 에이전트 지침, 도구 결과, 다시 읽는 대화 기록, 에이전트가 쓰는 텍스트입니다.",
+  "aiModels.textPrices": "텍스트",
   "agents.page.sections": "에이전트 섹션",
   "agents.page.notFound": "이 에이전트가 없거나 열 권한이 없습니다.",
   "nav.jobSchedule": "작업 일정",
@@ -4859,7 +4866,7 @@ export const ko: Record<MessageKey, string> = {
   "errors.code.ROLE_OWNER_FIXED":
     "소유자 역할은 항상 테넌트의 모든 권한을 가지며 활성 상태입니다.",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "본인이 가진 권한만 부여할 수 있습니다.",
+    "본인에게 없는 권한이 필요합니다. 역할과 권한은 본인이 가진 권한 범위 안에서만 부여, 변경, 제거할 수 있습니다.",
   "errors.code.ROLE_WRONG_SCOPE":
     "플랫폼 역할에는 플랫폼 권한만, 테넌트 역할에는 테넌트 권한만 줄 수 있습니다.",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -5449,6 +5456,14 @@ export const ko: Record<MessageKey, string> = {
     "음성 가격은 음성일 때만 설정할 수 있습니다.",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "캐시 입력 가격은 입력 가격보다 높을 수 없습니다.",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "음성 모델은 캐시 쓰기 요금이 없습니다. 캐시 쓰기 가격은 비워 두세요.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "오디오 가격은 음성 모델에만 있습니다.",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "캐시된 오디오 입력 가격은 오디오 입력 가격보다 높을 수 없습니다.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED":
+    "오디오 입력 및 출력 가격을 입력하세요.",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "기존 Microsoft Foundry 배포의 정확한 이름을 입력해 주세요.",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":

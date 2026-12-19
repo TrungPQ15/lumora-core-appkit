@@ -2200,9 +2200,9 @@ export const vi: Record<MessageKey, string> = {
   "aiModels.reasoning.Medium": "Trung bình",
   "aiModels.reasoning.High": "Cao",
   "aiModels.reasoning.XHigh": "Rất cao",
-  "aiModels.inputPrice": "Input (USD / 1M token)",
-  "aiModels.cachedInputPrice": "Input cache (USD / 1M token)",
-  "aiModels.outputPrice": "Output (USD / 1M token)",
+  "aiModels.inputPrice": "Input (USD / 1 triệu token)",
+  "aiModels.cachedInputPrice": "Input có cache (USD / 1 triệu token)",
+  "aiModels.outputPrice": "Output (USD / 1 triệu token)",
   "aiModels.pricingSection": "Giá token",
   "aiModels.pricingHint":
     "Lấy giá theo bảng giá của nhà cung cấp. Giá dùng để ước tính chi phí sử dụng; nếu để trống giá cache, token cache được tính theo giá input.",
@@ -3930,8 +3930,16 @@ export const vi: Record<MessageKey, string> = {
   "aiModels.audioInputPrice": "Âm thanh vào (USD / 1 triệu token)",
   "aiModels.audioOutputPrice": "Âm thanh ra (USD / 1 triệu token)",
   "aiModels.audioPriceHint":
-    "Trò chuyện bằng giọng nói được tính phí theo âm thanh model nghe và nói. Lấy hai giá này từ bảng giá Azure của model.",
+    "Trò chuyện bằng giọng nói được tính phí theo âm thanh model nghe và nói. Lấy các giá này từ bảng giá Azure của model; để trống giá có cache thì tính theo giá âm thanh vào.",
   "aiModels.audioPriceRequired": "Nhập giá âm thanh vào và ra.",
+  "aiModels.cachedAudioAboveInput":
+    "Giá âm thanh vào có cache không được cao hơn giá âm thanh vào.",
+  "aiModels.cachedAudioInputPrice":
+    "Âm thanh vào có cache (USD / 1 triệu token)",
+  "aiModels.audioPrices": "Âm thanh",
+  "aiModels.textPricesHint":
+    "Giọng nói vẫn dùng token văn bản: hướng dẫn của agent, kết quả công cụ, lời thoại được đọc lại và văn bản agent viết.",
+  "aiModels.textPrices": "Văn bản",
   "agents.page.sections": "Các mục của agent",
   "agents.page.notFound": "Agent này không tồn tại hoặc bạn không có quyền mở.",
   "nav.jobSchedule": "Lịch chạy job",
@@ -4876,7 +4884,7 @@ export const vi: Record<MessageKey, string> = {
   "errors.code.ROLE_OWNER_FIXED":
     "Vai trò Chủ sở hữu luôn có mọi quyền của tenant và luôn hoạt động.",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "Bạn chỉ có thể cấp những quyền mà chính bạn có.",
+    "Việc này cần quyền mà bạn không có: bạn chỉ cấp, sửa hay gỡ được vai trò và quyền nằm trong quyền của chính bạn.",
   "errors.code.ROLE_WRONG_SCOPE":
     "Vai trò nền tảng chỉ nhận quyền nền tảng, vai trò tenant chỉ nhận quyền tenant.",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -5461,6 +5469,13 @@ export const vi: Record<MessageKey, string> = {
     "Chỉ agent giọng nói mới đặt được giá giọng nói.",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "Giá đầu vào đã lưu đệm không được cao hơn giá đầu vào.",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "Model giọng nói không tính phí ghi cache. Hãy để trống giá ghi cache.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "Chỉ model giọng nói mới có giá âm thanh.",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "Giá âm thanh vào có cache không được cao hơn giá âm thanh vào.",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED": "Nhập giá âm thanh vào và ra.",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "Hãy nhập đúng tên một bản triển khai Microsoft Foundry đang có.",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":

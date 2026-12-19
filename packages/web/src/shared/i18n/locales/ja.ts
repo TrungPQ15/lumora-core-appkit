@@ -3946,14 +3946,22 @@ export const ja: Record<MessageKey, string> = {
     "まだありません。チャットで親指ボタンを使って回答を評価してください。",
   "agents.evaluations.addAsCase": "ケースとして追加",
   "agents.evaluations.added": "追加済み",
-  "aiModels.cacheWritePrice": "キャッシュ書き込み（USD / 100万トークン）",
+  "aiModels.cacheWritePrice": "キャッシュ書き込み (USD / 100万トークン)",
   "aiModels.cacheWriteHint":
     "GPT-5.6 以降はプロンプトキャッシュへの書き込みトークンが課金される場合があります。空欄の場合は入力として課金します。",
-  "aiModels.audioInputPrice": "音声入力（USD / 100万トークン）",
-  "aiModels.audioOutputPrice": "音声出力（USD / 100万トークン）",
+  "aiModels.audioInputPrice": "音声入力 (USD / 100万トークン)",
+  "aiModels.audioOutputPrice": "音声出力 (USD / 100万トークン)",
   "aiModels.audioPriceHint":
-    "音声会話は、モデルが聞き取る音声と話す音声に対して課金されます。両方の価格をモデルのAzure料金表から入力してください。",
+    "音声会話では、モデルが聞く音声と話す音声に料金がかかります。モデルの Azure 価格表から価格を入力してください。キャッシュの価格が空なら音声入力の価格で計算します。",
   "aiModels.audioPriceRequired": "音声の入力と出力の価格を入力してください。",
+  "aiModels.cachedAudioAboveInput":
+    "キャッシュ済み音声入力の価格は音声入力の価格を超えられません。",
+  "aiModels.cachedAudioInputPrice":
+    "キャッシュ済み音声入力 (USD / 100万トークン)",
+  "aiModels.audioPrices": "音声",
+  "aiModels.textPricesHint":
+    "音声でもテキストトークンを使います：エージェントの指示、ツールの結果、読み返す文字起こし、エージェントが書くテキストです。",
+  "aiModels.textPrices": "テキスト",
   "agents.page.sections": "エージェントのセクション",
   "agents.page.notFound":
     "このエージェントは存在しないか、開く権限がありません。",
@@ -4910,7 +4918,7 @@ export const ja: Record<MessageKey, string> = {
   "errors.code.ROLE_OWNER_FIXED":
     "オーナーロールは常にテナントのすべての権限を持ち、有効なままです。",
   "errors.code.ROLE_PERMISSION_NOT_HELD":
-    "自分が持っている権限だけを付与できます。",
+    "あなたが持っていない権限が必要です。ロールと権限の付与・変更・削除は、自分が持つ権限の範囲内でのみ行えます。",
   "errors.code.ROLE_WRONG_SCOPE":
     "プラットフォームロールにはプラットフォーム権限だけ、テナントロールにはテナント権限だけを付与できます。",
   "errors.code.ROLE_TENANT_REQUIRED":
@@ -5519,6 +5527,14 @@ export const ja: Record<MessageKey, string> = {
     "音声の価格は音声の場合だけ設定できます。",
   "errors.code.AI_MODEL_CACHED_PRICE_TOO_HIGH":
     "キャッシュ入力の価格は入力価格より高くできません。",
+  "errors.code.AI_MODEL_CACHE_WRITE_NOT_VOICE":
+    "音声モデルにはキャッシュ書き込みの料金がかかりません。キャッシュ書き込みの価格は空のままにしてください。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_VOICE_ONLY":
+    "音声の価格は音声モデルにのみ設定できます。",
+  "errors.code.AI_MODEL_CACHED_AUDIO_PRICE_TOO_HIGH":
+    "キャッシュ済み音声入力の価格は音声入力の価格を超えられません。",
+  "errors.code.AI_MODEL_AUDIO_PRICE_REQUIRED":
+    "音声の入力と出力の価格を入力してください。",
   "errors.code.AI_MODEL_DEPLOYMENT_NAME_INVALID":
     "既存の Microsoft Foundry デプロイの正確な名前を入力してください。",
   "errors.code.AI_MODEL_INPUT_PRICE_REQUIRED":
