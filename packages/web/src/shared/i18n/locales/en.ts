@@ -905,9 +905,9 @@ export const en = {
   "agents.membersLoadFailed": "Agent members could not be loaded.",
   "agents.membersReadOnly":
     "Only the agent owner can invite or change members.",
-  "agents.selectedModels": "Available chat models",
+  "agents.selectedModels": "Models",
   "agents.selectedModelsDescription":
-    "Choose one or more enabled Microsoft Foundry chat deployments from the catalog, then choose the default.",
+    "Chat models answer in text conversations. The voice model, if chosen, answers in voice conversations.",
   "agents.functions": "LumoraOntology functions",
   "agents.functionsDescription":
     "Choose what this agent may do when it answers. A function is offered only when it can work, for example when knowledge files or chat attachments exist.",
@@ -1062,6 +1062,14 @@ export const en = {
     "No enabled Microsoft Foundry chat deployments are visible. Add or enable one in AI model deployments first.",
   "agents.defaultModel": "Default model",
   "agents.defaultModelPlaceholder": "Choose the default model",
+  "agents.noVoiceModels":
+    "No voice models are enabled and visible to admins. Add a Voice model in AI models so the agent can talk.",
+  "agents.noVoiceModelHint": "The chat shows no voice button.",
+  "agents.noVoiceModel": "No voice",
+  "agents.voiceModelHint": "Choose one model for voice conversations, or none.",
+  "agents.voiceModel": "Voice",
+  "agents.chatModelsHint": "Choose one or more models, then the default.",
+  "agents.chatModels": "Chat",
   "agents.selectDefaultModel":
     "Select at least one model and choose its default.",
   "agents.saveAgent": "Save agent",
@@ -4986,13 +4994,14 @@ export const en = {
   "errors.code.AGENT_INVALID_STATE":
     "The agent cannot be changed in its current state.",
   "errors.code.AGENT_DEFAULT_MODEL_REQUIRED":
-    "Select one or more enabled Chat deployments and choose exactly one default model.",
+    "Select one or more enabled chat models and choose exactly one of them as the default.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND":
     "The selected model deployment was not found.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
     "The selected model deployment is disabled.",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "The selected model deployment must support chat.",
+    "The selected model must be a chat or voice model.",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "Choose at most one voice model.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "The selected model deployment is not available for Agent configuration.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":

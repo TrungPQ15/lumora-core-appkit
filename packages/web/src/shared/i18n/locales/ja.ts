@@ -913,9 +913,9 @@ export const ja: Record<MessageKey, string> = {
   "agents.membersLoadFailed": "エージェントのメンバーを読み込めませんでした。",
   "agents.membersReadOnly":
     "メンバーの招待や変更はエージェントのオーナーのみ可能です。",
-  "agents.selectedModels": "利用可能なチャットモデル",
+  "agents.selectedModels": "モデル",
   "agents.selectedModelsDescription":
-    "カタログから有効なMicrosoft Foundryチャットデプロイを1つ以上選び、既定のモデルを指定します。",
+    "チャットモデルはテキストの会話で答えます。音声モデルを選ぶと、音声の会話ではそのモデルが答えます。",
   "agents.functions": "LumoraOntology 関数",
   "agents.functionsDescription":
     "回答時にこのエージェントが使える機能を選びます。関数は動作できる場合のみ提供されます（ナレッジファイルやチャットの添付ファイルがある場合など）。",
@@ -1071,6 +1071,15 @@ export const ja: Record<MessageKey, string> = {
     "有効で管理者に表示されるMicrosoft Foundryチャットデプロイがありません。先にAIモデルで追加または有効化してください。",
   "agents.defaultModel": "既定のモデル",
   "agents.defaultModelPlaceholder": "既定のモデルを選択",
+  "agents.noVoiceModels":
+    "有効で管理者に表示される音声モデルがありません。エージェントが音声で話せるよう、AIモデルで音声タイプのモデルを追加してください。",
+  "agents.noVoiceModelHint": "チャットに音声ボタンを表示しません。",
+  "agents.noVoiceModel": "音声を使わない",
+  "agents.voiceModelHint":
+    "音声の会話に使うモデルを1つ選ぶか、使わないを選びます。",
+  "agents.voiceModel": "音声",
+  "agents.chatModelsHint": "モデルを1つ以上選び、既定のモデルを指定します。",
+  "agents.chatModels": "チャット",
   "agents.selectDefaultModel":
     "1つ以上のモデルを選び、既定のモデルを指定してください。",
   "agents.saveAgent": "エージェントを保存",
@@ -5017,7 +5026,8 @@ export const ja: Record<MessageKey, string> = {
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
     "選んだモデルは無効になっています。",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "選んだモデルはチャットに対応している必要があります。",
+    "選んだモデルはチャットモデルか音声モデルである必要があります。",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "音声モデルは1つまで選べます。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "選んだモデルはエージェントの設定に使えません。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":

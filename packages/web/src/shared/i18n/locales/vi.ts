@@ -906,9 +906,9 @@ export const vi: Record<MessageKey, string> = {
   "agents.membersLoadFailed": "Không tải được danh sách thành viên agent.",
   "agents.membersReadOnly":
     "Chỉ chủ sở hữu agent mới có thể mời hoặc thay đổi thành viên.",
-  "agents.selectedModels": "Các model chat khả dụng",
+  "agents.selectedModels": "Model của agent",
   "agents.selectedModelsDescription":
-    "Chọn một hoặc nhiều deployment chat Microsoft Foundry đang bật trong catalog, sau đó chọn model mặc định.",
+    "Model chat trả lời khi trò chuyện bằng văn bản. Model giọng nói, nếu chọn, trả lời khi trò chuyện bằng giọng nói.",
   "agents.functions": "Hàm LumoraOntology",
   "agents.functionsDescription":
     "Chọn những gì agent được phép làm khi trả lời. Một hàm chỉ được dùng khi có thể hoạt động, ví dụ khi có tệp tri thức hoặc tệp đính kèm trong chat.",
@@ -1064,6 +1064,16 @@ export const vi: Record<MessageKey, string> = {
     "Không có deployment chat Microsoft Foundry nào đang bật và hiển thị. Hãy thêm hoặc bật deployment trong mục Mô hình AI trước.",
   "agents.defaultModel": "Model mặc định",
   "agents.defaultModelPlaceholder": "Chọn model mặc định",
+  "agents.noVoiceModels":
+    "Chưa có model giọng nói nào đang bật và hiển thị với admin. Thêm model loại Giọng nói trong mục Mô hình AI để agent trò chuyện được bằng giọng nói.",
+  "agents.noVoiceModelHint": "Chat không hiện nút trò chuyện bằng giọng nói.",
+  "agents.noVoiceModel": "Không dùng giọng nói",
+  "agents.voiceModelHint":
+    "Chọn một model cho trò chuyện bằng giọng nói, hoặc không dùng.",
+  "agents.voiceModel": "Giọng nói",
+  "agents.chatModelsHint":
+    "Chọn một hoặc nhiều model, rồi chọn model mặc định.",
+  "agents.chatModels": "Chat",
   "agents.selectDefaultModel":
     "Hãy chọn ít nhất một model và đặt model mặc định.",
   "agents.saveAgent": "Lưu agent",
@@ -4979,7 +4989,8 @@ export const vi: Record<MessageKey, string> = {
     "Không tìm thấy model đã chọn.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED": "Model đã chọn đang tắt.",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "Model đã chọn phải hỗ trợ trò chuyện.",
+    "Model đã chọn phải là model chat hoặc model giọng nói.",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "Chỉ chọn tối đa một model giọng nói.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "Model đã chọn không dùng được để cấu hình agent.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":

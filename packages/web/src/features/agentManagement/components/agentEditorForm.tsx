@@ -14,6 +14,8 @@ import {
   Input,
   Label,
   MarkdownEditor,
+  RadioGroup,
+  RadioGroupItem,
   Select,
   SelectContent,
   SelectItem,
@@ -76,6 +78,13 @@ import { AgentSessionSetupField } from "./agentSessionSetupField"
 
 // The Select needs a value for "no category"; the request sends null.
 const noCategory = "none"
+// The voice radio group's "no voice" choice; the request then sends no voice model.
+const noVoice = "none"
+
+/** A realtime model the agent uses for voice conversations, not for text chat (2026-12-19). */
+function isVoiceModel(deployment: Readonly<{ type: string }>): boolean {
+  return deployment.type === AiModelType.RealtimeAudio
+}
 // File types agent knowledge accepts; the API decides the type from the extension and checks the bytes (2026-12-16).
 const knowledgeFileAccept = ".pdf,.docx,.pptx,.md,.markdown,.txt,.json"
 
@@ -152,20 +161,28 @@ export function AgentEditorForm({
   const [sessionSetup, setSessionSetup] = useState<AgentSessionSetup | null>(
     null
   )
+  // One list of the catalog's models, grouped here: chat models (one of them the default) and at most one voice model.
   const modelDeploymentsQuery = useListAiModelDeploymentsQuery(
-    {
-      type: AiModelType.Chat,
-      enabledOnly: true,
-      visibleToAdminsOnly: true,
-    },
+    { enabledOnly: true, visibleToAdminsOnly: true },
     { skip: !canSave || !canViewModels }
   )
-  const modelChoices = modelDeploymentsQuery.data ?? []
+  const modelChoices = (modelDeploymentsQuery.data ?? []).filter(
+    (deployment) => deployment.type === AiModelType.Chat
+  )
+  const voiceChoices = (modelDeploymentsQuery.data ?? []).filter(isVoiceModel)
   const [selectedDeploymentIds, setSelectedDeploymentIds] = useState<string[]>(
     () =>
       agent?.deploymentModels
-        .filter((deployment) => deployment.isEnabled)
+        .filter(
+          (deployment) => deployment.isEnabled && !isVoiceModel(deployment)
+        )
         .map((deployment) => deployment.aiModelDeploymentId) ?? []
+  )
+  const [voiceDeploymentId, setVoiceDeploymentId] = useState(
+    () =>
+      agent?.deploymentModels.find(
+        (deployment) => deployment.isEnabled && isVoiceModel(deployment)
+      )?.aiModelDeploymentId ?? noVoice
   )
   const [defaultDeploymentId, setDefaultDeploymentId] = useState(
     () =>
@@ -202,13 +219,25 @@ export function AgentEditorForm({
 
   // Agent managers without model-catalog access keep the agent's current deployments.
   const keepsCurrentModels = agentId !== null && !canViewModels
+  const currentModels = agent?.deploymentModels ?? []
   const availableModelIds = new Set(
     keepsCurrentModels
-      ? (agent?.deploymentModels.map(
-          (deployment) => deployment.aiModelDeploymentId
-        ) ?? [])
+      ? currentModels
+          .filter((deployment) => !isVoiceModel(deployment))
+          .map((deployment) => deployment.aiModelDeploymentId)
       : modelChoices.map((deployment) => deployment.id)
   )
+  const availableVoiceIds = new Set(
+    keepsCurrentModels
+      ? currentModels
+          .filter(isVoiceModel)
+          .map((deployment) => deployment.aiModelDeploymentId)
+      : voiceChoices.map((deployment) => deployment.id)
+  )
+  // A voice model disabled or hidden since it was chosen reads as no voice, like a chat model that left the catalog.
+  const activeVoiceDeploymentId = availableVoiceIds.has(voiceDeploymentId)
+    ? voiceDeploymentId
+    : noVoice
   const activeSelectedDeploymentIds = selectedDeploymentIds.filter((id) =>
     availableModelIds.has(id)
   )
@@ -263,8 +292,8 @@ export function AgentEditorForm({
       ...(sessionSetup === null
         ? {}
         : { sessionSetup: cleanSessionSetup(sessionSetup) }),
-      deploymentModels: activeSelectedDeploymentIds.map(
-        (aiModelDeploymentId) => ({
+      deploymentModels: [
+        ...activeSelectedDeploymentIds.map((aiModelDeploymentId) => ({
           aiModelDeploymentId,
           isDefault: aiModelDeploymentId === activeDefaultDeploymentId,
           temperature:
@@ -275,8 +304,19 @@ export function AgentEditorForm({
             agent?.deploymentModels.find(
               (model) => model.aiModelDeploymentId === aiModelDeploymentId
             )?.maxTokens ?? null,
-        })
-      ),
+        })),
+        // The voice model is never the default and takes no chat settings.
+        ...(activeVoiceDeploymentId === noVoice
+          ? []
+          : [
+              {
+                aiModelDeploymentId: activeVoiceDeploymentId,
+                isDefault: false,
+                temperature: null,
+                maxTokens: null,
+              },
+            ]),
+      ],
     }
 
     try {
@@ -464,11 +504,27 @@ export function AgentEditorForm({
               ) : null}
               {!canSave || keepsCurrentModels ? (
                 <ul className="space-y-1 text-sm text-muted-foreground">
-                  {agent?.deploymentModels.map((deployment) => (
-                    <li key={deployment.aiModelDeploymentId}>
-                      {deployment.deploymentName}
-                    </li>
-                  ))}
+                  {/* Models the agent no longer uses stay stored as disabled rows; only the ones in use are listed. */}
+                  {currentModels
+                    .filter((deployment) => deployment.isEnabled)
+                    .map((deployment) => (
+                      <li
+                        className="flex items-center gap-2"
+                        key={deployment.aiModelDeploymentId}
+                      >
+                        {deployment.deploymentName}
+                        {isVoiceModel(deployment) ? (
+                          <Badge variant="outline">
+                            {t("agents.voiceModel")}
+                          </Badge>
+                        ) : null}
+                        {deployment.isDefault ? (
+                          <Badge variant="outline">
+                            {t("agents.defaultModel")}
+                          </Badge>
+                        ) : null}
+                      </li>
+                    ))}
                 </ul>
               ) : null}
               {modelDeploymentsQuery.isLoading ? (
@@ -507,82 +563,173 @@ export function AgentEditorForm({
                   </Button>
                 </div>
               ) : null}
-              {modelDeploymentsQuery.isSuccess && modelChoices.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  {t("agents.noAvailableModels")}
-                </p>
-              ) : null}
-              {modelChoices.length > 0 ? (
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {modelChoices.map((deployment) => (
-                    <label
-                      className="flex min-w-0 items-start gap-3 rounded-lg border border-border p-3 has-data-checked:border-primary has-data-checked:bg-primary/5"
-                      htmlFor={`agent-model-${deployment.id}`}
-                      key={deployment.id}
+              {modelDeploymentsQuery.isSuccess ? (
+                <div
+                  aria-labelledby="agent-models-chat"
+                  className="space-y-3"
+                  role="group"
+                >
+                  <div>
+                    <h4
+                      className="text-sm font-medium text-foreground"
+                      id="agent-models-chat"
                     >
-                      <Checkbox
-                        checked={activeSelectedDeploymentIds.includes(
-                          deployment.id
-                        )}
+                      {t("agents.chatModels")}
+                    </h4>
+                    <p className="text-xs leading-5 text-muted-foreground">
+                      {t("agents.chatModelsHint")}
+                    </p>
+                  </div>
+                  {modelChoices.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      {t("agents.noAvailableModels")}
+                    </p>
+                  ) : null}
+                  {modelChoices.length > 0 ? (
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {modelChoices.map((deployment) => (
+                        <label
+                          className="flex min-w-0 items-start gap-3 rounded-lg border border-border p-3 has-data-checked:border-primary has-data-checked:bg-primary/5"
+                          htmlFor={`agent-model-${deployment.id}`}
+                          key={deployment.id}
+                        >
+                          <Checkbox
+                            checked={activeSelectedDeploymentIds.includes(
+                              deployment.id
+                            )}
+                            disabled={!canSave}
+                            id={`agent-model-${deployment.id}`}
+                            onCheckedChange={(checked) =>
+                              toggleDeployment(deployment.id, checked === true)
+                            }
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-medium text-foreground">
+                              {deployment.displayName}
+                            </span>
+                            <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                              {deployment.modelName} ·{" "}
+                              {deployment.deploymentName}
+                            </span>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  ) : null}
+                  {activeSelectedDeploymentIds.length > 0 ? (
+                    <div className="space-y-1.5 sm:max-w-sm">
+                      <Label htmlFor="agent-default-deployment">
+                        {t("agents.defaultModel")}
+                      </Label>
+                      <Select
                         disabled={!canSave}
-                        id={`agent-model-${deployment.id}`}
-                        onCheckedChange={(checked) =>
-                          toggleDeployment(deployment.id, checked === true)
-                        }
-                      />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-foreground">
-                          {deployment.displayName}
-                        </span>
-                        <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                          {deployment.modelName} · {deployment.deploymentName}
-                        </span>
-                      </span>
-                    </label>
-                  ))}
+                        value={activeDefaultDeploymentId}
+                        onValueChange={selectDefaultDeployment}
+                      >
+                        <SelectTrigger
+                          className="w-full"
+                          id="agent-default-deployment"
+                        >
+                          <SelectValue
+                            placeholder={t("agents.defaultModelPlaceholder")}
+                          >
+                            {(() => {
+                              const chosen = modelChoices.find(
+                                (deployment) =>
+                                  deployment.id === activeDefaultDeploymentId
+                              )
+                              return chosen
+                                ? `${chosen.displayName} · ${chosen.deploymentName}`
+                                : null
+                            })()}
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          {modelChoices
+                            .filter((deployment) =>
+                              activeSelectedDeploymentIds.includes(
+                                deployment.id
+                              )
+                            )
+                            .map((deployment) => (
+                              <SelectItem
+                                key={deployment.id}
+                                value={deployment.id}
+                              >
+                                {deployment.displayName} ·{" "}
+                                {deployment.deploymentName}
+                              </SelectItem>
+                            ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
-              {activeSelectedDeploymentIds.length > 0 ? (
-                <div className="space-y-1.5 sm:max-w-sm">
-                  <Label htmlFor="agent-default-deployment">
-                    {t("agents.defaultModel")}
-                  </Label>
-                  <Select
-                    disabled={!canSave}
-                    value={activeDefaultDeploymentId}
-                    onValueChange={selectDefaultDeployment}
-                  >
-                    <SelectTrigger
-                      className="w-full"
-                      id="agent-default-deployment"
+              {modelDeploymentsQuery.isSuccess ? (
+                <div
+                  aria-labelledby="agent-models-voice"
+                  className="space-y-3 border-t border-border pt-4"
+                  role="group"
+                >
+                  <div>
+                    <h4
+                      className="text-sm font-medium text-foreground"
+                      id="agent-models-voice"
                     >
-                      <SelectValue
-                        placeholder={t("agents.defaultModelPlaceholder")}
-                      >
-                        {(() => {
-                          const chosen = modelChoices.find(
-                            (deployment) =>
-                              deployment.id === activeDefaultDeploymentId
-                          )
-                          return chosen
-                            ? `${chosen.displayName} · ${chosen.deploymentName}`
-                            : null
-                        })()}
-                      </SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      {modelChoices
-                        .filter((deployment) =>
-                          activeSelectedDeploymentIds.includes(deployment.id)
-                        )
-                        .map((deployment) => (
-                          <SelectItem key={deployment.id} value={deployment.id}>
-                            {deployment.displayName} ·{" "}
-                            {deployment.deploymentName}
-                          </SelectItem>
-                        ))}
-                    </SelectContent>
-                  </Select>
+                      {t("agents.voiceModel")}
+                    </h4>
+                    <p className="text-xs leading-5 text-muted-foreground">
+                      {t("agents.voiceModelHint")}
+                    </p>
+                  </div>
+                  {voiceChoices.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      {t("agents.noVoiceModels")}
+                    </p>
+                  ) : (
+                    <RadioGroup
+                      aria-labelledby="agent-models-voice"
+                      className="grid gap-2 sm:grid-cols-2"
+                      disabled={!canSave}
+                      onValueChange={(value) => {
+                        if (typeof value === "string")
+                          setVoiceDeploymentId(value)
+                      }}
+                      value={activeVoiceDeploymentId}
+                    >
+                      {[
+                        {
+                          id: noVoice,
+                          title: t("agents.noVoiceModel"),
+                          detail: t("agents.noVoiceModelHint"),
+                        },
+                        ...voiceChoices.map((deployment) => ({
+                          id: deployment.id,
+                          title: deployment.displayName,
+                          detail: `${deployment.modelName} · ${deployment.deploymentName}`,
+                        })),
+                      ].map((choice) => (
+                        <label
+                          className="flex min-w-0 cursor-pointer items-start gap-3 rounded-lg border border-border p-3 has-data-checked:border-primary has-data-checked:bg-primary/5"
+                          key={choice.id}
+                        >
+                          <RadioGroupItem
+                            className="mt-0.5"
+                            value={choice.id}
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-medium text-foreground">
+                              {choice.title}
+                            </span>
+                            <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                              {choice.detail}
+                            </span>
+                          </span>
+                        </label>
+                      ))}
+                    </RadioGroup>
+                  )}
                 </div>
               ) : null}
             </FormSection>

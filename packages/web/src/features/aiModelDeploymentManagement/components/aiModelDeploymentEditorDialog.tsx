@@ -56,6 +56,11 @@ function isPricedType(type: AiModelType): boolean {
   return type === AiModelType.Chat || type === AiModelType.RealtimeAudio
 }
 
+/** Agents take chat models and one voice model; "visible to admins" offers a model in the agent editor (2026-12-19). */
+function isAgentModelType(type: AiModelType): boolean {
+  return type === AiModelType.Chat || type === AiModelType.RealtimeAudio
+}
+
 type FormValues = {
   displayName: string
   type: AiModelType
@@ -263,11 +268,11 @@ export function AiModelDeploymentEditorDialog({
         : {
             ...current,
             type: nextType,
-            // Reasoning applies to chat and voice models; only chat models are offered to agents.
+            // Reasoning applies to chat and voice models; both are offered to agents.
             reasoningEffort: isPricedType(nextType)
               ? current.reasoningEffort
               : null,
-            isVisibleToAdmins: nextType === AiModelType.Chat,
+            isVisibleToAdmins: isAgentModelType(nextType),
           }
     )
   }
@@ -294,7 +299,6 @@ export function AiModelDeploymentEditorDialog({
       return
     }
 
-    const isChat = form.type === AiModelType.Chat
     const isVoice = form.type === AiModelType.RealtimeAudio
     const priced = isPricedType(form.type)
     const inputPrice = parsePrice(form.inputPrice)
@@ -337,7 +341,7 @@ export function AiModelDeploymentEditorDialog({
       modelName: form.modelName.trim(),
       deploymentName: form.deploymentName.trim(),
       isDefault: form.isDefault,
-      isVisibleToAdmins: isChat && form.isVisibleToAdmins,
+      isVisibleToAdmins: isAgentModelType(form.type) && form.isVisibleToAdmins,
       metadata,
       reasoningEffort: priced ? form.reasoningEffort : null,
       inputUsdPerMillionTokens: inputPrice,
@@ -753,7 +757,7 @@ export function AiModelDeploymentEditorDialog({
                 label={t("aiModels.isDefault")}
                 onCheckedChange={(checked) => updateField("isDefault", checked)}
               />
-              {form.type === AiModelType.Chat ? (
+              {isAgentModelType(form.type) ? (
                 <BooleanField
                   checked={form.isVisibleToAdmins}
                   id="ai-model-admins"

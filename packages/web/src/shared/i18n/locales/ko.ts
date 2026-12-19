@@ -902,9 +902,9 @@ export const ko: Record<MessageKey, string> = {
   "agents.membersLoadFailed": "에이전트 멤버를 불러올 수 없습니다.",
   "agents.membersReadOnly":
     "에이전트 소유자만 멤버를 초대하거나 변경할 수 있습니다.",
-  "agents.selectedModels": "사용 가능한 채팅 모델",
+  "agents.selectedModels": "모델",
   "agents.selectedModelsDescription":
-    "카탈로그에서 활성화된 Microsoft Foundry 채팅 배포를 하나 이상 선택하고 기본 모델을 지정하세요.",
+    "채팅 모델은 텍스트 대화에서 답합니다. 음성 모델을 선택하면 음성 대화에서 그 모델이 답합니다.",
   "agents.functions": "LumoraOntology 함수",
   "agents.functionsDescription":
     "응답할 때 이 에이전트가 할 수 있는 작업을 선택하세요. 함수는 동작할 수 있을 때만 제공됩니다(예: 지식 파일이나 채팅 첨부 파일이 있을 때).",
@@ -1057,6 +1057,16 @@ export const ko: Record<MessageKey, string> = {
     "활성화된 Microsoft Foundry 채팅 배포가 없습니다. 먼저 AI 모델 배포에서 추가하거나 활성화하세요.",
   "agents.defaultModel": "기본 모델",
   "agents.defaultModelPlaceholder": "기본 모델 선택",
+  "agents.noVoiceModels":
+    "활성화되어 관리자에게 표시되는 음성 모델이 없습니다. 에이전트가 음성으로 대화하도록 AI 모델에서 음성 유형 모델을 추가하세요.",
+  "agents.noVoiceModelHint": "채팅에 음성 버튼이 표시되지 않습니다.",
+  "agents.noVoiceModel": "음성 사용 안 함",
+  "agents.voiceModelHint":
+    "음성 대화에 사용할 모델을 하나 선택하거나 사용하지 않음을 선택하세요.",
+  "agents.voiceModel": "음성",
+  "agents.chatModelsHint":
+    "모델을 하나 이상 선택한 다음 기본 모델을 지정하세요.",
+  "agents.chatModels": "채팅",
   "agents.selectDefaultModel":
     "최소 한 개 이상의 모델을 선택하고 기본 모델을 지정하세요.",
   "agents.saveAgent": "에이전트 저장",
@@ -4964,7 +4974,8 @@ export const ko: Record<MessageKey, string> = {
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED":
     "선택한 모델이 비활성화되어 있습니다.",
   "errors.code.AGENT_CHAT_MODEL_REQUIRED":
-    "선택한 모델은 채팅을 지원해야 합니다.",
+    "선택한 모델은 채팅 모델 또는 음성 모델이어야 합니다.",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "음성 모델은 하나만 선택할 수 있습니다.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "선택한 모델은 에이전트 설정에 사용할 수 없습니다.",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED":

@@ -855,9 +855,9 @@ export const zh: Record<MessageKey, string> = {
   "agents.memberActionFailed": "无法保存成员更改。",
   "agents.membersLoadFailed": "无法加载智能体成员。",
   "agents.membersReadOnly": "只有智能体所有者可以邀请或更改成员。",
-  "agents.selectedModels": "可用聊天模型",
+  "agents.selectedModels": "模型",
   "agents.selectedModelsDescription":
-    "从目录中选择一个或多个已启用的 Microsoft Foundry 聊天部署，再指定默认模型。",
+    "聊天模型在文字对话中回答。如选择语音模型，语音对话由它回答。",
   "agents.functions": "LumoraOntology 函数",
   "agents.functionsDescription":
     "选择此智能体回答时可以执行的操作。函数仅在可用时提供，例如存在知识文件或聊天附件时。",
@@ -1005,6 +1005,14 @@ export const zh: Record<MessageKey, string> = {
     "没有已启用且对管理员可见的 Microsoft Foundry 聊天部署。请先在 AI 模型中添加或启用部署。",
   "agents.defaultModel": "默认模型",
   "agents.defaultModelPlaceholder": "选择默认模型",
+  "agents.noVoiceModels":
+    "没有已启用且对管理员可见的语音模型。请在 AI 模型中添加语音类型的模型，让智能体可以语音对话。",
+  "agents.noVoiceModelHint": "聊天中不显示语音按钮。",
+  "agents.noVoiceModel": "不使用语音",
+  "agents.voiceModelHint": "为语音对话选择一个模型，或不使用语音。",
+  "agents.voiceModel": "语音",
+  "agents.chatModelsHint": "选择一个或多个模型，再指定默认模型。",
+  "agents.chatModels": "聊天",
   "agents.selectDefaultModel": "至少选择一个模型并指定默认模型。",
   "agents.saveAgent": "保存智能体",
   "agents.draft": "草稿",
@@ -4645,7 +4653,8 @@ export const zh: Record<MessageKey, string> = {
     "请选择一个或多个已启用的聊天模型，并只指定一个默认模型。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_FOUND": "找不到所选模型。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_DISABLED": "所选模型已停用。",
-  "errors.code.AGENT_CHAT_MODEL_REQUIRED": "所选模型必须支持聊天。",
+  "errors.code.AGENT_CHAT_MODEL_REQUIRED": "所选模型必须是聊天模型或语音模型。",
+  "errors.code.AGENT_VOICE_MODEL_ONE": "最多只能选择一个语音模型。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NOT_VISIBLE":
     "所选模型不能用于配置智能体。",
   "errors.code.AGENT_MODEL_DEPLOYMENT_NAME_REQUIRED": "所选模型没有部署名称。",
